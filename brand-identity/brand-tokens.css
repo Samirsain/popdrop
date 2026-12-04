@@ -1,0 +1,13 @@
+:root {
+  --pop-black: #111111;
+  --pop-white: #FFFFFF;
+  --pop-lime: #C6F36B;
+  --pop-slate: #777777;
+  --pop-soft: #F4F5F3;
+  --pop-sale: #E5484D;
+  --border: #E4E6E1;
+  --muted-readable: #595959;
+
+  --pop-font-display: "Space Grotesk", system-ui, sans-serif;
+  --pop-font-body: "DM Sans", system-ui, sans-serif;
+}

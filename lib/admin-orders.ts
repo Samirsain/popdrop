@@ -1,0 +1,144 @@
+import "server-only";
+
+import { products } from "./catalog";
+import { localPrice, markets, type Market } from "./markets";
+
+export const orderStatuses = { paid: "Paid", pending: "Awaiting payment", noPayment: "No payment required" } as const;
+export type OrderStatus = keyof typeof orderStatuses;
+export type Order = {
+  id: string;
+  date: number;
+  total: number;
+  currency: string;
+  status: OrderStatus;
+  country: string | null;
+};
+type Item = { id: string; name: string; quantity: number; total: number; currency: string };
+type OrderDetail = Order & { items: Item[] };
+type StripeList<T> = { data: T[]; has_more: boolean };
+type StripeAddress = { address?: { country?: string | null } | null } | null;
+type StripeSession = {
+  id: string;
+  created: number;
+  status: string;
+  mode: string;
+  payment_status: "paid" | "unpaid" | "no_payment_required";
+  amount_total: number | null;
+  currency: string | null;
+  collected_information?: { shipping_details?: StripeAddress } | null;
+  shipping_details?: StripeAddress;
+};
+type StripeItem = { id: string; description: string; quantity: number | null; amount_total: number; currency: string };
+
+const day = 86_400_000;
+const sampleOrders: [number, Market, OrderStatus, string, number][] = [
+  [0, "US", "paid", "cloud-runner", 2], [1, "CA", "paid", "signal-headphones", 1],
+  [1, "US", "pending", "grid-watch", 1], [2, "US", "paid", "orbit-figure", 3],
+  [3, "NZ", "paid", "day-trip-tumbler", 2], [5, "US", "paid", "off-duty-cap", 1],
+  [5, "US", "paid", "cloud-runner", 1], [8, "CA", "paid", "grid-watch", 1],
+  [11, "NZ", "pending", "signal-headphones", 1], [12, "US", "paid", "cloud-runner", 1],
+  [15, "US", "paid", "day-trip-tumbler", 2], [15, "CA", "paid", "orbit-figure", 1],
+  [19, "US", "paid", "off-duty-cap", 2], [24, "US", "paid", "grid-watch", 1],
+  [32, "CA", "paid", "cloud-runner", 1], [54, "NZ", "paid", "day-trip-tumbler", 1],
+  [71, "US", "paid", "signal-headphones", 2],
+];
+
+export function todayUtc() {
+  return Math.floor(Date.now() / day) * day;
+}
+
+function demoOrders(): OrderDetail[] {
+  return sampleOrders.map(([age, country, status, slug, quantity], index) => {
+    const product = products.find((entry) => entry.slug === slug)!;
+    const total = localPrice(product.price, country) * quantity;
+    const currency = markets[country].currency;
+    return {
+      id: `PD-${String(1017 - index)}`,
+      date: todayUtc() - age * day,
+      total, currency, status, country,
+      items: [{ id: slug, name: product.name, quantity, total, currency }],
+    };
+  });
+}
+
+function normalizeSession(session: StripeSession): Order {
+  const status = session.payment_status === "paid" ? "paid" : session.payment_status === "no_payment_required" ? "noPayment" : "pending";
+  const country = session.collected_information?.shipping_details?.address?.country ?? session.shipping_details?.address?.country ?? null;
+  return { id: session.id, date: session.created * 1000, total: session.amount_total ?? 0, currency: session.currency?.toUpperCase() ?? "", status, country };
+}
+
+async function stripeGet<T>(key: string, path: string, signal: AbortSignal): Promise<T | null> {
+  const response = await fetch(`https://api.stripe.com/v1/checkout/sessions${path}`, {
+    headers: { Authorization: `Bearer ${key}`, "Stripe-Version": "2026-11-18.endive" },
+    cache: "no-store",
+    signal,
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Stripe returned an error.");
+  return response.json() as Promise<T>;
+}
+
+async function listStripePages<T extends { id: string }>(key: string, path: string, params: URLSearchParams, signal: AbortSignal) {
+  const results: T[] = [];
+  for (let page = 0; page < 20; page++) {
+    const batch = await stripeGet<StripeList<T>>(key, `${path}?${params}`, signal);
+    if (!batch) throw new Error("Stripe listing is unavailable.");
+    results.push(...batch.data);
+    if (!batch.has_more) return { results, incomplete: false };
+    const cursor = batch.data.at(-1)?.id;
+    if (!cursor || cursor === params.get("starting_after")) throw new Error("Stripe listing did not advance.");
+    params.set("starting_after", cursor);
+  }
+  return { results, incomplete: true };
+}
+
+export async function getOrders(key: string, start: number) {
+  if (!key) return { orders: demoOrders().filter((order) => order.date >= start), incomplete: false };
+  const params = new URLSearchParams({ status: "complete", limit: "100", "created[gte]": String(Math.floor(start / 1000)) });
+  const { results, incomplete } = await listStripePages<StripeSession>(key, "", params, AbortSignal.timeout(9000));
+  return { orders: results.filter((session) => session.mode === "payment").map(normalizeSession), incomplete };
+}
+
+export async function getOrder(key: string, id: string): Promise<OrderDetail | null> {
+  if (!key) return demoOrders().find((order) => order.id === id) ?? null;
+  if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id)) return null;
+  const signal = AbortSignal.timeout(9000);
+  const session = await stripeGet<StripeSession>(key, `/${id}`, signal);
+  if (!session || session.status !== "complete" || session.mode !== "payment") return null;
+  const { results, incomplete } = await listStripePages<StripeItem>(key, `/${id}/line_items`, new URLSearchParams({ limit: "100" }), signal);
+  if (incomplete) throw new Error("The complete item list could not be loaded.");
+  return { ...normalizeSession(session), items: results.map((item) => ({
+    id: item.id, name: item.description, quantity: item.quantity ?? 0, total: item.amount_total, currency: item.currency.toUpperCase(),
+  })) };
+}
+
+export function getOrderMetrics(orders: Order[], start: number, days: number) {
+  const paid = orders.filter((order) => order.status === "paid");
+  const totals = new Map<string, number>();
+  for (const { currency, total } of paid) {
+    if (currency) totals.set(currency, (totals.get(currency) ?? 0) + total);
+  }
+
+  const bucketDays = Math.ceil(days / 7);
+  const activity = Array.from({ length: Math.ceil(days / bucketDays) }, (_, index) => {
+    const from = start + index * bucketDays * day;
+    const end = Math.min(from + bucketDays * day, start + days * day);
+    return { from, end, count: 0 };
+  });
+
+  for (const order of orders) {
+    const bucket = activity[Math.floor((order.date - start) / (day * bucketDays))];
+    if (bucket) bucket.count++;
+  }
+
+  return { paid: paid.length, pending: orders.filter((order) => order.status === "pending").length, totals, activity };
+}
+
+export function adminMoney(total: number, currency: string) {
+  if (!currency) return "—";
+  const format = new Intl.NumberFormat("en-US", { style: "currency", currency });
+  return format.format(total / 10 ** (format.resolvedOptions().maximumFractionDigits ?? 2));
+}
+
+export const adminDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+export const reportStart = (days: number) => todayUtc() - (days - 1) * day;

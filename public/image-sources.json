@@ -1,0 +1,423 @@
+{
+  "status": "Image sources for generated runway, demo merchandise and Shoe Atelier mockups, plus product photographs from Wikimedia Commons.",
+  "shoeAtelierPhotos": [
+    {
+      "product": "adidas-samba-og",
+      "author": "LeDroider",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adidas_Samba_OG.jpg"
+    },
+    {
+      "product": "asics-gel-1130",
+      "author": "LeDroider",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg"
+    },
+    {
+      "product": "new-balance-1906r",
+      "author": "LeDroider",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:New_Balance_1906R.jpg"
+    },
+    {
+      "product": "nike-air-force-1",
+      "author": "Xanor",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Air_Force_1.JPG"
+    }
+  ],
+  "images": [
+    {
+      "path": "/shoes/retro-high-royal-blue-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Retro high-top sneaker in royal blue and black",
+      "prompt": "Use case: product-mockup. Create one square, photorealistic ecommerce studio photograph of a single original, generic POPDROPS sneaker design. Use the attached wall screenshot as an orientation reference only: exact orthographic outer side profile, toe pointing LEFT, heel on the right, sole horizontal, no view of the front or far side. Perfectly flat pure white (#FFFFFF) seamless background, bright evenly diffused soft lighting, realistic fine surface texture, extremely subtle compact gray contact shadow directly below the outsole. Full shoe visible, horizontally and vertically centered on a square canvas, approximately 83% of canvas width, generous white space. Exclude any text, logos, letters, symbols, decorative side stripes, watermark, shelf, other shoes, people, and props. Keep the side panels clean, with natural construction seams only. Do not copy any existing sneaker model. Design an original mid-1980s-inspired basketball high-top with a tall padded black collar, royal blue toe and rear overlays, black smooth leather midfoot, black flat laces, a white horizontal midsole, and royal blue rubber tread. Use compact angular overlay shapes, a clean unmarked side panel and visible stitched seams."
+    },
+    {
+      "path": "/shoes/mesh-runner-light-grey-white.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mesh running sneaker in light grey and white",
+      "prompt": "Use case: product-mockup. Create one square, photorealistic ecommerce studio photograph of a single original, generic POPDROPS sneaker design. Use the attached wall screenshot as an orientation reference only: exact orthographic outer side profile, toe pointing LEFT, heel on the right, sole horizontal, no view of the front or far side. Perfectly flat pure white (#FFFFFF) seamless background, bright evenly diffused soft lighting, realistic fine surface texture, extremely subtle compact gray contact shadow directly below the outsole. Full shoe visible, horizontally and vertically centered on a square canvas, approximately 83% of canvas width, generous white space. Exclude any text, logos, letters, symbols, decorative side stripes, watermark, shelf, other shoes, people, and props. Keep the side panels clean, with natural construction seams only. Do not copy any existing sneaker model. Design an original lightweight low-top running sneaker with pale silver-gray open mesh, light gray cut-and-sew suede cages with small eyelet supports, gray laces, a sculpted but tidy full-length white foam sole and a little light gray rubber tread. Give the shoe a clean tapered toe and a modest heel flare."
+    },
+    {
+      "path": "/shoes/leather-court-white-red.webp",
+      "source": "Built-in imagegen",
+      "subject": "White leather court sneaker with a red outsole accent",
+      "prompt": "Use case: product-mockup. Create one square, photorealistic ecommerce studio photograph of a single original, generic POPDROPS sneaker design. Use the attached wall screenshot as an orientation reference only: exact orthographic outer side profile, toe pointing LEFT, heel on the right, sole horizontal, no view of the front or far side. Perfectly flat pure white (#FFFFFF) seamless background, bright evenly diffused soft lighting, realistic fine surface texture, extremely subtle compact gray contact shadow directly below the outsole. Full shoe visible, horizontally and vertically centered on a square canvas, approximately 83% of canvas width, generous white space. Exclude any text, logos, letters, symbols, decorative side stripes, watermark, shelf, other shoes, people, and props. Keep the side panels clean, with natural construction seams only. Do not copy any existing sneaker model. Design an original minimal low-top court sneaker. Smooth optic white leather, white flat laces, clean simple stitched white panels, slightly perforated white toe box, white low rubber cupsole and a restrained narrow true red outsole accent at the bottom. Quiet refined shape with a squared-off heel and softly rounded toe."
+    },
+    {
+      "path": "/shoes/retro-high-all-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Retro high-top sneaker in all black",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: triple black: black toe, lace cage, overlays, midfoot, collar, laces, midsole and outsole; use subtle natural changes in black leather and black rubber tones to keep the original construction visible.",
+      "reference": "/shoes/retro-high-royal-blue-black.webp"
+    },
+    {
+      "path": "/shoes/retro-high-light-grey-white.webp",
+      "source": "Built-in imagegen",
+      "subject": "Retro high-top sneaker in light grey and white",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: light silver-gray toe and rear overlays, optic white leather toe-box and midfoot, pale silver-gray padded collar and laces, white midsole, and light gray tread.",
+      "reference": "/shoes/retro-high-royal-blue-black.webp"
+    },
+    {
+      "path": "/shoes/retro-high-grey-white.webp",
+      "source": "Built-in imagegen",
+      "subject": "Retro high-top sneaker in slate grey and white",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: medium-dark slate gray leather toe, lace cage and rear overlays; gray padded collar and lace; off-white leather midfoot and perforated toe box; white midsole and dark slate gray tread.",
+      "reference": "/shoes/retro-high-royal-blue-black.webp"
+    },
+    {
+      "path": "/shoes/mesh-runner-all-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mesh running sneaker in all black",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: triple black: graphite-black breathable mesh, black suede overlay, black laces, black foam midsole and black rubber tread; retain realistic textile texture and contour detail.",
+      "reference": "/shoes/mesh-runner-light-grey-white.webp"
+    },
+    {
+      "path": "/shoes/mesh-runner-grey-white.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mesh running sneaker in slate grey and white",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: clearly deeper medium slate-gray mesh and dark gray suede overlays, charcoal gray laces, pure white sculpted foam midsole, and dark gray tread.",
+      "reference": "/shoes/mesh-runner-light-grey-white.webp"
+    },
+    {
+      "path": "/shoes/mesh-runner-blue-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mesh running sneaker in blue and black",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: black mesh with royal blue suede overlays, black laces and collar, near-black sculpted foam midsole and black tread.",
+      "reference": "/shoes/mesh-runner-light-grey-white.webp"
+    },
+    {
+      "path": "/shoes/leather-court-all-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Leather court sneaker in all black",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: triple black: black leather upper, black stitching and laces, black collar and black rubber cupsole including the existing thin outsole accent, while preserving surface detail.",
+      "reference": "/shoes/leather-court-white-red.webp"
+    },
+    {
+      "path": "/shoes/leather-court-grey-white.webp",
+      "source": "Built-in imagegen",
+      "subject": "Leather court sneaker in grey and white",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: white leather body and laces, medium slate-gray toe and heel overlays, white rubber midsole, and gray outsole accent.",
+      "reference": "/shoes/leather-court-white-red.webp"
+    },
+    {
+      "path": "/shoes/leather-court-blue-black.webp",
+      "source": "Built-in imagegen",
+      "subject": "Leather court sneaker in blue and black",
+      "prompt": "Use case: precise-object-edit. Recolor the one unbranded sneaker in the supplied studio photo. Change only the colors on the materials listed below. Preserve the exact silhouette, seam layout, stitching, lacing, materials, sole shape, perspective, subject scale, crop, pixel placement, side-profile pose with toe facing left, pure white backdrop, studio lighting and subtle contact shadow. Keep all panels blank, with no brand marks, text, props or extra items. Match the original composition precisely. New colorway: deep black upper and laces, rich royal blue toe and heel overlays, black rubber midsole and narrow royal blue outsole accent.",
+      "reference": "/shoes/leather-court-white-red.webp"
+    },
+    {
+      "path": "/home/drop-studio.webp",
+      "source": "Built-in imagegen",
+      "subject": "Floating sneaker, headphones and watch on pale sculptural plinths"
+    },
+    {
+      "path": "/home/drop-studio-graphite.webp",
+      "source": "Built-in imagegen",
+      "subject": "Graphite studio backdrop and sculpted plinth for the Cloud Runner campaign"
+    },
+    {
+      "path": "/home/drop-studio-runner.webp",
+      "source": "Built-in imagegen",
+      "subject": "Cloud Runner sneaker isolated with a transparent background"
+    },
+    {
+      "path": "/home/cloud-runner-feature.webp",
+      "source": "Built-in imagegen",
+      "subject": "Cloud Runner sneaker above a graphite studio plinth"
+    },
+    {
+      "path": "/products/cloud-runner.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock gray and lime sneaker"
+    },
+    {
+      "path": "/products/signal-headphones.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock charcoal over-ear headphones"
+    },
+    {
+      "path": "/products/grid-watch.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock black digital wristwatch"
+    },
+    {
+      "path": "/products/orbit-figure.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock off-white astronaut collectible"
+    },
+    {
+      "path": "/products/off-duty-cap.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock washed black five-panel cap"
+    },
+    {
+      "path": "/products/day-trip-tumbler.webp",
+      "source": "Built-in imagegen",
+      "subject": "Mock sage steel tumbler"
+    },
+    {
+      "path": "/products/transit-tee.webp",
+      "source": "Built-in imagegen",
+      "subject": "Bone-white heavyweight oversized tee on a pale gray background"
+    },
+    {
+      "path": "/products/studio-hoodie.webp",
+      "source": "Built-in imagegen",
+      "subject": "Graphite fleece pullover hoodie on a pale gray background"
+    },
+    {
+      "path": "/home/runway-city-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "Transparent full-body streetwear model with the Cloud Runner, Off Duty Cap, and Transit Tee"
+    },
+    {
+      "path": "/home/runway-city-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "High-resolution City Edit cutout"
+    },
+    {
+      "path": "/home/runway-studio-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "Transparent full-body streetwear model with the Signal Headphones, Grid Watch, and Studio Hoodie"
+    },
+    {
+      "path": "/home/runway-studio-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "High-resolution Studio Shift cutout"
+    },
+    {
+      "path": "/home/runway-weekend-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "Transparent full-body streetwear model with the Off Duty Cap, Transit Tee, and Day Trip Tumbler"
+    },
+    {
+      "path": "/home/runway-weekend-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "High-resolution Weekend Route cutout"
+    },
+    {
+      "path": "/home/runway-after-hours-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "after hours"
+    },
+    {
+      "path": "/home/runway-after-hours-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "after hours"
+    },
+    {
+      "path": "/home/runway-after-hours-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "after hours"
+    },
+    {
+      "path": "/home/runway-club-layer-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "club layer"
+    },
+    {
+      "path": "/home/runway-club-layer-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "club layer"
+    },
+    {
+      "path": "/home/runway-club-layer-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "club layer"
+    },
+    {
+      "path": "/home/runway-utility-run-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "utility run"
+    },
+    {
+      "path": "/home/runway-utility-run-432.webp",
+      "source": "Built-in imagegen",
+      "subject": "utility run"
+    },
+    {
+      "path": "/home/runway-utility-run-720.webp",
+      "source": "Built-in imagegen",
+      "subject": "utility run"
+    },
+    {
+      "path": "/products/carbon-straight-jeans.webp",
+      "source": "Built-in imagegen",
+      "subject": "carbon straight jeans"
+    },
+    {
+      "path": "/products/slate-straight-jeans.webp",
+      "source": "Built-in imagegen",
+      "subject": "slate straight jeans"
+    },
+    {
+      "path": "/products/night-court-sneaker.webp",
+      "source": "Built-in imagegen",
+      "subject": "night court sneaker"
+    },
+    {
+      "path": "/products/field-cargo-pants.webp",
+      "source": "Built-in imagegen",
+      "subject": "field cargo pants"
+    },
+    {
+      "path": "/products/chalk-court-sneaker.webp",
+      "source": "Built-in imagegen",
+      "subject": "chalk court sneaker"
+    },
+    {
+      "path": "/products/oxblood-utility-jacket.webp",
+      "source": "Built-in imagegen",
+      "subject": "oxblood utility jacket"
+    },
+    {
+      "path": "/products/curve-barrel-jeans.webp",
+      "source": "Built-in imagegen",
+      "subject": "curve barrel jeans"
+    },
+    {
+      "path": "/products/terrace-rugby.webp",
+      "source": "Built-in imagegen",
+      "subject": "terrace rugby"
+    },
+    {
+      "path": "/products/wide-twill-chinos.webp",
+      "source": "Built-in imagegen",
+      "subject": "wide twill chinos"
+    },
+    {
+      "path": "/products/cinch-shell-jacket.webp",
+      "source": "Built-in imagegen",
+      "subject": "cinch shell jacket"
+    },
+    {
+      "path": "/home/runway-city-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "city runway thumbnail"
+    },
+    {
+      "path": "/home/runway-studio-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "studio runway thumbnail"
+    },
+    {
+      "path": "/home/runway-weekend-96.webp",
+      "source": "Built-in imagegen",
+      "subject": "weekend runway thumbnail"
+    }
+  ],
+  "runwayPrompts": [
+    {
+      "asset": "/home/runway-city",
+      "prompt": "Use case photorealistic-natural and product compositing. Create a single original full-length streetwear campaign model cutout for the POPDROPS interactive runway. Genuine transparent alpha background, no background color or floor or baked shadow. Portrait 9:16 composition, centered, head to toe with small margin, the figure fills 92% of frame height, arms comfortably close to the body. Editorial ecommerce photography, soft neutral studio lighting, realistic texture and anatomy. No props except specified, no lettering, no brands or logos. Use the attached product photos to accurately reproduce the product design, materials, proportions and colors on the model. Reference 1 shoes and reference 2 cap. A stylish adult South Asian male model in a slight three-quarter stance, wearing the reference washed-black flat-brim five-panel Off Duty Cap and the reference gray mesh Cloud Runner sneakers with lime sole tabs. Add a blank bone-white heavyweight oversized cotton Transit Tee with a thick crewneck, dropped shoulder, sleeves just above elbow, straight hem, and loose dark charcoal straight-leg pants. Keep cap, center chest, and sneakers clearly visible.",
+      "references": [
+        "/products/cloud-runner.webp",
+        "/products/off-duty-cap.webp"
+      ]
+    },
+    {
+      "asset": "/home/runway-studio",
+      "prompt": "Use case photorealistic-natural and product compositing. Create a single original full-length streetwear campaign model cutout for the POPDROPS interactive runway. Genuine transparent alpha background, no background color or floor or baked shadow. Portrait 9:16 composition, centered, head to toe with small margin, the figure fills 92% of frame height, arms comfortably close to the body. Editorial ecommerce photography, soft neutral studio lighting, realistic texture and anatomy. No props except specified, no lettering, no brands or logos. Use the attached product photos to accurately reproduce the product design, materials, proportions and colors on the model. Reference 1 headphones, reference 2 watch. A stylish adult Black woman with short natural curls, wearing the exact black cushioned over-ear Signal Headphones with brushed silver joints on her head; a blank graphite-gray heavyweight pullover Studio Hoodie with kangaroo pocket, ribbed cuffs, no drawstrings, hood down; and the reference solid black square-face Grid Watch on her left wrist, worn over the cuff with display facing camera, hand near her waist. Plain straight slate-gray jeans and minimal unbranded dark sneakers. Confident relaxed front-facing pose.",
+      "references": [
+        "/products/signal-headphones.webp",
+        "/products/grid-watch.webp"
+      ]
+    },
+    {
+      "asset": "/home/runway-weekend",
+      "prompt": "Use case photorealistic-natural and product compositing. Create a single original full-length streetwear campaign model cutout for the POPDROPS interactive runway. Genuine transparent alpha background, no background color or floor or baked shadow. Portrait 9:16 composition, centered, head to toe with small margin, the figure fills 92% of frame height, arms comfortably close to the body. Editorial ecommerce photography, soft neutral studio lighting, realistic texture and anatomy. No props except specified, no lettering, no brands or logos. Use the attached product photos to accurately reproduce the product design, materials, proportions and colors on the model. Reference 1 cap and reference 2 tumbler. An adult East Asian woman in a relaxed three-quarter pose, wearing the reference washed-black flat-brim Off Duty Cap and a blank bone-white heavyweight oversized cotton Transit Tee with a thick crewneck, dropped shoulder, sleeves just above elbow and straight hem. Olive wide-leg cargo pants and minimal unbranded neutral sneakers. Clearly show the reference sage-green tapered steel Day Trip Tumbler with silver base and transparent low-profile lid, held upright just to one side at hip height.",
+      "references": [
+        "/products/off-duty-cap.webp",
+        "/products/day-trip-tumbler.webp"
+      ]
+    },
+    {
+      "asset": "/products/transit-tee",
+      "prompt": "Use case product-mockup. Square ecommerce product image of a single bone-white heavyweight oversized cotton Transit Tee. Front view, thick ribbed crewneck, dropped shoulder, sleeves just above elbow, straight hem, blank and unbranded. Centered ghost mannequin presentation, even subtle studio shadow on uniform very pale cool gray background. Photograph, true fabric texture, no text, no person, no props."
+    },
+    {
+      "asset": "/products/studio-hoodie",
+      "prompt": "Use case product-mockup. Square ecommerce product image of a single solid graphite-gray heavyweight fleece pullover Studio Hoodie. Front view with hood upright, kangaroo pocket, ribbed cuffs and waistband, no drawstrings, no zipper, blank and unbranded. Centered ghost mannequin presentation, even subtle studio shadow on uniform very pale cool gray background. Photograph, true fabric texture, no text, no person, no props."
+    },
+    {
+      "asset": "/home/runway-after-hours",
+      "prompt": "Use case photorealistic-natural for a shoppable POPDROPS streetwear runway. One new fictional adult fashion model, cutout on genuine transparent alpha, no floor or baked shadow, portrait 9:16. Entire head and both shoes fully in frame with a little margin, roughly 95% of canvas height, relaxed full length pose, natural anatomy, subtle 3/4 stance, arms close and not covering the outfit, soft neutral ecommerce studio lighting, clear fabric texture, centered with the model's feet at the bottom. Original photo, no logos, no text. Match the following products faithfully. A young adult South Asian woman, tall, warm medium-brown skin, long dark wavy hair behind her shoulders, self-possessed. Wear Matte dark oxblood-burgundy cropped utility jacket, boxy waist-length cotton twill, pointed collar, concealed center zipper, two square chest flap pockets and clean hem. Solid burgundy, no badges. Wear Medium indigo blue wash high-waisted denim with pronounced curved barrel legs, tapered ankle-length hems and subtle curved panel seams. No distressing, no cuffs. Shoes Chalk-white and light stone low-top court sneaker with layered off-white suede panels, off-white laces and slightly aged cream rubber cupsole, wide rounded toe, no branding. Use the attached image only for reference for the chalk sneakers visible at the feet. Show the oxblood jacket and indigo barrel shape clearly and avoid any accessories. Distinct face, pose, and styling from the reference.",
+      "references": [
+        "/home/runway-weekend-720.webp"
+      ]
+    },
+    {
+      "asset": "/home/runway-club-layer",
+      "prompt": "Use case photorealistic-natural for a shoppable POPDROPS streetwear runway. One new fictional adult fashion model, cutout on genuine transparent alpha, no floor or baked shadow, portrait 9:16. Entire head and both shoes fully in frame with a little margin, roughly 95% of canvas height, relaxed full length pose, natural anatomy, subtle 3/4 stance, arms close and not covering the outfit, soft neutral ecommerce studio lighting, clear fabric texture, centered with the model's feet at the bottom. Original photo, no logos, no text. Match the following products faithfully. A young adult North African man with close-cropped curly hair and clean-shaven face, relaxed street-prep campaign portrait. Wear Long-sleeve heavyweight cotton rugby top, broad alternating burgundy and pale cream horizontal bands, white contrast point collar with hidden three-button placket, burgundy rib cuffs, no graphic or badge. Wear Stone khaki cotton-twill chinos, wide straight legs, single front pleat on each side, slanted hand pockets, clean waistband and full-length hem. Wear the exact POPDROPS Cloud Runner sneakers from the reference photo, a gray mesh sneaker with a chunky sculpted gray sole and small neon lime outsole tabs. Arms natural so the waistband and stripe pattern remain visible. No accessories.",
+      "references": [
+        "/products/cloud-runner.webp"
+      ]
+    },
+    {
+      "asset": "/home/runway-utility-run",
+      "prompt": "Use case photorealistic-natural for a shoppable POPDROPS streetwear runway. One new fictional adult fashion model, cutout on genuine transparent alpha, no floor or baked shadow, portrait 9:16. Entire head and both shoes fully in frame with a little margin, roughly 95% of canvas height, relaxed full length pose, natural anatomy, subtle 3/4 stance, arms close and not covering the outfit, soft neutral ecommerce studio lighting, clear fabric texture, centered with the model's feet at the bottom. Original photo, no logos, no text. Match the following products faithfully. A young adult Latina woman, tan skin and dark hair pulled in a low ponytail, calm confident stance. Wear Matte dark forest-green hip-length weather-shell jacket, gathered cinched waist with internal drawcord, tall stand collar, center zipper, subtle angled zip hand pockets and simple elastic cuffs, no visible branding. Wear Deep olive-green wide-leg utility cotton cargo trousers with two rectangular flap pockets at mid-thigh, laid-back fit, full-length hem, no external branding. Wear Triple-black low-top court sneaker, black laces, black smooth and suede paneling, rounded perforated toe, black flat rubber cupsole without any logos. Reference 1 only for exact olive cargo construction and color. Reference 2 only for black sneakers. Keep the cargo flap pockets visible, jacket zipped, and make the cinched waist visible. No hat, no headphones, no object in hands, no accessories.",
+      "references": [
+        "/home/runway-weekend-720.webp",
+        "/home/runway-studio-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/carbon-straight-jeans",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Washed carbon-black denim jeans, loose straight leg, simple five-pocket construction, full-length with a slight break at the shoe, uniform charcoal-black wash without distressing. The attached runway model is a reference for the matching garment or shoe only. Show only that product by itself.",
+      "references": [
+        "/home/runway-city-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/slate-straight-jeans",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Slate-gray medium-wash denim jeans, relaxed straight leg, five-pocket construction, faint washed grain, full-length, no ripped areas. The attached runway model is a reference for the matching garment or shoe only. Show only that product by itself.",
+      "references": [
+        "/home/runway-studio-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/night-court-sneaker",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Single shoe, clean outer side profile angled very slightly toward camera. Triple-black low-top court sneaker, black laces, black smooth and suede paneling, rounded perforated toe, black flat rubber cupsole without any logos. The attached runway model is a reference for the matching garment or shoe only. Show only that product by itself.",
+      "references": [
+        "/home/runway-studio-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/field-cargo-pants",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Deep olive-green wide-leg utility cotton cargo trousers with two rectangular flap pockets at mid-thigh, laid-back fit, full-length hem, no external branding. The attached runway model is a reference for the matching garment or shoe only. Show only that product by itself.",
+      "references": [
+        "/home/runway-weekend-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/chalk-court-sneaker",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Single shoe, clean outer side profile angled very slightly toward camera. Chalk-white and light stone low-top court sneaker with layered off-white suede panels, off-white laces and slightly aged cream rubber cupsole, wide rounded toe, no branding. The attached runway model is a reference for the matching garment or shoe only. Show only that product by itself.",
+      "references": [
+        "/home/runway-weekend-720.webp"
+      ]
+    },
+    {
+      "asset": "/products/oxblood-utility-jacket",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Matte dark oxblood-burgundy cropped utility jacket, boxy waist-length cotton twill, pointed collar, concealed center zipper, two square chest flap pockets and clean hem. Solid burgundy, no badges."
+    },
+    {
+      "asset": "/products/curve-barrel-jeans",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Medium indigo blue wash high-waisted denim with pronounced curved barrel legs, tapered ankle-length hems and subtle curved panel seams. No distressing, no cuffs."
+    },
+    {
+      "asset": "/products/terrace-rugby",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Long-sleeve heavyweight cotton rugby top, broad alternating burgundy and pale cream horizontal bands, white contrast point collar with hidden three-button placket, burgundy rib cuffs, no graphic or badge."
+    },
+    {
+      "asset": "/products/wide-twill-chinos",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Stone khaki cotton-twill chinos, wide straight legs, single front pleat on each side, slanted hand pockets, clean waistband and full-length hem."
+    },
+    {
+      "asset": "/products/cinch-shell-jacket",
+      "prompt": "Use case product-mockup, POPDROPS product detail page. Square professional ecommerce product photography of one isolated product, centered and completely visible with breathing room, on uniform very pale cool gray with a subtle natural contact shadow. Accurate color and fabric texture, consistent soft studio lighting. No text, tags, graphics, logos, props or people. Symmetrical ghost-mannequin style front view, the whole garment fully visible. Matte dark forest-green hip-length weather-shell jacket, gathered cinched waist with internal drawcord, tall stand collar, center zipper, subtle angled zip hand pockets and simple elastic cuffs, no visible branding."
+    }
+  ]
+}
