@@ -1,10 +1,10 @@
 export const categories = [
-  { slug: "gadgets", label: "Gadgets", image: "signal-headphones", detail: "Tech worth a closer look" },
-  { slug: "sneakers", label: "Sneakers", image: "cloud-runner", detail: "Good from the ground up" },
-  { slug: "watches", label: "Watches", image: "grid-watch", detail: "Keep good time" },
-  { slug: "collectibles", label: "Collectibles", image: "orbit-figure", detail: "A little shelf personality" },
-  { slug: "fashion", label: "Fashion", image: "off-duty-cap", detail: "For days off and on" },
-  { slug: "lifestyle", label: "Lifestyle", image: "day-trip-tumbler", detail: "Everyday upgrades" },
+  { slug: "gadgets", label: "Gadgets", image: "signal-headphones", detail: "Tech worth a closer look", description: "Discover headphones and everyday tech accessories." },
+  { slug: "sneakers", label: "Sneakers", image: "cloud-runner", detail: "Good from the ground up", description: "Browse mesh runners, court classics, and high-tops." },
+  { slug: "watches", label: "Watches", image: "grid-watch", detail: "Keep good time", description: "Browse easy-to-wear watches with clean faces and simple displays." },
+  { slug: "collectibles", label: "Collectibles", image: "orbit-figure", detail: "A little shelf personality", description: "Find character figures and small pieces for your desk or shelf." },
+  { slug: "fashion", label: "Fashion", image: "off-duty-cap", detail: "For days off and on", description: "Shop tees, jackets, jeans, and accessories for everyday wear." },
+  { slug: "lifestyle", label: "Lifestyle", image: "day-trip-tumbler", detail: "Everyday upgrades", description: "Shop practical finds for your desk and days on the go." },
 ] as const;
 
 export type Category = (typeof categories)[number]["slug"];
@@ -110,6 +110,13 @@ export const collectionTitles: Record<string, string> = {
   "shoe-atelier": "Shoe Atelier",
   ...Object.fromEntries(categories.map(({ slug, label }) => [slug, label])),
 };
+
+export const productSorts = {
+  "": "Recommended",
+  new: "New arrivals",
+  "price-asc": "Price: low to high",
+  "price-desc": "Price: high to low",
+} as const;
 
 export function sortProducts(items: Product[], sort?: string) {
   switch (sort) {

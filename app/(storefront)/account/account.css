@@ -1,0 +1,34 @@
+.account-page { max-width: 74rem; min-height: 55vh; }
+.account-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: start; }
+.account-intro { display: grid; gap: .8rem; justify-items: start; }
+.account-intro h1 { font-size: clamp(3rem, 7vw, 6rem); }
+.account-intro p, .account-card > p, .account-email { color: var(--muted); }
+.account-email { overflow-wrap: anywhere; }
+.account-card { display: grid; gap: .95rem; padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: var(--radius-large); background: var(--soft); }
+.account-card h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.account-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .85rem; align-items: start; }
+.account-card-heading p { margin-top: .35rem; }
+.account-form { display: grid; align-items: start; gap: .7rem; }
+.account-form label { font-weight: 700; }
+.account-form .button { width: 100%; }
+.account-error { color: var(--discount); }
+.account-form-options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.account-empty { display: flex; align-items: center; gap: .65rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+.account-empty svg { flex: none; }
+.account-orders, .account-orders ul { margin: 0; padding: 0; list-style: none; }
+.account-orders > li { border-top: 1px solid var(--border); }
+.account-orders summary { display: flex; gap: .65rem; justify-content: space-between; cursor: pointer; padding-block: .8rem; }
+.account-orders summary:after { content: "+"; font-weight: 700; }
+.account-orders details[open] summary:after { content: "−"; }
+.account-orders summary :nth-child(2) { margin-inline-start: auto; text-align: end; }
+.account-orders small { display: block; color: var(--muted); }
+.account-orders ul { padding-bottom: .8rem; }
+.account-orders ul > li + li { margin-top: .45rem; }
+.account-spinner { animation: account-spin .85s linear infinite; }
+@keyframes account-spin { to { rotate: 360deg; } }
+@media (max-width: 720px) {
+  .account-layout { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-spinner { animation: none; }
+}

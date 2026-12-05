@@ -1,12 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Check, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
 import { categories, categoryLabel, productImage, products, type Product } from "@/lib/catalog";
 import { formatPrice, localPrice } from "@/lib/markets";
-import { maxBagQuantity, useStore } from "./store-context";
-import { useEffect, useState } from "react";
+import { maxBagQuantity } from "@/lib/bag";
+import { ProductThumbnail } from "./product-thumbnail";
+import { useStore } from "./store-context";
+import { useEffect, useId, useState } from "react";
+import { m } from "motion/react";
 
 export function useBagConfirmation(slug: string) {
   const { addMany } = useStore();
@@ -29,11 +31,12 @@ export function useBagConfirmation(slug: string) {
 }
 
 function QuickAdd({ product }: { product: Product }) {
+  const { ready } = useStore();
   const { confirmation, confirm } = useBagConfirmation(product.slug);
   return (
-    <button type="button" className="icon-button quick-add add-control" data-added={confirmation.visible} aria-label={`Add ${product.name} to bag`} onClick={() => confirm()}>
-      <span key={confirmation.revision} className="bag-action-icon" aria-hidden="true">{confirmation.visible ? <Check size={20} strokeWidth={2.5} /> : <Plus size={20} />}</span>
-    </button>
+    <m.button type="button" className="icon-button quick-add add-control" data-added={confirmation.visible} aria-label={`Add ${product.name} to bag`} disabled={!ready} whileTap={{ scale: .96 }} onClick={() => confirm()}>
+      <span key={confirmation.revision} className="bag-action-icon" aria-hidden="true">{confirmation.visible ? <Check size={20} strokeWidth={2.5} /> : <ShoppingBag size={18} />}</span>
+    </m.button>
   );
 }
 
@@ -55,13 +58,14 @@ export function Favorite({ product }: { product: Product }) {
   return <button type="button" className="icon-button favorite" aria-pressed={active} aria-label={`Save ${product.name}`} onClick={() => toggleFavorite(product.slug)}><Heart size={18} aria-hidden="true" fill={active ? "currentColor" : "none"} /></button>;
 }
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const href = `/products/${product.slug}`;
   return (
-    <article className="product-card">
+    <m.article className="product-card" initial={eager ? false : { y: 6 }}
+      whileInView={{ y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .27, ease: "easeOut" }}>
       <div className="product-picture">
         <Link className="product-image-link" href={href} tabIndex={-1} aria-hidden="true">
-          <Image src={productImage(product.slug)} alt="" width={512} height={512} sizes="(max-width: 560px) 45vw, (max-width: 920px) 31vw, 25vw" unoptimized={Boolean(product.photo)} />
+          <ProductThumbnail src={productImage(product.slug)} width={512} height={512} sizes="(max-width: 560px) 45vw, (max-width: 920px) 31vw, 25vw" loading={eager ? "eager" : "lazy"} unoptimized={Boolean(product.photo)} />
         </Link>
         {product.tags.includes("new") && <span className="product-badge">Just dropped</span>}
         <Favorite product={product} />
@@ -76,7 +80,7 @@ export function ProductCard({ product }: { product: Product }) {
           ? <Link href={href} className="icon-button quick-add" aria-label={`Choose options for ${product.name}`}><Plus size={20} /></Link>
           : <QuickAdd product={product} />}
       </div>
-    </article>
+    </m.article>
   );
 }
 
@@ -113,16 +117,17 @@ export function QuantityStepper({ quantity, onChange, item }: { quantity: number
 }
 
 export function ProductPurchase({ product, colour, initialSize = "" }: { product: Product; colour?: string; initialSize?: string }) {
+  const sizeLabel = useId();
   const [variant, setVariant] = useState(initialSize);
   const [quantity, setQuantity] = useState(1);
   const { confirmation, confirm } = useBagConfirmation(product.slug);
   return (
     <form className="purchase" onSubmit={(event) => { event.preventDefault(); confirm(variant, quantity, colour); }}>
       {product.variants && (
-        <label>Size
-          <select value={variant} required onChange={(event) => setVariant(event.target.value)}>
+        <label><span id={sizeLabel}>Size</span>
+          <select aria-labelledby={sizeLabel} value={variant} required onChange={(event) => setVariant(event.target.value)}>
             <option value="">Select a size</option>
-            {product.variants.map((size) => <option key={size}>{size}</option>)}
+            {product.variants.map((size) => <option key={size} value={size}>{size}</option>)}
           </select>
         </label>
       )}

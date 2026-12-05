@@ -15,6 +15,7 @@ export type Order = {
 };
 type Item = { id: string; name: string; quantity: number; total: number; currency: string };
 type OrderDetail = Order & { items: Item[] };
+type StripeOrder = OrderDetail & { checkoutAttempt?: string | null; customerId?: string | null };
 type StripeList<T> = { data: T[]; has_more: boolean };
 type StripeAddress = { address?: { country?: string | null } | null } | null;
 type StripeSession = {
@@ -27,6 +28,8 @@ type StripeSession = {
   currency: string | null;
   collected_information?: { shipping_details?: StripeAddress } | null;
   shipping_details?: StripeAddress;
+  client_reference_id?: string | null;
+  metadata?: Record<string, string>;
 };
 type StripeItem = { id: string; description: string; quantity: number | null; amount_total: number; currency: string };
 
@@ -99,7 +102,7 @@ export async function getOrders(key: string, start: number) {
   return { orders: results.filter((session) => session.mode === "payment").map(normalizeSession), incomplete };
 }
 
-export async function getOrder(key: string, id: string): Promise<OrderDetail | null> {
+export async function getOrder(key: string, id: string): Promise<StripeOrder | null> {
   if (!key) return demoOrders().find((order) => order.id === id) ?? null;
   if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id)) return null;
   const signal = AbortSignal.timeout(9000);
@@ -107,9 +110,15 @@ export async function getOrder(key: string, id: string): Promise<OrderDetail | n
   if (!session || session.status !== "complete" || session.mode !== "payment") return null;
   const { results, incomplete } = await listStripePages<StripeItem>(key, `/${id}/line_items`, new URLSearchParams({ limit: "100" }), signal);
   if (incomplete) throw new Error("The complete item list could not be loaded.");
-  return { ...normalizeSession(session), items: results.map((item) => ({
-    id: item.id, name: item.description, quantity: item.quantity ?? 0, total: item.amount_total, currency: item.currency.toUpperCase(),
-  })) };
+  const storefront = session.metadata?.storefront === "popdrops";
+  return {
+    ...normalizeSession(session),
+    checkoutAttempt: storefront ? session.client_reference_id : null,
+    customerId: storefront ? session.metadata?.customer_id : null,
+    items: results.map((item) => ({
+      id: item.id, name: item.description, quantity: item.quantity ?? 0, total: item.amount_total, currency: item.currency.toUpperCase(),
+    })),
+  };
 }
 
 export function getOrderMetrics(orders: Order[], start: number, days: number) {

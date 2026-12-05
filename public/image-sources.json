@@ -28,6 +28,31 @@
   ],
   "images": [
     {
+      "path": "/checkout/kraft-paper.webp",
+      "source": "Built-in imagegen",
+      "subject": "Kraft cardboard material for the animated parcel",
+      "prompt": "Square flat macro photograph of a single continuous piece of pale natural kraft cardboard, photographed dead-on with diffuse neutral lighting, fine compact paper fibers and tiny understated natural flecks. The evenly toned material will be a subtle color texture for a photorealistic shipping box. Fill the entire frame edge to edge with the same paper surface. No edges, corrugation ridges, folds, seams, vignette, gradients, highlights, shadow, letters, printing, or objects."
+    },
+    {
+      "path": "/checkout/popdrops-doorstep-full.webp",
+      "source": "Built-in imagegen",
+      "subject": "Full olive front door for the delivery preview",
+      "prompt": "Photorealistic landscape 3:2 architectural photo for a premium lifestyle storefront animation. A quiet, contemporary American townhouse entry made from pale warm ivory limestone, one muted olive painted oak door with slim classic recessed panels, brushed brass handle, sparse greenery, soft daylight from the upper left. The camera is far enough back to show the WHOLE door and full rectangular stone surround from top lintel to threshold, with empty wall above the lintel and ample clear warm stone porch floor at the bottom. Important layout: complete outer frame entirely between 12% and 77% of image height, neatly centered horizontally; the threshold near 77% height, and a level unobstructed foreground for an animated parcel. Generous margins on all four sides. Straight-on architectural camera, realistic materials. No people, boxes, signage, mats, text, or logos."
+    },
+    {
+      "path": "/checkout/popdrops-station.webp",
+      "source": "Built-in imagegen",
+      "subject": "Minimal packing worktop for the delivery preview",
+      "prompt": "Photorealistic landscape 3:2 still for a premium e-commerce packing animation. Minimal editorial packing station in warm off-white and faint muted olive, visually coherent with a premium light limestone and olive architectural exterior. Front-on eye-level camera. A single clean unadorned pale matte ivory worktop spans the full width of the lower third. Keep the edge of the work surface subtle and the entire worktop completely empty for an animated shipping box in front, with no seams or raised objects near the middle. Diffuse natural daylight from the upper left and understated contact shading, calm cream plaster backdrop with fine realistic texture. Very high-key clean photo on the warm side, visually quiet, no strong contrast, no people, letters, signage, tools, packages, or logos."
+    },
+    {
+      "path": "/checkout/packing/signal-headphones.png",
+      "source": "Built-in imagegen",
+      "reference": "/products/signal-headphones.webp",
+      "subject": "Signal Headphones cutout for the packing sequence",
+      "prompt": "Background extraction for a small animated e-commerce packing sprite. Keep the original POPDROPS Signal Headphones from the reference unchanged, with the same front angle, shape, charcoal pads, brushed silver hinges, proportions and materials. Remove only the background and floor shadow. Return the solitary full pair of headphones centered on genuine transparent alpha with clean edges, including transparency through the arch. No added logo, text, packaging, stand, border, shadow, or extra object."
+    },
+    {
       "path": "/shoes/retro-high-royal-blue-black.webp",
       "source": "Built-in imagegen",
       "subject": "Retro high-top sneaker in royal blue and black",

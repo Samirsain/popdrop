@@ -4,26 +4,29 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { useDeferredValue, useRef, useState, type Ref } from "react";
-import { categoryLabel, productHref, productImage, products } from "@/lib/catalog";
-import { formatPrice, isMarket, localPrice, markets } from "@/lib/markets";
+import { ArrowRight, ArrowUpRight, Check, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { productHref, productImage } from "@/lib/catalog";
+import { bagKey, describeLine } from "@/lib/bag";
+import { formatPrice, isMarket, markets } from "@/lib/markets";
 import { QuantityStepper } from "./product-card";
-import { bagKey, useStore } from "./store-context";
+import { SearchPanel } from "./search-panel";
+import { useStore } from "./store-context";
 
 const nav = [
   { label: "Shop", href: "/shop" },
+  { label: "Categories", href: "/categories" },
   { label: "Trending", href: "/collections/trending" },
   { label: "New arrivals", href: "/collections/new" },
   { label: "Shoe Atelier", href: "/collections/shoe-atelier" },
-  { label: "Collections", href: "/#collections" },
 ];
 
 export function RegionSelect({ id }: { id: string }) {
   const { market, setMarket } = useStore();
   return (
-    <label className="region-field" htmlFor={id}>Country / currency
-      <select id={id} value={market} onChange={(event) => {
+    <label className="region-field" htmlFor={id}><span id={`${id}-label`}>Country / currency</span>
+      <select id={id} aria-labelledby={`${id}-label`} value={market} onChange={(event) => {
         if (isMarket(event.target.value)) setMarket(event.target.value);
       }}>
         {Object.entries(markets).map(([key, item]) => <option key={key} value={key}>{item.name} · {item.currency}</option>)}
@@ -32,94 +35,82 @@ export function RegionSelect({ id }: { id: string }) {
   );
 }
 
-function SearchPanel({ close, inputRef }: { close: () => void; inputRef: Ref<HTMLInputElement> }) {
-  const [query, setQuery] = useState("");
-  const { market } = useStore();
-  const queryText = useDeferredValue(query.trim().toLowerCase());
-  const terms = queryText ? queryText.split(/\s+/) : [];
-  const results = terms.length ? products.filter((item) => {
-    const colours = item.colourways?.map(({ label }) => label) ?? [];
-    const searchable = [item.name, item.description, categoryLabel(item.category), ...item.tags.map((tag) => tag.replaceAll("-", " ")), ...colours].join(" ").toLowerCase();
-    return terms.every((term) => searchable.includes(term));
-  }) : [];
-
-  return (
-    <>
-      <label className="search-field"><Search size={19} aria-hidden="true" /><span className="sr-only">Search products</span><input ref={inputRef} type="search" placeholder="Try sneakers or headphones" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-      <p className="panel-hint" role="status">{queryText ? `${results.length} ${results.length === 1 ? "find" : "finds"}` : "Search by product name or category."}</p>
-      {queryText && results.length === 0 && <p>No matches. Try a different search.</p>}
-      <ul className="search-results">
-        {results.map((item) => <li key={item.slug}><Link href={productHref(item.slug)} onClick={close}><Image src={productImage(item.slug)} alt="" width={54} height={54} unoptimized={Boolean(item.photo)} /><span>{item.name}<small>{categoryLabel(item.category)} · {formatPrice(localPrice(item.price, market), market)}</small></span><ArrowUpRight size={18} aria-hidden="true" /></Link></li>)}
-      </ul>
-    </>
-  );
-}
-
 function BagPanel({ close }: { close: () => void }) {
-  const { bag, setQty, market } = useStore();
-  const [showPreview, setShowPreview] = useState(false);
-  const lines = bag.flatMap((line) => {
-    const product = products.find((product) => product.slug === line.slug);
-    return product ? [{ ...line, product }] : [];
-  });
-  const subtotal = lines.reduce((total, line) => total + localPrice(line.product.price, market) * line.qty, 0);
+  const { added, bag, setQty, market } = useStore();
+  const existing = new Set(bag.map(bagKey));
+  const additions = added.filter((line) => existing.has(bagKey(line)));
+  const highlights = new Set(additions.map(bagKey));
+  const lines = bag.map((line) => describeLine(line, market)).filter((line) => line !== null)
+    .sort((first, second) => Number(highlights.has(bagKey(second))) - Number(highlights.has(bagKey(first))));
+  const count = lines.reduce((total, line) => total + line.qty, 0);
+  const subtotal = lines.reduce((total, line) => total + line.total, 0);
 
-  if (!lines.length) return <div className="empty-bag"><ShoppingBag size={31} aria-hidden="true" /><p>Your bag is empty.</p><Link className="button button-primary" href="/shop" onClick={close}>Browse drops</Link><RegionSelect id="empty-bag-region" /></div>;
+  if (!lines.length) return <div className="empty-bag"><ShoppingBag size={31} aria-hidden="true" /><p>Your bag is empty.</p><Link className="button button-primary" href="/shop" onClick={close}>Browse drops</Link></div>;
 
   return (
     <>
+      {additions.length > 0 && (
+        <div className="bag-confirmation" role="status">
+          <span className="bag-confirmation-icon"><Check size={20} strokeWidth={2.5} aria-hidden="true" /></span>
+          <p><strong>Added to bag</strong><small>{additions.length === 1
+            ? describeLine(additions[0], market)?.label
+            : `${additions.reduce((total, line) => total + line.qty, 0)} items added`}</small></p>
+        </div>
+      )}
+      <p className="bag-item-count" aria-live="polite">{count} {count === 1 ? "item" : "items"} in your bag</p>
       <ul className="bag-lines">
         {lines.map((line) => {
-          const { slug, variant, colour, qty, product } = line;
-          const selection = product.colourways?.find(({ id }) => id === colour);
-          const label = [product.name, selection?.label, variant].filter(Boolean).join(", ");
-          return <li key={bagKey(line)}>
-            <Image src={selection?.image ?? productImage(slug)} alt="" width={72} height={72} unoptimized={Boolean(product.photo)} />
+          const { slug, variant, colour, qty, product, colourway, label } = line;
+          return <li key={bagKey(line)} data-just-added={highlights.has(bagKey(line))}>
+            <Image src={colourway?.image ?? productImage(slug)} alt="" width={64} height={64} unoptimized={Boolean(product.photo)} />
             <div className="bag-line-details">
               <Link href={productHref(slug, colour, variant)} onClick={close}>{product.name}</Link>
-              {selection && <small>{selection.label}</small>}
-              {variant && <small>{variant}</small>}
+              {colourway && <small>{colourway.label}</small>}
+              {variant && <small>Size {variant}</small>}
               <QuantityStepper quantity={qty} item={label} onChange={(next) => setQty(slug, variant, next, colour)} />
             </div>
-            <div className="bag-line-end"><strong>{formatPrice(localPrice(product.price, market) * qty, market)}</strong><button type="button" className="text-button" onClick={() => setQty(slug, variant, 0, colour)}>Remove<span className="sr-only"> {label}</span></button></div>
+            <div className="bag-line-end"><strong>{formatPrice(line.total, market)}</strong><button type="button" className="text-button" onClick={() => setQty(slug, variant, 0, colour)}>Remove<span className="sr-only"> {label}</span></button></div>
           </li>;
         })}
       </ul>
       <div className="bag-summary">
         <RegionSelect id="bag-region" />
         <div><strong>Subtotal</strong><strong>{formatPrice(subtotal, market)} {markets[market].currency}</strong></div>
-        <p className="panel-hint">Preview prices exclude shipping and applicable taxes.</p>
-        <button type="button" className="button button-primary" onClick={() => setShowPreview(true)}>Checkout preview</button>
-        {showPreview && <p role="status" className="checkout-message">Checkout is a preview. Payments and orders will open at launch.</p>}
+        <Link href="/checkout" className="button button-primary" onClick={close}>Review checkout <ArrowRight size={18} aria-hidden="true" /></Link>
+        <button type="button" className="text-button bag-continue" onClick={close}>Continue shopping</button>
       </div>
     </>
   );
 }
 
-type Panel = "search" | "bag" | "menu";
+type Panel = "search" | "menu";
 
-export function Header() {
+export function Header({ showAccount }: { showAccount: boolean }) {
   const pathname = usePathname();
-  const [panel, setPanel] = useState<Panel | null>(null);
-  const trigger = useRef<HTMLButtonElement | null>(null);
+  const reduced = useReducedMotion();
+  const [browsePanel, setBrowsePanel] = useState<Panel | null>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const bagButton = useRef<HTMLButtonElement | null>(null);
   const searchInput = useRef<HTMLInputElement | null>(null);
-  const { bag, bagRevision } = useStore();
+  const title = useRef<HTMLHeadingElement | null>(null);
+  const { added, bag, bagRevision, bagOpen, openBag, closeBag, ready } = useStore();
+  const panel = bagOpen ? "bag" : browsePanel;
   const count = bag.reduce((total, line) => total + line.qty, 0);
-  function open(next: Panel, button: HTMLButtonElement) { trigger.current = button; setPanel(next); }
-  const close = () => setPanel(null);
+  function open(next: Panel) { setBrowsePanel(next); }
+  const close = () => { closeBag(); setBrowsePanel(null); };
 
   return (
     <>
       <div className="announcement"><Link href="/collections/new">New drops. Fresh finds. Discover what&apos;s popping.</Link></div>
       <header className="site-header">
         <div className="shell header-inner">
-          <button type="button" className="icon-button mobile-menu" aria-label="Open menu" aria-haspopup="dialog" onClick={(e) => open("menu", e.currentTarget)}><Menu size={23} /></button>
-          <Link href="/" className="header-logo" aria-label="POPDROPS home"><Image priority src="/brand/popdrops-primary-light.svg" alt="POPDROPS" width={176} height={32} /></Link>
+          <button type="button" className="icon-button mobile-menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => open("menu")}><Menu size={23} /></button>
+          <Link href="/" className="header-logo" aria-label="POPDROPS home"><Image src="/brand/popdrops-primary-light.svg" alt="POPDROPS" width={628} height={112} loading="eager" /></Link>
           <nav className="main-nav" aria-label="Main navigation">{nav.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}</nav>
           <div className="header-actions">
-            <button type="button" className="icon-button" aria-haspopup="dialog" aria-label="Search" onClick={(e) => open("search", e.currentTarget)}><Search size={22} /></button>
+            <button type="button" className="icon-button search-trigger" aria-haspopup="dialog" aria-label="Search" disabled={!ready} onClick={() => open("search")}><Search size={21} aria-hidden="true" /><span aria-hidden="true">Search</span></button>
             <Link href="/saved" className="icon-button header-saved" aria-label="Saved finds"><Heart size={21} aria-hidden="true" /></Link>
-            <button type="button" className="icon-button bag-trigger" aria-haspopup="dialog" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={(e) => open("bag", e.currentTarget)}>
+            <button ref={bagButton} type="button" className="icon-button bag-trigger" aria-haspopup="dialog" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={openBag}>
               <span className="bag-visual" data-bag-pop={bagRevision > 0} key={bagRevision} aria-hidden="true">
                 <ShoppingBag size={22} />
                 <span className="bag-count">{count}</span>
@@ -131,18 +122,34 @@ export function Header() {
       <Dialog.Root open={panel !== null} onOpenChange={(next) => { if (!next) close(); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="panel-overlay" />
-          <Dialog.Content className={`panel ${panel === "search" ? "panel-search" : ""}`} aria-describedby={undefined} onOpenAutoFocus={(event) => {
-            if (!searchInput.current) return;
+          <Dialog.Content asChild aria-describedby={undefined} onOpenAutoFocus={(event) => {
             event.preventDefault();
-            searchInput.current.focus();
-          }} onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus(); }}>
-            <div className="panel-heading">
-              <Dialog.Title>{panel === "bag" ? "Your bag" : panel === "search" ? "Search drops" : "Browse POPDROPS"}</Dialog.Title>
-              <Dialog.Close className="icon-button" aria-label="Close dialog"><X size={22} /></Dialog.Close>
-            </div>
-            {panel === "search" && <SearchPanel close={close} inputRef={searchInput} />}
-            {panel === "bag" && <BagPanel close={close} />}
-            {panel === "menu" && <><nav className="mobile-nav" aria-label="Mobile navigation">{[...nav, { label: "Saved finds", href: "/saved" }].map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{label}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}</nav><RegionSelect id="mobile-region" /></>}
+            trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            (searchInput.current ?? title.current)?.focus();
+          }} onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const previous = trigger.current;
+            (previous?.isConnected && previous !== document.body ? previous : bagButton.current)?.focus({ preventScroll: true });
+          }}>
+            <m.div className={`panel panel-motion ${panel === "search" ? "panel-search" : panel === "bag" ? "panel-bag" : ""}`}
+              initial={reduced ? false : panel === "search" ? { opacity: .7, y: -8 } : { opacity: .8, x: 24 }}
+              animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: .24, ease: [.2, .8, .2, 1] }}>
+              <div className="panel-heading">
+                <Dialog.Title ref={title} tabIndex={-1}>{panel === "bag" ? "Your bag" : panel === "search" ? "Search drops" : "Browse POPDROPS"}{panel === "bag" && added.length > 0 && <span className="sr-only">, items added</span>}</Dialog.Title>
+                <Dialog.Close className="icon-button" aria-label="Close dialog"><X size={22} /></Dialog.Close>
+              </div>
+              {panel === "search" && <SearchPanel close={close} inputRef={searchInput} />}
+              {panel === "bag" && <BagPanel close={close} />}
+              {panel === "menu" && <>
+                <nav className="mobile-nav" aria-label="Mobile navigation">
+                  {[...nav, { label: "Saved finds", href: "/saved" }].map(({ href, label }) => (
+                    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{label}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+                  ))}
+                  {showAccount && <Link href="/account" prefetch={false} onClick={close}>Your account <ArrowUpRight size={19} aria-hidden="true" /></Link>}
+                </nav>
+                <RegionSelect id="mobile-region" />
+              </>}
+            </m.div>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

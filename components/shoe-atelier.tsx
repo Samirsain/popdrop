@@ -9,7 +9,8 @@ import { shuffle, wallTiles, type Tile } from "../lib/atelier";
 import { productHref, productImage, productPhotos, type Product } from "../lib/catalog";
 import { formatPrice, localPrice } from "../lib/markets";
 import { Price } from "./product-card";
-import { maxBagQuantity, useStore } from "./store-context";
+import { maxBagQuantity } from "@/lib/bag";
+import { useStore } from "./store-context";
 import "./shoe-atelier.css";
 
 const densities = [4, 6, 8] as const;
@@ -62,7 +63,9 @@ function AtelierQuickView({ tile, onNavigate }: { tile: Tile; onNavigate: () => 
 
       <form className="atelier-purchase" onSubmit={(event) => {
         event.preventDefault();
-        if (size) setFeedback(add(product.slug, size, colour?.id) ? "Added to bag." : `The bag allows up to ${maxBagQuantity} of each item.`);
+        if (!size) return;
+        if (add(product.slug, size, colour?.id)) onNavigate();
+        else setFeedback(`The bag allows up to ${maxBagQuantity} of each item.`);
       }}>
         <fieldset>
           <legend>Size (EU)</legend>
@@ -94,7 +97,7 @@ export function ShoeAtelier({ catalog, standalone = false }: { catalog: Product[
   const trigger = useRef<HTMLButtonElement | null>(null);
   const audio = useRef<AudioContext | null>(null);
   const sound = useSyncExternalStore(subscribeToSound, readSound, () => false);
-  const { market } = useStore();
+  const { market, bagOpen } = useStore();
 
   useEffect(() => () => {
     const context = audio.current;
@@ -211,7 +214,7 @@ export function ShoeAtelier({ catalog, standalone = false }: { catalog: Product[
       <Dialog.Root open={Boolean(active)} onOpenChange={(open) => { if (!open) setActive(null); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="panel-overlay atelier-overlay" />
-          <Dialog.Content className="atelier-quick-view" onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus(); }}>
+          <Dialog.Content className="atelier-quick-view" onCloseAutoFocus={(event) => { event.preventDefault(); if (!bagOpen) trigger.current?.focus(); }}>
             {active && <AtelierQuickView key={active.key} tile={active} onNavigate={() => setActive(null)} />}
           </Dialog.Content>
         </Dialog.Portal>

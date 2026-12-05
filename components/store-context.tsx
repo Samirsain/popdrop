@@ -1,14 +1,20 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { products, type Product } from "@/lib/catalog";
+import { products } from "@/lib/catalog";
+import { bagKey, maxBagQuantity, resolveItem, type BagItem, type BagLine } from "@/lib/bag";
 import { isMarket, type Market } from "@/lib/markets";
 
-export type BagItem = { slug: string; variant: string; colour?: string };
-type Line = BagItem & { qty: number };
-type Saved = { bag: Line[]; favorites: string[]; market: Market };
+export type { BagItem } from "@/lib/bag";
+export type DemoReceipt = { id: string; market: Market; created: number; total: number; items: { label: string; qty: number; total: number }[] };
+type Saved = { bag: BagLine[]; favorites: string[]; market: Market; demoReceipt: DemoReceipt | null; lastOrder: string | null; completed: string[] };
 type Store = Saved & {
+  ready: boolean;
   bagRevision: number;
+  bagOpen: boolean;
+  added: BagLine[];
+  openBag: () => void;
+  closeBag: () => void;
   add: (slug: string, variant?: string, colour?: string) => boolean;
   addMany: (items: BagItem[]) => boolean;
   setQty: (slug: string, variant: string, qty: number, colour?: string) => void;
@@ -17,28 +23,16 @@ type Store = Saved & {
 };
 
 const storageKey = "popdrops-store-v1";
-const initial: Saved = { bag: [], favorites: [], market: "US" };
+const initial: Saved = { bag: [], favorites: [], market: "US", demoReceipt: null, lastOrder: null, completed: [] };
 const listeners = new Set<() => void>();
 let current: Saved | undefined;
 const Context = createContext<Store | null>(null);
-
-export const maxBagQuantity = 10;
-
-export function bagKey({ slug, variant, colour }: BagItem) {
-  return JSON.stringify([slug, variant, colour]);
-}
-
-function resolveItem(product: Product, { variant, colour }: BagItem): BagItem | undefined {
-  if (product.variants ? !product.variants.includes(variant) : variant !== "") return;
-  if (colour !== undefined && !product.colourways?.some((option) => option.id === colour)) return;
-  return { slug: product.slug, variant, colour: colour ?? product.colourways?.[0]?.id };
-}
 
 function readSaved(): Saved {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey) ?? "null") as Partial<Saved> | null;
     if (!data) return initial;
-    const bag = new Map<string, Line>();
+    const bag = new Map<string, BagLine>();
     for (const line of Array.isArray(data.bag) ? data.bag : []) {
       if (!line || !Number.isInteger(line.qty) || line.qty <= 0) continue;
       const product = products.find((item) => item.slug === line.slug);
@@ -51,7 +45,15 @@ function readSaved(): Saved {
     const favorites = Array.isArray(data.favorites)
       ? [...new Set(data.favorites.filter((slug) => products.some((product) => product.slug === slug)))]
       : [];
-    return { bag: [...bag.values()], favorites, market: isMarket(data.market) ? data.market : "US" };
+    const receipt = data.demoReceipt;
+    const demoReceipt = receipt && typeof receipt.id === "string" && isMarket(receipt.market)
+      && Number.isFinite(receipt.created) && Number.isSafeInteger(receipt.total) && Array.isArray(receipt.items)
+      && receipt.items.every((item) => item && typeof item.label === "string" && Number.isInteger(item.qty) && Number.isSafeInteger(item.total))
+      ? receipt : null;
+    const completed = Array.isArray(data.completed) ? data.completed.filter((id) => typeof id === "string").slice(-20) : [];
+    const lastOrder = typeof data.lastOrder === "string" && /^\/checkout\/success\?(demo=1|session_id=cs_test_[a-zA-Z0-9]{8,160})$/.test(data.lastOrder)
+      ? data.lastOrder : null;
+    return { bag: [...bag.values()], favorites, market: isMarket(data.market) ? data.market : "US", demoReceipt, lastOrder, completed };
   } catch {
     return initial;
   }
@@ -87,10 +89,23 @@ function persist(next: Saved) {
   listeners.forEach((listener) => listener());
 }
 
+export function completePurchase(id: string, purchased: BagLine[], lastOrder: string, demoReceipt?: DemoReceipt) {
+  const latest = snapshot();
+  if (latest.completed.includes(id)) return;
+  const quantities = new Map(purchased.map((line) => [bagKey(line), line.qty]));
+  const bag = latest.bag.flatMap((line) => {
+    const qty = line.qty - (quantities.get(bagKey(line)) ?? 0);
+    return qty > 0 ? [{ ...line, qty }] : [];
+  });
+  persist({ ...latest, bag, demoReceipt: demoReceipt ?? latest.demoReceipt, lastOrder, completed: [...latest.completed.slice(-19), id] });
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const saved = useSyncExternalStore(subscribe, snapshot, () => initial);
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [notice, setNotice] = useState({ text: "", id: 0 });
   const [bagRevision, setBagRevision] = useState(0);
+  const [bagPanel, setBagPanel] = useState<{ open: boolean; added: BagLine[] }>({ open: false, added: [] });
   useEffect(() => {
     if (!notice.text) return;
     const timeout = window.setTimeout(() => setNotice({ text: "", id: notice.id }), 2500);
@@ -105,7 +120,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!items.length) return false;
     const latest = snapshot();
     const bag = latest.bag.map((line) => ({ ...line }));
-    let name = "";
+    const added = new Map<string, BagLine>();
     for (const requested of items) {
       const product = products.find((item) => item.slug === requested.slug);
       if (!product) return false;
@@ -119,11 +134,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }
       if (line) line.qty += 1;
       else bag.push({ ...item, qty: 1 });
-      name = product.name;
+      added.set(key, { ...item, qty: (added.get(key)?.qty ?? 0) + 1 });
     }
     persist({ ...latest, bag });
     setBagRevision((previous) => previous + 1);
-    announce(items.length === 1 ? `${name} added to your bag.` : `${items.length} pieces added to your bag.`);
+    setBagPanel({ open: true, added: [...added.values()] });
     return true;
   }, [announce]);
 
@@ -151,7 +166,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Context.Provider value={{ ...saved, bagRevision, add, addMany, setQty, toggleFavorite, setMarket: (market) => persist({ ...snapshot(), market }) }}>
+    <Context.Provider value={{
+      ...saved, ready, bagRevision, bagOpen: bagPanel.open, added: bagPanel.added, add, addMany, setQty, toggleFavorite,
+      openBag: () => setBagPanel({ open: true, added: [] }),
+      closeBag: () => setBagPanel({ open: false, added: [] }),
+      setMarket: (market) => persist({ ...snapshot(), market }),
+    }}>
       {children}
       <div className="sr-only" role="status" aria-live="polite"><span key={notice.id}>{notice.text}</span></div>
       {notice.text && <div className="store-notice" key={notice.id} aria-hidden="true">{notice.text}</div>}

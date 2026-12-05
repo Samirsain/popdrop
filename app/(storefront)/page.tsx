@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, CircleDollarSign, Compass } from "lucide-react";
-import { StoreMotion } from "@/components/motion";
+import { CampaignMotion } from "@/components/animation/campaign-motion";
+import { CategoryGrid } from "@/components/category-grid";
+import { ProductStudio } from "@/components/three/product-studio";
 import { Price, ProductCard, TrendingProducts } from "@/components/product-card";
 import { RunwayHero } from "@/components/runway-storefront";
 import { ShoeAtelier } from "@/components/shoe-atelier";
-import { categories, collectionProducts, productImage, products } from "@/lib/catalog";
+import { collectionProducts, products } from "@/lib/catalog";
 
 const featured = products[0];
 const pillars = [
@@ -32,20 +33,13 @@ export default function HomePage() {
       <section id="collections" className="category-band section">
         <div className="shell">
           <div className="section-heading"><div><h2>Find your next thing.</h2><p>Shop by category.</p></div></div>
-          <div className="category-grid">
-            {categories.map((category, index) =>
-              <Link className={`category-tile ${index < 2 ? "category-feature" : ""}`} key={category.slug} href={`/collections/${category.slug}`}>
-                <div className="category-photo"><Image src={productImage(category.image)} alt="" fill sizes={index < 2 ? "45vw" : "(max-width: 960px) 45vw, 24vw"} /></div>
-                <div className="category-copy"><h3>{category.label}</h3><p>{category.detail}</p></div>
-                <span className="category-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
-              </Link>)}
-          </div>
+          <CategoryGrid />
         </div>
       </section>
 
       <section className="shell section" aria-label="Featured drop" data-featured>
         <div className="featured">
-          <div className="featured-image"><div className="featured-image-frame" data-featured-image><Image src="/home/cloud-runner-feature.webp" alt="Mock Cloud Runner sneaker suspended above a graphite studio plinth" fill sizes="(max-width: 820px) 94vw, 52vw" /></div></div>
+          <ProductStudio />
           <div className="featured-copy">
             <h2>Cloud Runner.</h2>
             <p>Gray mesh, sculpted soles, and a hit of lime.</p>
@@ -66,7 +60,7 @@ export default function HomePage() {
           <ul>{pillars.map(({ Icon, title, detail }) => <li key={title}><Icon size={24} aria-hidden="true" /><div><strong>{title}</strong><p>{detail}</p></div></li>)}</ul>
         </div>
       </section>
-      <StoreMotion />
+      <CampaignMotion />
     </>
   );
 }

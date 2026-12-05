@@ -6,8 +6,8 @@ const content: Record<string, { title: string; body: string }> = {
   contact: { title: "Contact", body: "Customer support details will be available when the storefront launches." },
   shipping: { title: "Shipping", body: "Shipping destinations, rates, and delivery estimates will be published before orders open." },
   returns: { title: "Returns", body: "The return policy will be published before orders open." },
-  faq: { title: "Frequently asked questions", body: "You can browse mock products, choose a region, and try adding items to your bag. The demo does not take payments or create orders." },
-  privacy: { title: "Privacy", body: "The demo stores your bag, saved finds, and selected region in this browser. The full privacy policy will be published before launch." },
+  faq: { title: "Frequently asked questions", body: "You can browse mock products, choose a region, and place a test order. Find your confirmation using View last order in the footer. Test orders use demo payment details and do not ship." },
+  privacy: { title: "Privacy", body: "This preview stores your bag, saved finds, selected region, and last order reference in this browser. The full privacy policy will be published before launch." },
   terms: { title: "Terms", body: "The storefront is a product preview. Purchase terms will be published before orders open." },
 };
 
