@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, CreditCard, LoaderCircle, ShoppingBag } from "lucide-react";
+import { CreditCard, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { placeOrder } from "@/app/(storefront)/checkout/actions";
 import { bagKey, describeLine, maxCheckoutLines, type BagLine } from "@/lib/bag";
@@ -99,15 +99,14 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
   }
 
   return (
-    <div className="shell section purchase-page">
-      <Link className="purchase-back" href="/shop"><ArrowLeft size={17} aria-hidden="true" /> Continue shopping</Link>
+    <div className="container page-pad purchase-page">
+      <Link className="purchase-back" href="/shop">Keep shopping</Link>
       <h1>Checkout</h1>
       {cancelled && <p className="purchase-message" role="status">Checkout cancelled. Your items are still in your bag.</p>}
       {!ready || (pending && !lines.length) ? <p role="status" className="purchase-muted">{pending ? "Opening your order…" : "Loading your bag…"}</p> : !lines.length ? (
         <div className="purchase-card purchase-empty">
-          <ShoppingBag size={30} aria-hidden="true" />
           <h2>Your bag is empty</h2>
-          <Link className="button button-primary" href="/shop">Browse drops</Link>
+          <Link className="button button-primary" href="/shop">Shop all products</Link>
           {lastOrder && <Link className="purchase-back" href={lastOrder}>View your last order</Link>}
         </div>
       ) : (
@@ -121,7 +120,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
               {lines.map((line) => (
                 <li key={bagKey(line)}>
                   <Image src={line.colourway?.image ?? productImage(line.slug)} alt="" width={60} height={60} unoptimized={Boolean(line.product.photo)} />
-                  <div><strong>{line.product.name}</strong><small>{[line.colourway?.label, line.variant ? `Size ${line.variant}` : "", `Qty ${line.qty}`].filter(Boolean).join(" · ")}</small></div>
+                  <div><strong>{line.product.name}</strong><small>{[line.colourway?.label, line.variant ? `Size ${line.variant}` : "", `Qty ${line.qty}`].filter(Boolean).join(", ")}</small></div>
                   <strong>{formatPrice(line.total, market)}</strong>
                 </li>
               ))}
@@ -137,13 +136,13 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
             {mode === "unavailable"
               ? <p className="purchase-message" role="status">Checkout is currently unavailable. Your bag is saved.</p>
               : <p className="purchase-muted">{isDemo
-                ? "Demo checkout. Your order is saved in this browser for preview."
+                ? "Test checkout. No payment is taken and nothing ships; the order is saved in this browser."
                 : "Stripe sandbox. Use Stripe test payment details on the next screen."}</p>}
             {overLimit && <p className="purchase-message" role="status">Checkout supports up to {maxCheckoutLines} different items. Edit your bag to continue.</p>}
             {error && <p className="purchase-message" role="alert">{error}</p>}
             <Button type="button" disabled={pending || overLimit || mode === "unavailable"} onClick={submit}>
               {pending ? <><LoaderCircle className="checkout-spinner" size={18} aria-hidden="true" /> {isDemo ? "Placing order…" : "Opening Stripe…"}</>
-                : isDemo ? <>Place demo order <ArrowRight size={18} aria-hidden="true" /></>
+                : isDemo ? <>Place test order</>
                   : <>Continue to Stripe <CreditCard size={18} aria-hidden="true" /></>}
             </Button>
             {offerAccount && <p className="purchase-muted"><Link className="text-button" href="/account?from=checkout" prefetch={false}>Sign in</Link> to see this order in your account.</p>}

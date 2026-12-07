@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
+import { LoaderCircle, Mail } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { requestAccountCode, verifyAccountCode } from "@/app/(storefront)/account/actions";
@@ -78,7 +78,7 @@ export function SignInForm({ returnToCheckout }: { returnToCheckout: boolean }) 
         {...codeForm.register("code", { validate: (value) => customerCode.safeParse(value).success || "Enter the six-digit code." })} />
       {fieldError && <p id="account-code-error" className="account-error" role="alert">{fieldError}</p>}
       {error && <p className="account-error" role="alert">{error}</p>}
-      <Button type="submit" disabled={checking || sending}>{checking ? "Signing in…" : <>Sign in <ArrowRight size={18} aria-hidden="true" /></>}</Button>
+      <Button type="submit" disabled={checking || sending}>{checking ? "Signing in…" : "Sign in"}</Button>
       <div className="account-form-options">
         <button type="button" className="text-button" disabled={checking || sending} onClick={() => send(email)}>Send a new code</button>
         <button type="button" className="text-button" disabled={checking || sending} onClick={() => { setEmail(""); setMessage(""); setError(""); }}>Change email</button>

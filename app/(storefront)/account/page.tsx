@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Package, UserRound } from "lucide-react";
+import { Package, UserRound } from "lucide-react";
 import { SignInForm } from "@/components/account/sign-in-form";
 import { Button } from "@/components/ui/button";
 import { adminMoney, orderStatuses } from "@/lib/admin-orders";
@@ -20,13 +20,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const orders = customer ? await getCustomerOrders(customer.user.id, customer.accessToken).catch(() => null) : null;
 
   return (
-    <div className="shell section account-page">
+    <div className="container page-pad account-page">
       <div className="account-layout">
         <div className="account-intro">
           <h1>{customer ? "Your account" : "Sign in"}</h1>
           <p>{customer ? "See the orders you placed while signed in." : "Sign in by email to find your orders in one place."}</p>
           <Link href={returnToCheckout ? "/checkout" : "/shop"} className="inline-link">
-            {returnToCheckout ? "Back to checkout" : "Browse drops"} <ArrowRight size={17} aria-hidden="true" />
+            {returnToCheckout ? "Back to checkout" : "Shop all products"}
           </Link>
         </div>
         {!enabled ? (

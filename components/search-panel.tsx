@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import { categories, categoryLabel, productHref, productImage } from "@/lib/catalog";
+import { categoryLabel, productHref, productImage, shopCategories } from "@/lib/catalog";
 import { catalogHref, findProducts, matchingCategories, maxSearchLength, searchQuery } from "@/lib/catalog-search";
 import { formatPrice, localPrice } from "@/lib/markets";
 import { ProductThumbnail } from "./product-thumbnail";
@@ -20,7 +20,7 @@ export function SearchPanel({ close, inputRef }: { close: () => void; inputRef: 
   const { market } = useStore();
   const query = searchQuery(value);
   const { items, approximate } = findProducts(query);
-  const groups = query ? matchingCategories(query) : categories;
+  const groups = query ? matchingCategories(query) : shopCategories;
   const fullResults = catalogHref("/shop", { q: query });
 
   function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
@@ -48,7 +48,7 @@ export function SearchPanel({ close, inputRef }: { close: () => void; inputRef: 
         <label className="sr-only" htmlFor={inputId}>Search products</label>
         <div className="search-field">
           <Search size={20} aria-hidden="true" />
-          <input id={inputId} ref={inputRef} type="search" name="q" placeholder="Try sneakers or headphones" maxLength={maxSearchLength} autoComplete="off" value={value} onChange={(event) => setValue(event.target.value)} />
+          <input id={inputId} ref={inputRef} type="search" name="q" placeholder="Try Carhartt, Samba or G-SHOCK" maxLength={maxSearchLength} autoComplete="off" value={value} onChange={(event) => setValue(event.target.value)} />
           {value && <button type="button" className="icon-button search-clear" aria-label="Clear search" onClick={() => { setValue(""); inputRef.current?.focus(); }}><X size={17} aria-hidden="true" /></button>}
         </div>
         <button className="button button-primary" type="submit">Search</button>
@@ -63,21 +63,20 @@ export function SearchPanel({ close, inputRef }: { close: () => void; inputRef: 
               <ProductThumbnail src={productImage(item.slug)} width={48} height={48} unoptimized={Boolean(item.photo)} />
               <span>{item.name}<small>{categoryLabel(item.category)}</small></span>
               <strong>{formatPrice(localPrice(item.price, market), market)}</strong>
-              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </li>)}
         </ul>}
         {items.length > previewLimit && <Link className="inline-link search-all" href={fullResults} onNavigate={close} data-search-suggestion>
-          View all {items.length} matches <ArrowRight size={17} aria-hidden="true" />
+          View all {items.length} matches
         </Link>}
-        {groups.length > 0 && <nav className="search-categories" aria-label={query ? "Matching categories" : "Browse categories"}>
-          <p>{query ? "Matching categories" : "Browse categories"}</p>
+        {groups.length > 0 && <nav className="search-categories" aria-label={query ? "Matching aisles" : "Browse aisles"}>
+          <p>{query ? "Matching aisles" : "Browse aisles"}</p>
           <div className="chips">{groups.map(({ label, slug }) => (
             <Link className="chip" href={`/collections/${slug}`} key={slug} onNavigate={close} data-search-suggestion>{label}</Link>
           ))}</div>
         </nav>}
         {query && !items.length && !groups.length && (
-          <Link href="/categories" className="inline-link search-all" onNavigate={close} data-search-suggestion>Browse categories <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link href="/categories" className="inline-link search-all" onNavigate={close} data-search-suggestion>Browse aisles</Link>
         )}
       </div>
     </div>

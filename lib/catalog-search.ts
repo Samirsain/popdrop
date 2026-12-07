@@ -1,4 +1,4 @@
-import { categories, products, type Category, type Product } from "./catalog";
+import { brandOf, categories, products, shopCategories, shopProducts, type Category, type Product } from "./catalog";
 
 export const maxSearchLength = 100;
 
@@ -11,12 +11,9 @@ const normalize = (value: string) =>
 const words = (value: string) => normalize(value).split(" ").filter(Boolean);
 
 const aliases: Record<Category, string> = {
-  gadgets: "gadget tech electronics audio",
-  sneakers: "sneaker shoes shoe trainers footwear kicks",
+  sneakers: "sneaker sneakers shoes shoe trainers footwear kicks boots runners",
   watches: "watch timepiece timepieces",
-  collectibles: "collectible collectable collectables figures figure toys",
-  fashion: "clothes clothing apparel streetwear outfits",
-  lifestyle: "accessories accessory everyday essentials",
+  fashion: "clothes clothing apparel streetwear outfits tops bottoms jackets pants",
 };
 
 const categoryWords = new Map(categories.map((category) => [
@@ -27,7 +24,7 @@ const index = new Map(products.map((product) => [
   product.slug,
   {
     name: normalize(product.name),
-    nameWords: words(product.name),
+    nameWords: words(`${product.name} ${brandOf(product)}`),
     descriptions: words([
       product.description,
       ...(product.variants ?? []),
@@ -39,7 +36,7 @@ const index = new Map(products.map((product) => [
 
 export function matchingCategories(query: string) {
   const terms = words(query);
-  return terms.length ? categories.filter(({ slug }) => terms.every((term) =>
+  return terms.length ? shopCategories.filter(({ slug }) => terms.every((term) =>
     categoryWords.get(slug)?.some((word) => word.startsWith(term)),
   )) : [];
 }
@@ -62,7 +59,7 @@ function wordScore(term: string, candidates: readonly string[], weight: number) 
   return candidates.some((word) => word.startsWith(term)) ? weight : 0;
 }
 
-export function findProducts(query: string, catalog: Product[] = products) {
+export function findProducts(query: string, catalog: Product[] = shopProducts) {
   const normalized = normalize(query);
   const terms = words(query);
   if (!terms.length) return { items: [], approximate: false };
@@ -97,10 +94,11 @@ export function findProducts(query: string, catalog: Product[] = products) {
   };
 }
 
-export function catalogHref(path: string, { q, category, sort }: { q?: string; category?: string; sort?: string } = {}) {
+export type CatalogQuery = { q?: string; category?: string; sort?: string; gender?: string; type?: string; brand?: string };
+
+/** A catalog URL; parameters keep a fixed order so the same filters always share one URL. */
+export function catalogHref(path: string, query: CatalogQuery = {}) {
   const params = new URLSearchParams();
-  if (q) params.set("q", q);
-  if (category) params.set("category", category);
-  if (sort) params.set("sort", sort);
+  for (const key of ["q", "category", "gender", "type", "brand", "sort"] as const) if (query[key]) params.set(key, query[key]);
   return params.size ? `${path}?${params}` : path;
 }

@@ -1,8 +1,9 @@
+/* Hallmark · checked: 2026-12-07 · genre: modern-minimal (inferred) · built: the project · redesign: none, admin desk kept as found */
 .order-desk {
-  --desk-tint: #edf9d8;
-  --desk-wait: #fff3d5;
-  --desk-wait-ink: #65450d;
-  --desk-error: #9b222c;
+  --desk-tint: var(--color-desk-tint);
+  --desk-wait: var(--color-desk-wait);
+  --desk-wait-ink: var(--color-desk-wait-ink);
+  --desk-error: var(--color-desk-error);
   min-height: 100dvh;
   background: var(--soft);
   color: var(--ink);

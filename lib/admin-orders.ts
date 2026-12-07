@@ -35,15 +35,15 @@ type StripeItem = { id: string; description: string; quantity: number | null; am
 
 const day = 86_400_000;
 const sampleOrders: [number, Market, OrderStatus, string, number][] = [
-  [0, "US", "paid", "cloud-runner", 2], [1, "CA", "paid", "signal-headphones", 1],
-  [1, "US", "pending", "grid-watch", 1], [2, "US", "paid", "orbit-figure", 3],
-  [3, "NZ", "paid", "day-trip-tumbler", 2], [5, "US", "paid", "off-duty-cap", 1],
-  [5, "US", "paid", "cloud-runner", 1], [8, "CA", "paid", "grid-watch", 1],
-  [11, "NZ", "pending", "signal-headphones", 1], [12, "US", "paid", "cloud-runner", 1],
-  [15, "US", "paid", "day-trip-tumbler", 2], [15, "CA", "paid", "orbit-figure", 1],
-  [19, "US", "paid", "off-duty-cap", 2], [24, "US", "paid", "grid-watch", 1],
-  [32, "CA", "paid", "cloud-runner", 1], [54, "NZ", "paid", "day-trip-tumbler", 1],
-  [71, "US", "paid", "signal-headphones", 2],
+  [0, "US", "paid", "air-jordan-4-retro-tour-yellow", 2], [1, "CA", "paid", "casio-g-shock-ga2100-1a1", 1],
+  [1, "US", "pending", "fossil-raquel-mini-18mm", 1], [2, "US", "paid", "carhartt-wip-og-cargo-pant", 3],
+  [3, "NZ", "paid", "adidas-samba-og", 2], [5, "US", "paid", "stussy-8-ball-hoodie", 1],
+  [5, "US", "paid", "air-jordan-4-retro-tour-yellow", 1], [8, "CA", "paid", "fossil-raquel-mini-18mm", 1],
+  [11, "NZ", "pending", "casio-g-shock-ga2100-1a1", 1], [12, "US", "paid", "air-jordan-4-retro-tour-yellow", 1],
+  [15, "US", "paid", "adidas-samba-og", 2], [15, "CA", "paid", "carhartt-wip-og-cargo-pant", 1],
+  [19, "US", "paid", "stussy-8-ball-hoodie", 2], [24, "US", "paid", "fossil-raquel-mini-18mm", 1],
+  [32, "CA", "paid", "air-jordan-4-retro-tour-yellow", 1], [54, "NZ", "paid", "adidas-samba-og", 1],
+  [71, "US", "paid", "casio-g-shock-ga2100-1a1", 2],
 ];
 
 export function todayUtc() {
@@ -52,7 +52,8 @@ export function todayUtc() {
 
 function demoOrders(): OrderDetail[] {
   return sampleOrders.map(([age, country, status, slug, quantity], index) => {
-    const product = products.find((entry) => entry.slug === slug)!;
+    const product = products.find((entry) => entry.slug === slug);
+    if (!product) throw new Error(`Sample order product missing: ${slug}`);
     const total = localPrice(product.price, country) * quantity;
     const currency = markets[country].currency;
     return {

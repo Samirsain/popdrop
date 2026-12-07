@@ -1,0 +1,616 @@
+[
+  {
+    "id": "G01",
+    "file": "hero-campaign.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/new-balance-9060/8.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Subtle global tonal adjustment and responsive framing",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0, libwebp 1.6.0"
+      },
+      {
+        "what": "Alpha foreground cutout for the layered desktop campaign",
+        "source": "public/graphics/hero-foreground.webp",
+        "license": "POPDROPS project asset",
+        "productPhotos": [
+          "public/products/new-balance-9060/8.webp"
+        ]
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The original New Balance campaign photograph is reframed with the scene sampled from its empty borders. The companion transparent mask puts the storefront wordmark behind the real figures.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G02",
+    "file": "hero-campaign-mobile.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/new-balance-9060/8.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Subtle global tonal adjustment and responsive framing",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0, libwebp 1.6.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "Portrait crop of the same original New Balance campaign photograph, with both figures and both pairs of sneakers visible.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G03",
+    "file": "category-fashion.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/aritzia-claudette-unreal-leather-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Subtle global tonal adjustment and responsive framing",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0, libwebp 1.6.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "Portrait crop of the original on-model Aritzia photograph, with the full styled outfit visible.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G04",
+    "file": "category-footwear.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/new-balance-9060/7.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Catalog 4:5 frame of the same New Balance on-feet photo, preserving both sneakers",
+        "source": "public/products/new-balance-9060/4x5/7.webp",
+        "license": "POPDROPS project asset"
+      }
+    ],
+    "date": "2026-12-07",
+    "webpQuality": 85
+  },
+  {
+    "id": "G05",
+    "file": "category-watches.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/swatch-what-if-see-thru-black/4.webp"
+    ],
+    "otherSources": [],
+    "date": "2026-12-07",
+    "notes": "The original on-wrist photo is cropped around the watch and natural sleeve texture.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G06",
+    "file": "confirmation-packing.webp",
+    "method": "composite",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0, Sharp 0.35.4, librsvg 2.62.91",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Landscape 4:3 editorial packing detail. A well made plain kraft shipping carton lies open on warm off-white limestone, subtly angled a few degrees but with its near side front-facing, viewed slightly above. Show the clean white tissue carefully tucked inside in two visible overlapping folds and the opening open and empty. Lower right gentle realistic shadow; indirect daylight, white space surrounding, a crisp clean product photograph. Unprinted front face with broad blank spot for a very small real sticker added later. The carton is the only object with color. No sticker yet.",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Unprinted kraft shipping box, folded white tissue and off-white limestone",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      },
+      {
+        "what": "Round sticker and its contact shadow",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      },
+      {
+        "what": "Official POPDROPS black-on-lime P mark, rasterized from its supplied SVG",
+        "source": "brand-identity/logos/popdrops-mark-lime.svg",
+        "license": "POPDROPS project asset",
+        "tool": "Sharp 0.35.4, librsvg 2.62.91"
+      }
+    ],
+    "date": "2026-12-07",
+    "webpQuality": 85
+  },
+  {
+    "id": "G07",
+    "file": "og-default.png",
+    "method": "composite",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0, Sharp 0.35.4, librsvg 2.62.91",
+    "productPhotos": [
+      "public/products/new-balance-9060/8.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "White text panel and typesetting",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      },
+      {
+        "what": "Official POPDROPS horizontal light-background logo",
+        "source": "brand-identity/logos/popdrops-primary-light.svg",
+        "license": "POPDROPS project asset",
+        "tool": "Sharp 0.35.4, librsvg 2.62.91"
+      },
+      {
+        "what": "Space Grotesk 500 headline font",
+        "source": "node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "DM Sans 400 supporting text font",
+        "source": "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G08",
+    "file": "icon-512.png",
+    "method": "export",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Official app icon, flattened onto its sampled solid black background",
+        "source": "brand-identity/logos/popdrops-app-icon.png",
+        "license": "POPDROPS project asset",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G09",
+    "file": "icon-192.png",
+    "method": "export",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Official app icon, flattened onto its sampled solid black background",
+        "source": "brand-identity/logos/popdrops-app-icon.png",
+        "license": "POPDROPS project asset",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G10",
+    "file": "apple-touch-icon.png",
+    "method": "export",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Official app icon, flattened onto its sampled solid black background",
+        "source": "brand-identity/logos/popdrops-app-icon.png",
+        "license": "POPDROPS project asset",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G11",
+    "file": "banner-fashion.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/free-people-fitted-velvet-military-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G12",
+    "file": "banner-footwear.webp",
+    "method": "composite",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Ultrawide 3:1 editorial e-commerce still-life set. A long continuous pale honed limestone display plinth, near eye level, calm softly lit warm white plaster behind it. Visible stone top forms a flat landing surface from 46% to 83% of height, edge stays straight and horizontal, with a thin stone face in the bottom fifth. The top surface is wide enough for a coherent row of real product photo cutouts later. Side daylight slowly falls across the stone, a faint reflected light on the back wall, faint natural stone pores. A single refined architectural element, nothing else on it.",
+    "productPhotos": [
+      "public/products/air-jordan-4-retro-tour-yellow/1.webp",
+      "public/products/adidas-samba-og/1.webp",
+      "public/products/new-balance-9060/1.webp",
+      "public/products/nike-dunk-low-retro/1.webp",
+      "public/products/new-balance-530/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Honed pale limestone ledge, plaster wall and natural window shadows",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      },
+      {
+        "what": "Sneaker contact shadows",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The five real sneaker profiles sit across the illuminated right of the frame, leaving room for the live collection title.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G13",
+    "file": "banner-watches.webp",
+    "method": "composite",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Landscape 3:1 overhead empty material study. Fine ivory linen laid flat on pale stone with one understated shallow diagonal fold well off-center near the upper left, for a row of real wristwatch photos. Center fifty percent is absolutely smooth, evenly lit and unoccupied. Macro-level genuine small natural weave, luxurious softly lit warm neutral whites, no fake woven repeating tile or contrast effects.",
+    "productPhotos": [
+      "public/products/casio-g-shock-ga2100-1a1/1.webp",
+      "public/products/timex-waterbury-classic-moon-phase/1.webp",
+      "public/products/fossil-raquel-mini-18mm/1.webp",
+      "public/products/swatch-what-if-see-thru-black/1.webp",
+      "public/products/fossil-carraway-30mm/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Fine ivory linen with a shallow diagonal fold",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      },
+      {
+        "what": "Gentle shadows shaped from the original watch photos",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The row is set to the right to leave an uninterrupted textile behind the live title.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G14",
+    "file": "banner-men.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/carhartt-wip-jace-shirt-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G15",
+    "file": "banner-women.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/aritzia-claudette-unreal-leather-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G16",
+    "file": "banner-new.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/adidas-chinese-new-year-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G17",
+    "file": "banner-savings.webp",
+    "method": "composite",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Ultrawide 3:1 editorial e-commerce still-life set. A long continuous pale honed limestone display plinth, near eye level, calm softly lit warm white plaster behind it. Visible stone top forms a flat landing surface from 46% to 83% of height, edge stays straight and horizontal, with a thin stone face in the bottom fifth. The top surface is wide enough for a coherent row of real product photo cutouts later. Side daylight slowly falls across the stone, a faint reflected light on the back wall, faint natural stone pores. A single refined architectural element, nothing else on it.",
+    "productPhotos": [
+      "public/products/adidas-arsenal-spzl-f-c-track-top/5.webp",
+      "public/products/adidas-samba-og/1.webp",
+      "public/products/fossil-raquel-mini-18mm/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Honed pale limestone ledge, plaster wall and natural window shadows",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      },
+      {
+        "what": "Folded jacket arrangement, blank price tags and soft contact shadows",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The product grouping allows the live savings heading to sit on the left.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G18",
+    "file": "home-edit.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/abercrombie-slim-zip-faux-suede-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G19",
+    "file": "home-edit-mobile.webp",
+    "method": "editorial crop",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "productPhotos": [
+      "public/products/abercrombie-slim-zip-faux-suede-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Responsive editorial framing and unobtrusive background sampled from the original photo margins",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "notes": "The real catalog photograph remains intact. The page layers the collection title and shopping controls over the image.",
+    "webpQuality": 85
+  },
+  {
+    "id": "G20",
+    "file": "about-hero.webp",
+    "method": "composite",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Landscape 16:9 premium brand editorial still-life set. A large clean pale limestone display table seen from a roughly 25-degree elevated camera. Seamless unfilled pale top is the main object, spanning most of the width and about 40% to 84% of the frame height, with a clean stone front edge and subtly visible minimalist monolithic legs below the table. A quiet white plaster wall, gently directional filtered natural daylight and a thin soft shadow. View wide enough for one horizontal arrangement of clothes and accessories, no other objects on it.",
+    "productPhotos": [
+      "public/products/carhartt-wip-jace-shirt-jacket/3.webp",
+      "public/products/skims-teddy-boxy-zip-up-jacket/4.webp",
+      "public/products/adidas-samba-og/1.webp",
+      "public/products/new-balance-9060/1.webp",
+      "public/products/casio-g-shock-ga2100-1a1/1.webp",
+      "public/products/timex-waterbury-classic-moon-phase/1.webp",
+      "public/products/fossil-raquel-mini-18mm/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "Pale limestone display table, plaster wall and filtered daylight",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      },
+      {
+        "what": "Folded jacket arrangements and soft product contact shadows",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      }
+    ],
+    "date": "2026-12-07",
+    "webpQuality": 85
+  },
+  {
+    "id": "G21",
+    "file": "empty-bag.webp",
+    "method": "generated",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Square 1:1 still life, refined quiet packaging campaign. A freestanding unprinted natural kraft shopping bag seen slightly from above in three-quarter view with open top and correct simple twisted-paper handles. Empty brown paper interior clearly visible. Pale limestone and an off-white wall with soft directional daylight and its calm real shadow. Centered so easily recognizable at thumbnail size. The bag is the only object.",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Open unprinted kraft shopping bag on pale limestone",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      }
+    ],
+    "date": "2026-12-07",
+    "webpQuality": 85
+  },
+  {
+    "id": "G22",
+    "file": "not-found.webp",
+    "method": "generated",
+    "tool": "Built-in OpenAI ImageGen (model version was not exposed), Pillow 12.2.0, libwebp 1.6.0",
+    "prompt": "Photorealistic art-directed set photograph for an independent premium fashion store. Warm greige, chalk white and matte pale limestone, soft window daylight with subtle natural shadows, tactile quiet finish, realistic materials. No colored cast, fake film overlays, digitally rendered look, invented product, text, logos, signage, people or hands; only the set and specifically named prop. Landscape 4:3 photo of a single slender brushed steel clothing rail with exactly four bare delicate steel hangers, very lightly uneven, in a beautiful empty warm light gray room. Hangers occupy the horizontal middle area and catch soft light. Calm geometry, photographic contact shadow on pale floor, no wall-floor clutter. A gentle and sophisticated image for an empty fashion storefront page.",
+    "productPhotos": [],
+    "otherSources": [
+      {
+        "what": "Slim steel rail and four bare hangers in a room with window daylight",
+        "source": "generated",
+        "license": "OpenAI output terms",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/#content",
+        "tool": "Built-in OpenAI ImageGen (model version was not exposed)"
+      }
+    ],
+    "date": "2026-12-07",
+    "webpQuality": 85
+  },
+  {
+    "id": "G23",
+    "file": "og-fashion.png",
+    "method": "composite",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0, Sharp 0.35.4, librsvg 2.62.91",
+    "productPhotos": [
+      "public/products/aritzia-claudette-unreal-leather-jacket/1.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "White text panel and typesetting",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      },
+      {
+        "what": "Official POPDROPS horizontal light-background logo",
+        "source": "brand-identity/logos/popdrops-primary-light.svg",
+        "license": "POPDROPS project asset",
+        "tool": "Sharp 0.35.4, librsvg 2.62.91"
+      },
+      {
+        "what": "Space Grotesk 500 headline font",
+        "source": "node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "DM Sans 400 supporting text font",
+        "source": "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "The matching Fashion tile, including its original photo framing",
+        "source": "public/graphics/category-fashion.webp",
+        "license": "POPDROPS project asset"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G24",
+    "file": "og-footwear.png",
+    "method": "composite",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0, Sharp 0.35.4, librsvg 2.62.91",
+    "productPhotos": [
+      "public/products/new-balance-9060/7.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "White text panel and typesetting",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      },
+      {
+        "what": "Official POPDROPS horizontal light-background logo",
+        "source": "brand-identity/logos/popdrops-primary-light.svg",
+        "license": "POPDROPS project asset",
+        "tool": "Sharp 0.35.4, librsvg 2.62.91"
+      },
+      {
+        "what": "Space Grotesk 500 headline font",
+        "source": "node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "DM Sans 400 supporting text font",
+        "source": "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "Existing Footwear tile with its recorded scene and product sources",
+        "source": "public/graphics/category-footwear.webp",
+        "license": "POPDROPS project asset"
+      }
+    ],
+    "date": "2026-12-07"
+  },
+  {
+    "id": "G25",
+    "file": "og-watches.png",
+    "method": "composite",
+    "tool": "Pillow 12.2.0, libwebp 1.6.0, Sharp 0.35.4, librsvg 2.62.91",
+    "productPhotos": [
+      "public/products/swatch-what-if-see-thru-black/4.webp"
+    ],
+    "otherSources": [
+      {
+        "what": "White text panel and typesetting",
+        "source": "generated",
+        "license": "Original artwork created for POPDROPS",
+        "tool": "Pillow 12.2.0"
+      },
+      {
+        "what": "Official POPDROPS horizontal light-background logo",
+        "source": "brand-identity/logos/popdrops-primary-light.svg",
+        "license": "POPDROPS project asset",
+        "tool": "Sharp 0.35.4, librsvg 2.62.91"
+      },
+      {
+        "what": "Space Grotesk 500 headline font",
+        "source": "node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "DM Sans 400 supporting text font",
+        "source": "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "what": "Existing Watches tile with its recorded scene and product sources",
+        "source": "public/graphics/category-watches.webp",
+        "license": "POPDROPS project asset"
+      }
+    ],
+    "date": "2026-12-07"
+  }
+]

@@ -1,13 +1,18 @@
 "use client";
 
-import { productSorts } from "@/lib/catalog";
-
-export function CatalogSort({ sort }: { sort: string }) {
+/** A select inside the catalog's GET form that applies itself on change; the form's submit button covers no-script. */
+export function SubmitSelect({ id, name, label, value, options }: {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  options: [value: string, label: string][];
+}) {
   return (
-    <div className="catalog-sort">
-      <label htmlFor="catalog-sort">Sort by</label>
-      <select id="catalog-sort" name="sort" key={sort} defaultValue={sort} onChange={(event) => event.currentTarget.form?.requestSubmit()}>
-        {Object.entries(productSorts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+    <div className="filter-select">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} name={name} key={value} defaultValue={value} onChange={(event) => event.currentTarget.form?.requestSubmit()}>
+        {options.map(([optionValue, optionLabel]) => <option key={optionValue} value={optionValue}>{optionLabel}</option>)}
       </select>
     </div>
   );

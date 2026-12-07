@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { Check, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
-import { categories, categoryLabel, productImage, products, type Product } from "@/lib/catalog";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import Image from "next/image";
+import { brandOf, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
 import { formatPrice, localPrice } from "@/lib/markets";
-import { maxBagQuantity } from "@/lib/bag";
+import { bagKey, maxBagQuantity } from "@/lib/bag";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
-import { useEffect, useId, useState } from "react";
-import { m } from "motion/react";
 
 export function useBagConfirmation(slug: string) {
   const { addMany } = useStore();
@@ -16,9 +16,7 @@ export function useBagConfirmation(slug: string) {
 
   useEffect(() => {
     if (!confirmation.visible) return;
-    const timer = window.setTimeout(() => {
-      setConfirmation((current) => ({ ...current, visible: false }));
-    }, 1250);
+    const timer = window.setTimeout(() => setConfirmation((current) => ({ ...current, visible: false })), 1400);
     return () => window.clearTimeout(timer);
   }, [confirmation]);
 
@@ -30,115 +28,136 @@ export function useBagConfirmation(slug: string) {
   return { confirmation, confirm };
 }
 
-function QuickAdd({ product }: { product: Product }) {
-  const { ready } = useStore();
-  const { confirmation, confirm } = useBagConfirmation(product.slug);
-  return (
-    <m.button type="button" className="icon-button quick-add add-control" data-added={confirmation.visible} aria-label={`Add ${product.name} to bag`} disabled={!ready} whileTap={{ scale: .96 }} onClick={() => confirm()}>
-      <span key={confirmation.revision} className="bag-action-icon" aria-hidden="true">{confirmation.visible ? <Check size={20} strokeWidth={2.5} /> : <ShoppingBag size={18} />}</span>
-    </m.button>
-  );
+/** True when any line of this product is in the bag: drawn as the tape band on its label. */
+function useInBag(slug: string) {
+  const { bag } = useStore();
+  return bag.some((line) => line.slug === slug);
 }
 
-export function Price({ product }: { product: Product }) {
+/** The markdown: our price, the brand's retail struck through, and the percentage off. */
+export function Price({ product, badge = false, size = "card" }: { product: Product; badge?: boolean; size?: "card" | "large" }) {
   const { market } = useStore();
-  const price = localPrice(product.price, market);
-  const compare = localPrice(product.compareAt ?? 0, market);
+  const off = discountPercent(product);
   return (
-    <div className="prices">
-      <strong>{formatPrice(price, market)}</strong>
-      {compare > price && <><del>{formatPrice(compare, market)}</del><span className="discount">−{Math.round((compare - price) * 100 / compare)}%</span></>}
-    </div>
+    <p className="price" data-size={size}>
+      <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(localPrice(product.price, market), market)}</strong>
+      {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, market), market)}</del>}
+      {off > 0 && badge && <span className="price-off">{off}% off</span>}
+    </p>
   );
 }
 
-export function Favorite({ product }: { product: Product }) {
+/** What the shopper keeps, from the two prices already on the label. */
+export function Savings({ product }: { product: Product }) {
+  const { market } = useStore();
+  const saved = savings(product);
+  return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, market), market)} on the brand&apos;s own price.</p> : null;
+}
+
+export function Favorite({ product, labelled = false }: { product: Product; labelled?: boolean }) {
   const { favorites, toggleFavorite } = useStore();
   const active = favorites.includes(product.slug);
-  return <button type="button" className="icon-button favorite" aria-pressed={active} aria-label={`Save ${product.name}`} onClick={() => toggleFavorite(product.slug)}><Heart size={18} aria-hidden="true" fill={active ? "currentColor" : "none"} /></button>;
+  return (
+    <button type="button" className={labelled ? "save-button" : "icon-button save-pin"} aria-pressed={active}
+      aria-label={labelled ? undefined : `Save ${product.name}`} onClick={() => toggleFavorite(product.slug)}>
+      <Heart size={18} aria-hidden="true" fill={active ? "currentColor" : "none"} />
+      {labelled && <span>{active ? "Saved" : "Save"}</span>}
+    </button>
+  );
 }
 
+/** A product card: photo (second photo on hover), brand, name, price. The whole card is one link. */
 export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
-  const href = `/products/${product.slug}`;
+  const href = productHref(product.slug);
+  const inBag = useInBag(product.slug);
+  const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
   return (
-    <m.article className="product-card" initial={eager ? false : { y: 6 }}
-      whileInView={{ y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .27, ease: "easeOut" }}>
-      <div className="product-picture">
-        <Link className="product-image-link" href={href} tabIndex={-1} aria-hidden="true">
-          <ProductThumbnail src={productImage(product.slug)} width={512} height={512} sizes="(max-width: 560px) 45vw, (max-width: 920px) 31vw, 25vw" loading={eager ? "eager" : "lazy"} unoptimized={Boolean(product.photo)} />
+    <article className="card" data-in-bag={inBag}>
+      <div className="card-photo">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
+          <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 40rem) 46vw, (max-width: 60rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
+          {second && <Image className="card-photo-alt" src={second} alt="" width={600} height={750} sizes="(max-width: 60rem) 31vw, 23vw" loading="lazy" />}
         </Link>
-        {product.tags.includes("new") && <span className="product-badge">Just dropped</span>}
         <Favorite product={product} />
       </div>
-      <div className="product-info">
-        <div>
-          <p className="caption">{categoryLabel(product.category)}</p>
-          <h3><Link href={href}>{product.name}</Link></h3>
-          <Price product={product} />
-        </div>
-        {product.variants
-          ? <Link href={href} className="icon-button quick-add" aria-label={`Choose options for ${product.name}`}><Plus size={20} /></Link>
-          : <QuickAdd product={product} />}
+      <div className="card-body">
+        <p className="card-brand">{brandOf(product)}</p>
+        <h3 className="card-name"><Link href={href}>{product.name}</Link></h3>
+        <Price product={product} badge />
+        {inBag && <p className="card-state">In your bag</p>}
       </div>
-    </m.article>
+    </article>
   );
 }
 
-export function SavedProducts() {
-  const { favorites } = useStore();
+export function SavedProducts({ emptyArt }: { emptyArt?: ReactNode }) {
+  const { favorites, ready } = useStore();
   const saved = products.filter(({ slug }) => favorites.includes(slug));
-  if (!saved.length) return <div className="saved-products"><p>Save products with the heart button to find them here.</p><Link className="button button-primary" href="/shop">Browse drops</Link></div>;
-  return <div className="saved-products product-grid">{saved.map((product) => <ProductCard key={product.slug} product={product} />)}</div>;
-}
-
-export function TrendingProducts({ catalog }: { catalog: Product[] }) {
-  const [category, setCategory] = useState("all");
-  const visible = category === "all" ? catalog.slice(0, 4) : catalog.filter((item) => item.category === category);
-  return (
-    <>
-      <div className="chips" aria-label="Filter trending products">
-        {[{ slug: "all", label: "All drops" }, ...categories].map(({ slug, label }) =>
-          <button type="button" className="chip" aria-pressed={category === slug} onClick={() => setCategory(slug)} key={slug}>{label}</button>)}
+  if (!ready) return <p role="status" className="muted">Loading your saved finds…</p>;
+  if (!saved.length) return (
+    <div className="empty-state">
+      <div className="empty-illustration">
+        {emptyArt}
+        <h2 className="empty-illustration-label">Nothing saved yet.</h2>
       </div>
-      {visible.length ? <div className="product-grid">{visible.map((product) => <ProductCard product={product} key={product.slug} />)}</div>
-        : <p className="catalog-count" role="status">No trending items in this category. <Link className="inline-link" href={`/collections/${category}`}>Browse the collection</Link></p>}
-    </>
+      <p>Tap the heart on any label to keep it here for later.</p>
+      <Link className="button button-primary" href="/shop">Shop all products</Link>
+    </div>
   );
+  return <div className="card-grid">{saved.map((product) => <ProductCard key={product.slug} product={product} />)}</div>;
 }
 
 export function QuantityStepper({ quantity, onChange, item }: { quantity: number; onChange: (next: number) => void; item: string }) {
   return (
     <div className="quantity" role="group" aria-label={`Quantity of ${item}`}>
-      <button type="button" disabled={quantity <= 1} aria-label={`Decrease quantity of ${item}`} onClick={() => onChange(quantity - 1)}><Minus size={13} aria-hidden="true" /></button>
-      <span aria-live="polite">{quantity}</span>
-      <button type="button" disabled={quantity >= maxBagQuantity} aria-label={`Increase quantity of ${item}`} onClick={() => onChange(quantity + 1)}><Plus size={13} aria-hidden="true" /></button>
+      <button type="button" disabled={quantity <= 1} aria-label={`Decrease quantity of ${item}`} onClick={() => onChange(quantity - 1)}><Minus size={14} aria-hidden="true" /></button>
+      <span aria-live="polite" className="num">{quantity}</span>
+      <button type="button" disabled={quantity >= maxBagQuantity} aria-label={`Increase quantity of ${item}`} onClick={() => onChange(quantity + 1)}><Plus size={14} aria-hidden="true" /></button>
     </div>
   );
 }
 
-export function ProductPurchase({ product, colour, initialSize = "" }: { product: Product; colour?: string; initialSize?: string }) {
-  const sizeLabel = useId();
+/** Size, quantity and Add to bag. Sizes are a radio group so the chosen one carries its notch. */
+export function ProductPurchase({ product, colour, initialSize = "", compact = false }: { product: Product; colour?: string; initialSize?: string; compact?: boolean }) {
+  const legend = useId();
+  const sizeError = useId();
   const [variant, setVariant] = useState(initialSize);
   const [quantity, setQuantity] = useState(1);
+  const [missingSize, setMissingSize] = useState(false);
+  const { bag, ready } = useStore();
   const { confirmation, confirm } = useBagConfirmation(product.slug);
+  const inBag = bag.some((line) => bagKey(line) === bagKey({ slug: product.slug, variant, colour: colour ?? product.colourways?.[0]?.id }));
+
   return (
-    <form className="purchase" onSubmit={(event) => { event.preventDefault(); confirm(variant, quantity, colour); }}>
+    <form className="purchase" data-compact={compact} noValidate onSubmit={(event) => {
+      event.preventDefault();
+      if (product.variants && !variant) { setMissingSize(true); return; }
+      confirm(variant, quantity, colour);
+    }}>
       {product.variants && (
-        <label><span id={sizeLabel}>Size</span>
-          <select aria-labelledby={sizeLabel} value={variant} required onChange={(event) => setVariant(event.target.value)}>
-            <option value="">Select a size</option>
-            {product.variants.map((size) => <option key={size} value={size}>{size}</option>)}
-          </select>
-        </label>
+        <fieldset className="sizes" aria-describedby={missingSize ? sizeError : undefined}>
+          <legend id={legend}>Size</legend>
+          <div className="size-grid">
+            {product.variants.map((size) => (
+              <label key={size} className="size-chip">
+                <input type="radio" name={`size-${product.slug}`} value={size} checked={variant === size}
+                  onChange={() => { setVariant(size); setMissingSize(false); }} />
+                <span>{size}</span>
+              </label>
+            ))}
+          </div>
+          {missingSize && <p className="field-error" id={sizeError} role="alert">Pick a size first.</p>}
+        </fieldset>
       )}
-      <div className="purchase-quantity"><span>Quantity</span><QuantityStepper quantity={quantity} onChange={setQuantity} item={product.name} /></div>
-      <div className="purchase-actions">
-        <button className="button button-primary add-control" type="submit" data-added={confirmation.visible}>
-          <span key={confirmation.revision} className="bag-action-icon" aria-hidden="true">{confirmation.visible ? <Check size={18} strokeWidth={2.5} /> : <ShoppingBag size={18} />}</span>
+      <div className="purchase-row">
+        {!compact && <QuantityStepper quantity={quantity} onChange={setQuantity} item={product.name} />}
+        <button className="button button-primary add-to-bag" type="submit" disabled={!ready} data-added={confirmation.visible}>
+          <span key={confirmation.revision} aria-hidden="true">{confirmation.visible ? <Check size={18} strokeWidth={2.5} /> : <ShoppingBag size={18} />}</span>
           {confirmation.visible ? "Added to bag" : "Add to bag"}
         </button>
-        <Favorite product={product} />
+        {!compact && <Favorite product={product} labelled />}
       </div>
+      {inBag && !confirmation.visible && <p className="tape-note">This size is already in your bag.</p>}
     </form>
   );
 }

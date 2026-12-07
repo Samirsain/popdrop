@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Clock3 } from "lucide-react";
+import { Check, Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { productImage, products } from "@/lib/catalog";
 import { formatPrice, markets } from "@/lib/markets";
 import { completeStripePurchase } from "./checkout";
 import { useStore } from "./store-context";
-import { ParcelPreview } from "./animation/parcel-preview";
 
 export type ReceiptView = {
   reference: string;
@@ -19,30 +20,32 @@ export type ReceiptView = {
 
 export function LastOrderLink() {
   const { lastOrder } = useStore();
-  return lastOrder ? <Link href={lastOrder} prefetch={false}>View last order</Link> : null;
+  return lastOrder ? <li><Link href={lastOrder} prefetch={false}>View last order</Link></li> : null;
 }
 
 export function OrderUnavailable({ retry }: { retry?: string }) {
   return (
-    <div className="shell section purchase-page">
-      <div className="purchase-card purchase-empty">
-        <h1>{retry ? "We couldn’t load your order" : "Order details unavailable"}</h1>
-        <p className="purchase-muted">{retry ? "Try refreshing your confirmation." : "Open your confirmation in the browser you used for checkout."}</p>
-        {retry && <a className="button button-primary" href={retry}>Refresh order status</a>}
-        <Link className={`button ${retry ? "button-outline" : "button-primary"}`} href="/checkout">Back to checkout</Link>
+    <div className="container page-pad">
+      <div className="empty-state">
+        <h1>{retry ? "We couldn’t load your order." : "Order details unavailable."}</h1>
+        <p>{retry ? "Try refreshing your confirmation." : "Open your confirmation in the browser you used for checkout."}</p>
+        <div className="empty-actions">
+          {retry && <a className="button button-primary" href={retry}>Refresh order status</a>}
+          <Link className={`button ${retry ? "button-quiet" : "button-primary"}`} href="/checkout">Back to checkout</Link>
+        </div>
       </div>
     </div>
   );
 }
 
-export function DemoOrderConfirmation() {
+export function DemoOrderConfirmation({ packing }: { packing: string | null }) {
   const { demoReceipt, ready } = useStore();
-  if (!ready) return <div className="shell section purchase-page"><p role="status">Loading your order…</p></div>;
+  if (!ready) return <div className="container page-pad"><p role="status">Loading your order…</p></div>;
   if (!demoReceipt) return <OrderUnavailable />;
   const { id, created, items, market, total } = demoReceipt;
   const price = (amount: number) => formatPrice(amount, market);
 
-  return <OrderConfirmation receipt={{
+  return <OrderConfirmation packing={packing} receipt={{
     reference: id,
     status: "demo",
     date: new Intl.DateTimeFormat(markets[market].locale, { dateStyle: "long" }).format(created),
@@ -52,7 +55,21 @@ export function DemoOrderConfirmation() {
   }} />;
 }
 
-export function OrderConfirmation({ receipt, stripe }: { receipt: ReceiptView; stripe?: { id: string; attempt: string } }) {
+/** The order laid out on the packing bench: the delivered artwork, or the ordered products' own photos. */
+function PackedOrder({ items, packing }: { items: ReceiptView["items"]; packing: string | null }) {
+  if (packing) return <Image className="packed-art" src={packing} alt="Your POPDROPS order packed in a kraft box with white tissue" width={1600} height={1200} unoptimized />;
+  const photos = items.flatMap(({ label }) => {
+    const product = products.find(({ name }) => name === label.split(" · ")[0]);
+    return product ? [{ src: productImage(product.slug), name: product.name }] : [];
+  }).slice(0, 4);
+  return (
+    <ul className="packed-items" role="list" data-count={photos.length}>
+      {photos.map(({ src, name }) => <li key={name}><Image src={src} alt={name} width={400} height={500} sizes="(max-width: 60rem) 45vw, 18vw" /></li>)}
+    </ul>
+  );
+}
+
+export function OrderConfirmation({ receipt, stripe, packing }: { receipt: ReceiptView; stripe?: { id: string; attempt: string }; packing: string | null }) {
   const title = useRef<HTMLHeadingElement>(null);
   const id = stripe?.id;
   const attempt = stripe?.attempt;
@@ -65,41 +82,40 @@ export function OrderConfirmation({ receipt, stripe }: { receipt: ReceiptView; s
 
   return (
     <div className="confirmation">
-      <div className="shell confirmation-shell">
-        <section className="confirmation-grid" data-pending={pending} aria-labelledby="order-title">
+      <section className="confirmation-head" data-pending={pending} data-packed={Boolean(packing && !pending)} aria-labelledby="order-title">
+        {!pending && packing && <div className="packed-cover" data-graphic="confirmation-packing"><PackedOrder items={receipt.items} packing={packing} /></div>}
+        <div className="container confirmation-layout">
           <div className="confirmation-copy">
-            <div className="confirmation-status">
-              <span className="confirmation-mark" aria-hidden="true">
-                {pending ? <Clock3 size={17} strokeWidth={1.8} /> : <Check size={17} strokeWidth={2} />}
-              </span>
-              <p>{pending ? "Payment pending" : demo ? "Demo order placed" : "Order confirmed"}</p>
-            </div>
-            <h1 tabIndex={-1} ref={title} id="order-title">{pending ? "Payment processing" : "Good things are on the way."}</h1>
-            <p className="confirmation-message">{pending ? "Stripe is checking your test payment. Refresh to see the latest status."
-              : demo ? "Your demo order is saved in this browser. No payment was taken."
-                : "Stripe confirmed your test order. Your receipt is ready."}</p>
-            <dl className="confirmation-reference"><dt>Order number</dt><dd>{receipt.reference}</dd></dl>
+            <p className="status-chip" role="status">
+              {pending ? <Clock3 size={16} aria-hidden="true" /> : <Check size={16} strokeWidth={2.5} aria-hidden="true" />}
+              {pending ? "Payment pending" : demo ? "Test order placed" : "Order confirmed"}
+            </p>
+            <h1 tabIndex={-1} ref={title} id="order-title">{pending ? "Payment processing." : "Good things are on the way."}</h1>
+            <p className="lead">{pending ? "Stripe is checking your test payment. Refresh to see the latest status."
+              : demo ? "Your test order is saved in this browser. No payment was taken and nothing ships."
+                : "Stripe confirmed your test order. Your receipt is below."}</p>
+            <dl className="order-number"><dt>Order number</dt><dd className="num">{receipt.reference}</dd></dl>
             <div className="confirmation-actions">
               {pending && id && <a className="button button-primary" href={`/checkout/success?session_id=${id}`}>Refresh order status</a>}
-              <Link href="/shop" className="confirmation-shop">Continue shopping <ArrowRight size={17} aria-hidden="true" /></Link>
-              <a href="#order-receipt" className="confirmation-receipt-link">View receipt <ArrowDown size={14} aria-hidden="true" /></a>
+              <Link href="/shop" className={pending ? "text-link" : "button"}>Keep shopping</Link>
+              <a href="#order-receipt" className="text-link">View receipt</a>
             </div>
           </div>
-          {!pending && <ParcelPreview key={receipt.reference} orderId={id ?? receipt.reference} items={receipt.items} />}
-        </section>
-        <section className="confirmation-receipt" id="order-receipt" aria-labelledby="receipt-title">
-          <div className="confirmation-receipt-heading"><h2 id="receipt-title">Order details</h2><p>{receipt.date}</p></div>
-          <ul className="confirmation-lines">
-            {receipt.items.map((item) => (
-              <li key={item.id}><div><strong>{item.label}</strong><small>Qty {item.qty}</small></div><strong>{item.total}</strong></li>
-            ))}
-          </ul>
-          <dl className="confirmation-totals">
-            {receipt.country && <div><dt>Region</dt><dd>{receipt.country}</dd></div>}
-            <div><dt>{demo ? "Demo total" : "Order total"}</dt><dd>{receipt.total}</dd></div>
-          </dl>
-        </section>
-      </div>
+          {!pending && !packing && <div className="confirmation-art" data-graphic="confirmation-packing"><PackedOrder items={receipt.items} packing={null} /></div>}
+        </div>
+      </section>
+      <section className="container receipt" id="order-receipt" aria-labelledby="receipt-title">
+        <div className="receipt-head"><h2 id="receipt-title">Receipt</h2><p>{receipt.date}</p></div>
+        <ul className="receipt-lines" role="list">
+          {receipt.items.map((item) => (
+            <li key={item.id}><div><strong>{item.label}</strong><small>Qty {item.qty}</small></div><strong className="num">{item.total}</strong></li>
+          ))}
+        </ul>
+        <dl className="receipt-totals">
+          {receipt.country && <div><dt>Region</dt><dd>{receipt.country}</dd></div>}
+          <div><dt>{demo ? "Test total" : "Order total"}</dt><dd className="num">{receipt.total}</dd></div>
+        </dl>
+      </section>
     </div>
   );
 }
