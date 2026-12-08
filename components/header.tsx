@@ -14,9 +14,8 @@ import { QuantityStepper } from "./product-card";
 import { SearchPanel } from "./search-panel";
 import { useStore } from "./store-context";
 
-const aisles = shopCategories.map(({ slug, label }) => ({ label, href: `/collections/${slug}` }));
 const more = [{ label: "Women", href: "/collections/women" }, { label: "Men", href: "/collections/men" }];
-const primaryLinks = [...more, { label: "New in", href: "/collections/new" }, ...aisles];
+const primaryLinks = [{ label: "Shop all", href: "/shop" }, ...more, { label: "New in", href: "/collections/new" }];
 
 export function RegionSelect({ id }: { id: string }) {
   const { market, setMarket } = useStore();

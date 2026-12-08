@@ -1,170 +1,213 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
-import { CategoryBento } from "@/components/category-grid";
+import { ArrowRight, Plus } from "lucide-react";
+import "@fontsource/anton/latin-400.css";
 import { Graphic } from "@/components/graphic";
-import { HeroTag } from "@/components/home/hero-tag";
-import { BrandDirectory, NewArrivals, PairSwitcher, PriceRule } from "@/components/home-sections";
-import { HeroMotion, Parallax, Reveal } from "@/components/motion/motion";
+import { NewArrivals, ShopByEdit } from "@/components/home-sections";
+import { HeroMotion, Reveal } from "@/components/motion/motion";
 import { Price } from "@/components/product-card";
-import { brands, collectionProducts, findProduct, outfitPairs, productHref, productImage, shopCategories } from "@/lib/catalog";
-import { graphicAlt, graphics, graphicSrc, pickGraphic } from "@/lib/graphics";
+import { brands, categoryLabel, collectionProducts, findProduct, productHref, productImage, products, shopCategories } from "@/lib/catalog";
+import { catalogHref } from "@/lib/catalog-search";
+import { graphicAlt, graphicSrc, pickGraphic, type GraphicId } from "@/lib/graphics";
 
-const campaignPhoto = "/products/new-balance-9060/8.webp";
-const editPhoto = "/products/abercrombie-slim-zip-faux-suede-jacket/4x5/1.webp";
-const pairPicks = {
-  men: ["carhartt-wip-jace-shirt-jacket", "adidas-arsenal-spzl-f-c-track-top", "polo-ralph-lauren-striped-logo-rugby"],
-  women: ["skims-teddy-boxy-zip-up-jacket", "adidas-originals-zebra-faux-fur-jacket", "abercrombie-wool-blend-barn-jacket"],
-};
-const pick = (slugs: string[]) => slugs.flatMap((slug) => outfitPairs.filter(({ top }) => top.slug === slug));
+const featuredSlug = "new-balance-9060";
+const styledSlugs = ["stussy-8-ball-hoodie", "new-balance-9060", "timex-t80"];
+const heroPieceSlug = "aritzia-claudette-unreal-leather-jacket";
+const fashion = collectionProducts("fashion");
+const aisleList = shopCategories.map(({ label }, index) => index ? label.toLowerCase() : label).join(", ").replace(/, (?=[^,]+$)/, " and ");
+const editOptions: { id: string; title: string; description: string; href: string; linkLabel: string; art: GraphicId[]; product: string; count: number }[] = [
+  { id: "women", title: "Women", description: "Leather, faux suede and knit layers with relaxed trousers and denim.", href: catalogHref("/collections/fashion", { gender: "women" }), linkLabel: "Shop women",
+    art: ["art-edit-women", "home-edit-mobile", "art-collection-women"], product: "aritzia-claudette-unreal-leather-jacket", count: fashion.filter(({ tags }) => tags.includes("women")).length },
+  { id: "men", title: "Men", description: "Workwear jackets, hoodies and track tops with cargo and carpenter pants.", href: catalogHref("/collections/fashion", { gender: "men" }), linkLabel: "Shop men",
+    art: ["art-edit-men", "art-editorial-winter", "art-collection-men"], product: "carhartt-wip-jace-shirt-jacket", count: fashion.filter(({ tags }) => tags.includes("men")).length },
+  { id: "accessories", title: "Accessories", description: "Sneakers from Nike, adidas and New Balance, and watches from Fossil, Casio, Swatch and Timex.", href: "/categories", linkLabel: "Shop footwear and watches",
+    art: ["art-edit-accessories", "category-footwear", "art-category-footwear"], product: "new-balance-9060", count: products.length - fashion.length },
+];
+// Transparent product cutouts first (codex-cutouts.md), then the framed category art.
+const storyArt: [GraphicId[], string, string, string][] = [
+  [["art-story-footwear", "art-category-footwear", "category-footwear"], "02", "Footwear", "/collections/sneakers"],
+  [["art-story-fashion", "art-category-fashion", "category-fashion"], "01", "Fashion", "/collections/fashion"],
+  [["art-story-watches", "art-category-watches", "category-watches"], "03", "Watches", "/collections/watches"],
+];
+const questions = [
+  ["How are POPDROPS prices set?", "Each product shows its brand’s listed US retail price beside the POPDROPS price. We price it 30% below that retail reference."],
+  ["Can I place a real order?", "This storefront is a preview. Checkout runs in test mode and no order ships."],
+  ["Where can I see the available sizes?", "Choose from the sizes shown on each product page. Watches and other items sold without a size choice can be added directly."],
+];
 
-/** Trending pieces, alternating aisles so the first row shows the whole store. */
+/** Trending pieces, alternating aisles so the rail shows the whole store. */
 function justDropped(count: number) {
   const trending = collectionProducts("trending");
-  const lanes = ["fashion", "sneakers", "watches"].map((category) => trending.filter((product) => product.category === category));
+  const lanes = ["fashion", "sneakers", "watches"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
   const mixed = [];
   for (let i = 0; mixed.length < count && i < trending.length; i++) for (const lane of lanes) if (lane[i] && mixed.length < count) mixed.push(lane[i]);
   return mixed;
 }
 
-/** The campaign photo: 2.0 art when Codex delivers it, else the current campaign file, else the real New Balance shot. */
-function HeroPhoto() {
-  const wideId = pickGraphic("art-hero", "hero-campaign");
-  const tallId = pickGraphic("art-hero-mobile", "hero-campaign-mobile");
-  const wide = (wideId && graphicSrc(wideId, { versioned: true })) || campaignPhoto;
-  const tall = tallId && graphicSrc(tallId, { versioned: true });
-  const { width, height } = wideId ? graphics[wideId] : { width: 880, height: 880 };
+/** POP / DROPS set in Anton and stretched to one width, with an orange band cut through the letters. */
+function HeroWordmark() {
   return (
-    <picture className="hero-photo" data-hero-photo>
-      {tall && <source media="(max-width: 63.99rem)" srcSet={tall} />}
-      <img src={wide} alt={wideId ? graphicAlt(wideId) : "Two models wearing New Balance 9060 sneakers"} width={width} height={height} fetchPriority="high" decoding="async" />
-    </picture>
+    <svg className="hero-wordmark" viewBox="0 0 1060 840" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="hero-word-shape">
+          <text x="0" y="392" textLength="1060" lengthAdjust="spacingAndGlyphs">POP</text>
+          <text x="0" y="834" textLength="1060" lengthAdjust="spacingAndGlyphs">DROPS</text>
+        </clipPath>
+      </defs>
+      <g clipPath="url(#hero-word-shape)" data-hero-mark>
+        <rect width="1060" height="840" fill="currentColor" />
+        <path d="M10 840 1060 126V256L200 840Z" className="hero-accent" data-hero-accent />
+      </g>
+    </svg>
   );
 }
 
 export default function HomePage() {
-  const alphabetical = [...brands].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })).map(({ name, slug, count }) => ({ name, slug, count }));
-  const featured = findProduct("new-balance-9060");
-  const newProducts = collectionProducts("new");
-  const tagPoster = graphicSrc(pickGraphic("art-pop-tag-svg", "art-pop-tag") ?? "art-pop-tag");
-  const editArt = pickGraphic("art-editorial-winter", "home-edit") ?? "home-edit";
-  const savingsArt = graphicSrc("art-savings-tag", { versioned: true });
-  const orbit = graphicSrc("art-orbit", { versioned: true });
-  const grain = graphicSrc("art-grain");
-  const texture = grain ? { "--grain": `url("${grain}")` } as CSSProperties : undefined;
+  const featured = findProduct(featuredSlug);
+  const heroPiece = findProduct(heroPieceSlug);
+  const styled = styledSlugs.flatMap((slug) => findProduct(slug) ?? []);
+  const cutout = graphicSrc("art-hero-cutout", { versioned: true });
+  const edits = editOptions.map(({ art, product, ...option }) => {
+    const graphic = pickGraphic(...art);
+    return { ...option, image: (graphic && graphicSrc(graphic, { versioned: true })) || productImage(product), alt: graphic ? graphicAlt(graphic) : "", cutout: Boolean(graphic?.startsWith("art-edit-")) };
+  });
 
   return (
     <div className="home-shop">
-      <HeroMotion className="hero on-dark with-grain" aria-labelledby="hero-title" style={texture}>
+      <HeroMotion className="hero" aria-labelledby="hero-title">
         <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="kicker" data-hero-fade>Curated finds / 01</p>
-            <h1 id="hero-title">
-              <span className="hero-line" data-hero-line><span>Find what&apos;s</span></span>
-              <span className="hero-line" data-hero-line><span>popping<span className="lime">.</span></span></span>
-            </h1>
-            <p className="hero-sub" data-hero-fade>Fashion, sneakers and watches from brands you know — 30% below listed US brand retail.</p>
-            <div className="hero-actions" data-hero-fade>
-              <Link className="button button-primary" href="/shop">Explore the drops <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link className="button button-ghost" href="/collections/new">Shop new arrivals</Link>
-            </div>
-            <p className="hero-index" aria-hidden="true">The Drop Studio / 001</p>
-          </div>
           <div className="hero-stage">
-            <HeroPhoto />
-            {orbit && <span className="hero-orbit mask-art" style={{ "--art": `url("${orbit}")` } as CSSProperties} aria-hidden="true" />}
-            <HeroTag poster={tagPoster} />
+            <HeroWordmark />
+            {cutout && <Image className="hero-cutout" data-hero-photo src={cutout} alt="Two models in layered streetwear and New Balance 9060 sneakers"
+              width={880} height={1100} unoptimized loading="eager" fetchPriority="high" />}
+          </div>
+          <div className="hero-copy">
+            <p className="kicker hero-kicker" data-hero-fade>Curated finds</p>
+            <h1 id="hero-title">
+              <span className="hero-line" data-hero-line><span>Wear less.</span></span>
+              <span className="hero-line hero-line-accent" data-hero-line><span>Mean more.</span></span>
+            </h1>
+            <p className="hero-sub" data-hero-fade>Fashion, sneakers and watches from brands you know, each 30% under its listed US retail price.</p>
+            <ul className="hero-index" role="list" data-hero-fade>
+              <li><span className="num">{products.length}</span> finds</li>
+              <li><span className="num">{brands.length}</span> brands</li>
+              <li>30% under US brand retail</li>
+              <li>{aisleList}</li>
+            </ul>
+            <div className="hero-actions" data-hero-fade>
+              <Link className="button button-primary" href="/shop">Shop the collection <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="text-link" href="/collections/new">Shop new in</Link>
+            </div>
             {featured && (
-              <Link className="hero-feature" href={productHref(featured.slug)}>
-                <Image src={productImage(featured.slug)} alt="" width={120} height={150} sizes="72px" />
-                <div>
-                  <p className="kicker">Featured find</p>
-                  <p className="hero-feature-name">{featured.name}</p>
-                  <Price product={featured} />
-                </div>
-                <ArrowUpRight size={18} aria-hidden="true" />
+              <Link className="hero-feature" href={productHref(featured.slug)} data-hero-fade>
+                <span className="kicker">Featured in this look</span>
+                <span className="hero-feature-name">{featured.name}</span>
+                <span className="hero-feature-price"><Price product={featured} /><span aria-hidden="true">·</span> View product <Plus size={13} aria-hidden="true" /></span>
               </Link>
             )}
           </div>
         </div>
       </HeroMotion>
 
-      <section className="value-strip" aria-label="Why shop POPDROPS">
-        <ul className="container value-list" role="list">
-          <li><a href="#brands-title"><strong className="num">{brands.length}</strong> brands you already know</a></li>
-          <li><Link href="/about"><strong>30% under</strong> each brand&apos;s US retail</Link></li>
-          <li><Link href="/categories"><strong className="num">{shopCategories.length}</strong> aisles: {shopCategories.map(({ label }) => label.toLowerCase()).join(", ")}</Link></li>
-        </ul>
-      </section>
-
-      <section className="section" aria-labelledby="new-title">
+      <section className="home-arrivals" aria-labelledby="new-title">
         <Reveal className="container">
-          <NewArrivals selections={{
-            all: justDropped(4),
-            women: newProducts.filter((product) => product.tags.includes("women")).slice(0, 4),
-            men: newProducts.filter((product) => product.tags.includes("men")).slice(0, 4),
-          }} />
+          <NewArrivals products={justDropped(10)} featured={featured} />
         </Reveal>
       </section>
 
-      <section className="section" aria-labelledby="categories-title">
-        <Reveal className="container">
-          <div className="section-head">
-            <h2 id="categories-title" data-reveal>Shop by category.</h2>
-            <Link className="text-link" href="/shop">Explore the catalog <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          </div>
-          <CategoryBento />
-        </Reveal>
-      </section>
+      <ShopByEdit edits={edits} />
 
-      <section className="edit-split" aria-labelledby="edit-title">
-        <Parallax className="edit-photo">
-          <Graphic id={editArt} className="edit-art" sizes="(max-width: 63.99rem) 100vw, 58vw">
-            <Image className="graphic-art" src={editPhoto} alt="A model wearing the Abercrombie Slim Zip Faux Suede Jacket" width={1000} height={1250} sizes="(max-width: 63.99rem) 100vw, 58vw" />
-          </Graphic>
-        </Parallax>
-        <div className="edit-panel on-dark with-grain" style={texture}>
-          <p className="kicker">The edit / Winter</p>
-          <h2 id="edit-title">The winter edit.</h2>
-          <p>Faux suede, wool blends and soft knits for colder days, each 30% under the brand&apos;s own US price.</p>
-          <Link className="button button-primary" href="/collections/new">Shop the edit <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="pairs-title">
+      <section className="editorial-story" aria-labelledby="story-title">
         <Reveal className="container">
-          <div className="section-head">
-            <div className="section-title">
-              <h2 id="pairs-title" data-reveal>Wear it together.</h2>
-              <p className="section-note">A top and a bottom picked as one outfit. Choose a size for each.</p>
+          <div className="story-heading">
+            <div>
+              <p className="kicker"><span className="num">03</span> — The standard</p>
+              <h2 id="story-title" className="display-head" data-reveal>Why<br />POPDROPS</h2>
+              <p className="story-note">How we pick finds and show the price clearly.</p>
             </div>
+            <p className="story-statement" data-reveal>We pick fashion, sneakers and watches from brands you know. You see the brand&apos;s own US retail price beside ours.</p>
           </div>
-          <PairSwitcher men={pick(pairPicks.men)} women={pick(pairPicks.women)} />
+          <ul className="story-gallery" role="list">
+            {storyArt.map(([art, index, label, href]) => {
+              const id = pickGraphic(...art);
+              return (
+                <li key={href}>
+                  <Link href={href}>
+                    {id && <Graphic id={id} className="story-photo" sizes="(max-width: 47.99rem) 90vw, 36vw" />}
+                    <span className="story-caption"><span className="num">{index}</span> — {label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <dl className="story-facts">
+            <div><dt><span className="num">01</span> Recognizable brands</dt><dd>{brands.length} brands across the catalog.</dd></div>
+            <div><dt><span className="num">02</span> Prices you can compare</dt><dd>The brand&apos;s US retail price sits beside ours.</dd></div>
+            <div><dt><span className="num">03</span> Three ways to shop</dt><dd>{aisleList}.</dd></div>
+            <div><dt><span className="num">04</span> Real product photos</dt><dd>See the actual items in the catalog.</dd></div>
+          </dl>
         </Reveal>
       </section>
 
-      <section className="proof on-dark" aria-labelledby="rule-title">
-        <div className="container proof-grid">
-          <div className="proof-copy">
-            {savingsArt && <span className="proof-art mask-art" style={{ "--art": `url("${savingsArt}")` } as CSSProperties} aria-hidden="true" />}
-            <p className="kicker">Price promise</p>
-            <p className="proof-figure num" aria-hidden="true">−30%</p>
-            <h2 id="rule-title">The brand&apos;s price, minus 30%.</h2>
-            <p className="lead">Every product shows the brand&apos;s own US retail beside ours, so the saving is easy to check.</p>
-            <Link className="text-link" href="/about">How POPDROPS works <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      <section className="home-looks" aria-labelledby="looks-title">
+        <Reveal className="container">
+          <div className="looks-head">
+            <div>
+              <p className="kicker"><span className="num">04</span> — Style it</p>
+              <h2 id="looks-title" className="display-head" data-reveal>Three finds.<br />Three ways.</h2>
+            </div>
+            <p className="section-note">Layer a streetwear staple with a chunky sneaker or a classic watch. Explore each item in the catalog.</p>
           </div>
-          <PriceRule slug="carhartt-wip-single-knee-pant" />
+          <div className="looks-grid">
+            <ol className="looks-row" role="list">
+              {styled.map((product) => (
+                <li key={product.slug} className="look-card">
+                  <Link href={productHref(product.slug)} className="look-photo" tabIndex={-1} aria-hidden="true">
+                    <Image src={productImage(product.slug)} alt="" width={600} height={750} sizes="(max-width: 47.99rem) 70vw, 21vw" />
+                  </Link>
+                  <p className="kicker">{categoryLabel(product.category)}</p>
+                  <h3>{product.name}</h3>
+                  <Price product={product} />
+                  <Link className="text-link" href={productHref(product.slug)}>View product<span className="sr-only">: {product.name}</span> <Plus size={14} aria-hidden="true" /></Link>
+                </li>
+              ))}
+            </ol>
+            {heroPiece && (
+              <article className="look-hero" aria-labelledby="look-hero-title">
+                <Link href={productHref(heroPiece.slug)} className="look-photo" tabIndex={-1} aria-hidden="true">
+                  <Image src={productImage(heroPiece.slug)} alt="" width={800} height={1000} sizes="(max-width: 63.99rem) 90vw, 28vw" />
+                </Link>
+                <p className="kicker">Hero piece</p>
+                <h3 id="look-hero-title">{heroPiece.name}</h3>
+                <Price product={heroPiece} size="large" />
+                <Link className="button button-primary" href={productHref(heroPiece.slug)}>View product<span className="sr-only">: {heroPiece.name}</span> <ArrowRight size={16} aria-hidden="true" /></Link>
+              </article>
+            )}
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="home-faq" aria-labelledby="home-faq-title">
+        <div className="container home-faq-grid">
+          <div>
+            <p className="kicker"><span className="num">05</span> — Good to know</p>
+            <h2 id="home-faq-title" className="display-head">Questions?</h2>
+            <Link className="text-link" href="/faq">See all questions <Plus size={14} aria-hidden="true" /></Link>
+          </div>
+          <div className="faq-list">
+            {questions.map(([question, answer], index) => (
+              <details key={question}><summary><span className="num">0{index + 1}</span>{question}</summary><p>{answer}</p></details>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="brands-title">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="brands-title">Brands A to Z.</h2>
-            <p className="section-note"><span className="num">{brands.length}</span> brands in the store.</p>
-          </div>
-          <BrandDirectory brands={alphabetical} />
+      <section className="home-campaign" aria-labelledby="campaign-title">
+        {cutout && <Image className="campaign-figures" src={cutout} alt="" width={880} height={1100} unoptimized loading="lazy" />}
+        <div className="container home-campaign-copy">
+          <p className="kicker"><span className="num">06</span> — New drops</p>
+          <h2 id="campaign-title">New drops, first.<span> See what just landed.</span></h2>
+          <Link className="button button-primary" href="/collections/new">Shop new arrivals <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
     </div>

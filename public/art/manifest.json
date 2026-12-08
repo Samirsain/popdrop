@@ -61,6 +61,31 @@
     "date": "2026-12-08"
   },
   {
+    "id": "C01",
+    "file": "hero-cutout.webp",
+    "width": 1320,
+    "height": 1650,
+    "bytes": 144160,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1320 × 1650, with the subject placed as follows: both people together, exactly as in the photo. Their combined outline spans 11–89% of the canvas width, centred, with heads from 2% and shoe soles at 98% of the height.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/new-balance-9060/8.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 48
+    },
+    "decorative": false,
+    "alt": "Two models in layered streetwear and New Balance 9060 sneakers",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
     "id": "G02",
     "file": "pop-tag-poster.webp",
     "width": 1024,
@@ -422,6 +447,161 @@
     },
     "decorative": true,
     "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C02",
+    "file": "edit-women.webp",
+    "width": 1200,
+    "height": 1500,
+    "bytes": 54546,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1200 × 1500, with the subject placed as follows: full body, head to toe, centred. Height spans 4–98% of the canvas, shoe soles at 98%.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/aritzia-claudette-unreal-leather-jacket/1.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 45
+    },
+    "decorative": false,
+    "alt": "A model in the Aritzia Claudette UnReal Leather Jacket",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C03",
+    "file": "edit-men.webp",
+    "width": 1200,
+    "height": 1500,
+    "bytes": 88836,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1200 × 1500, with the subject placed as follows: full body, centred, 4–98% of the height, soles at 98%. Keep his size consistent with C02, so both people look the same scale when the panel switches.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/polo-ralph-lauren-striped-logo-rugby/1.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 45
+    },
+    "decorative": false,
+    "alt": "A model in the Polo Ralph Lauren Striped Logo Rugby",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C04",
+    "file": "edit-accessories.webp",
+    "width": 1200,
+    "height": 1500,
+    "bytes": 119652,
+    "method": "cutout-composite",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1200 × 1500, with the subject placed as follows: cut out each product separately, then arrange them on one transparent canvas. Don't redraw or merge them. The sneaker sits in the lower half, about 90% of the canvas width, toe to the left, tilted up about 10°. The watch sits upper right, dial facing the camera, about 45% of the canvas height, slightly overlapping the sneaker's collar. The bottom of the sneaker sole is at about 94% of the height. No props, no shadow between them.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/air-jordan-4-retro-tour-yellow/2.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      },
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/fossil-neutra-chronograph/1.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 61,
+      "y": 62
+    },
+    "decorative": false,
+    "alt": "The Air Jordan 4 Retro \"Tour Yellow\" sneaker with the Fossil Neutra Chronograph watch",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C05",
+    "file": "story-footwear.webp",
+    "width": 1000,
+    "height": 1250,
+    "bytes": 84160,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1000 × 1250, with the subject placed as follows: the pair as photographed, 92% of the canvas width, centred, vertically centred at 55%. A rotation of up to 10° is fine if it fills the tall canvas better.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/nike-dunk-low-retro/3.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 55
+    },
+    "decorative": false,
+    "alt": "A pair of Nike Dunk Low Retro sneakers in light blue suede",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C06",
+    "file": "story-fashion.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 74218,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1600 × 1200, with the subject placed as follows: full body, centred horizontally. Height spans 3–97% of the canvas, soles at 97%. Leave the sides empty.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/skims-teddy-boxy-zip-up-jacket/1.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 45
+    },
+    "decorative": false,
+    "alt": "A model in the SKIMS Teddy Boxy Zip-Up Jacket",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "C07",
+    "file": "story-watches.webp",
+    "width": 1000,
+    "height": 1250,
+    "bytes": 66636,
+    "method": "cutout",
+    "tool": "OpenCV 5.1.0 and SciPy 1.18.1 (source-pixel masking and edge matting), Pillow 12.2.0 with libwebp 1.6.0",
+    "prompt": "Remove the background from this product photograph and return the subject on a fully transparent background. Keep the subject pixel-faithful: same pose, face, hair, garments, colours, textures, stitching, logos and text exactly as photographed. Do not redraw, restyle, recolour, relight, beautify or add anything. Clean, natural anti-aliased edges with fine hair strands kept, no white or grey halo, no colour spill from the old backdrop, no cast or contact shadow, no floor. Output a transparent PNG at 1000 × 1250, with the subject placed as follows: the whole watch, strap included, upright and centred. It spans 92% of the canvas height.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/fossil-carraway-30mm/1.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "The Fossil Carraway 30mm watch with a gold-tone case and brown leather strap",
     "approved": false,
     "date": "2026-12-08"
   }

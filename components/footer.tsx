@@ -1,28 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { shopCategories } from "@/lib/catalog";
-import { graphicSrc } from "@/lib/graphics";
 import { RegionSelect } from "./header";
 import { LastOrderLink } from "./order-confirmation";
 
 const groups = [
-  { title: "Aisles", pages: shopCategories.map(({ slug, label }) => [label, `/collections/${slug}`]) },
-  { title: "Shop", pages: [["All products", "/shop"], ["Men", "/collections/men"], ["Women", "/collections/women"], ["New arrivals", "/collections/new"], ["Biggest savings", "/collections/deals"], ["Under $100", "/collections/under"], ["Saved finds", "/saved"]] },
-  { title: "Help", pages: [["Contact", "/contact"], ["Shipping", "/shipping"], ["Returns", "/returns"], ["Questions", "/faq"]] },
-  { title: "POPDROPS", pages: [["About", "/about"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
+  { title: "Shop", pages: [["Shop all", "/shop"], ["Women", "/collections/women"], ["Men", "/collections/men"], ["New in", "/collections/new"], ...shopCategories.map(({ slug, label }) => [label, `/collections/${slug}`])] },
+  { title: "Help", pages: [["Contact us", "/contact"], ["Shipping", "/shipping"], ["Returns", "/returns"], ["Questions", "/faq"]] },
+  { title: "POPDROPS", pages: [["About", "/about"], ["Saved finds", "/saved"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
 ];
+const facts = ["30% under US brand retail", "Brand retail shown beside our price", "Prices in your currency", "Test-mode checkout, no order ships"];
 
 export function Footer({ showAccount }: { showAccount: boolean }) {
-  const asterisk = graphicSrc("art-asterisk", { versioned: true });
-  const grain = graphicSrc("art-grain");
   return (
-    <footer className="site-footer on-dark with-grain" style={grain ? { "--grain": `url("${grain}")` } as CSSProperties : undefined}>
+    <footer className="site-footer">
       <div className="container">
+        <p className="footer-title">Find what&apos;s<br />popping.</p>
         <div className="footer-links">
-          {groups.map((group) => (
+          {groups.map((group, index) => (
             <nav key={group.title} aria-labelledby={`footer-${group.title}`}>
-              <h2 id={`footer-${group.title}`}>{group.title}</h2>
+              <h2 id={`footer-${group.title}`}><span className="num">0{index + 1}</span> — {group.title}</h2>
               <ul role="list">
                 {group.pages.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
                 {group.title === "Help" && <>
@@ -32,14 +28,16 @@ export function Footer({ showAccount }: { showAccount: boolean }) {
               </ul>
             </nav>
           ))}
+          <div>
+            <h2>The store</h2>
+            <ul className="footer-facts" role="list">{facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+          </div>
         </div>
-        <div className="footer-mast">
-          <p className="footer-line">Find what&apos;s popping. The internet&apos;s best finds, from brands you already know.</p>
-          <Link href="/" className="footer-wordmark" aria-label="POPDROPS home">
-            <Image src="/brand/popdrops-primary-dark.svg" alt="" width={628} height={112} />
-            {asterisk && <span className="footer-asterisk mask-art" style={{ "--art": `url("${asterisk}")` } as CSSProperties} />}
-          </Link>
-        </div>
+        <Link href="/" className="footer-wordmark" aria-label="POPDROPS home">
+          <svg viewBox="0 0 1360 170" aria-hidden="true">
+            <text x="0" y="160" textLength="1360" lengthAdjust="spacing">POPDROPS</text>
+          </svg>
+        </Link>
         <div className="footer-base">
           <p>© {new Date().getFullYear()} POPDROPS. A preview store: checkout runs in test mode and no order ships.</p>
           <RegionSelect id="footer-region" />

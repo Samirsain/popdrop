@@ -1,5 +1,22 @@
 @AGENTS.md
 
+# Active handoff — match the POPDROPS Framer draft in Next.js
+
+Updated December 8, 2026. The owner asked Claude to continue this implementation in `C:\Users\Sai\Desktop\popdrop`. The latest request is to make the existing POPDROPS Next.js storefront look and move like the POPDROPS-branded Framer draft. The [ZEVA-copy Framer draft](https://framer.com/projects/ZEVA-copy--3H4k4CIcm4YpoewmYg3s) is the visual reference. Its existing orange-and-cream layout now shows the POPDROPS logo, the streetwear cutout, and the real catalog. Use the earlier `D:\codex.md` and `codex-banner.md` for store requirements and artwork provenance. Follow the Framer draft for the current visual direction.
+
+## Status
+
+Implemented in the working tree on December 8, 2026, not yet committed. Branch `popdrops-2.0` and its remote still point at `085f29d`. Preserve unrelated untracked files.
+
+- **Homepage** (`app/(storefront)/page.tsx`, `components/home-sections.tsx`): Anton POP / DROPS hero with the orange band and cutout, featured 9060 line, Just landed rail beside a featured find, the orange Shop by edit switcher (one open edit at a time, `aria-expanded`), Why POPDROPS with the bracketed gallery, Style it, questions, the new-drops band and the dark footer (`components/footer.tsx`).
+- **Shop and product pages**: aisle tiles above the title, checklist filters on wide screens, numbered cards with the markdown and colour, the winter-edit promo after eight products on `/shop`, and a product column with policy cards and numbered details. Filters, search, sizes, saved items, bag and demo checkout are unchanged underneath.
+- **Tokens**: orange replaces lime inside `.storefront` only; the admin desk keeps the root tokens. The orange panels anchor their gradient stops in rem so small white text stays at 4.5:1 or better.
+- **Verified**: lint, typecheck and production build pass. A Playwright pass on the production build covered the edit switcher, arrivals rail, hero product link, gender and aisle filters, search, promo, gallery, size validation, bag, saved finds and the demo checkout, all passing with no page errors.
+- **Cutouts**: Codex delivered all seven from `codex-cutouts.md` (C01–C07, real catalog photos with backgrounds removed, recorded in `public/art/manifest.json`), and they are live. The hero uses the clean C01 re-cut, so its "Featured in this look" line stays accurate. Cutout tiles let their drop shadow overflow instead of clipping it. On phones, Shop by edit uses a portrait frame and Why POPDROPS gives Fashion its own row.
+- **Not carried over from the Framer template**: the header search field and Shop now button, the newsletter form and discount, the View more pagination, and its shipping and repair promises. `components/home/hero-tag.tsx` and `components/three/` are no longer imported anywhere.
+
+The Framer screenshots are in `C:\Users\Sai\AppData\Local\Temp\popdrops-framer-reference-*.jpg`; open the [Framer draft](https://framer.com/projects/ZEVA-copy--3H4k4CIcm4YpoewmYg3s) if they are gone.
+
 # POPDROPS project status
 
 Updated December 7, 2026. The storefront and admin order dashboard are implemented in Next.js 16.3.4.
@@ -23,4 +40,4 @@ Updated December 7, 2026. The storefront and admin order dashboard are implement
 
 Run `npm run dev` and open `http://localhost:3000`. Use `/admin` for the demo order dashboard. The PRD is `popdrops.md`; `PRODUCT.md` is the condensed product record.
 
-The current code passed `npm run lint`, `npm run typecheck`, and `npm run build`.
+For the current verification status, see the active handoff above.

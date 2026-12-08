@@ -35,6 +35,14 @@ export const graphics = {
   // POPDROPS 2.0 art (codex-banner.md). Alt text comes from public/art/manifest.json when Codex records it.
   "art-hero": { file: "art/hero-campaign.webp", width: 1800, height: 1600, alt: "POPDROPS campaign: models in layered streetwear and sneakers" },
   "art-hero-mobile": { file: "art/hero-campaign-mobile.webp", width: 960, height: 1200, alt: "POPDROPS campaign: models in layered streetwear and sneakers" },
+  "art-hero-cutout": { file: "art/hero-cutout.webp", width: 880, height: 1100, alt: "" },
+  // Transparent cutouts of real catalog products (codex-cutouts.md). Pages draw them uncropped on the section colour.
+  "art-edit-women": { file: "art/edit-women.webp", width: 1200, height: 1500, alt: "A model in the Aritzia Claudette UnReal Leather Jacket" },
+  "art-edit-men": { file: "art/edit-men.webp", width: 1200, height: 1500, alt: "A model in the Polo Ralph Lauren Striped Logo Rugby" },
+  "art-edit-accessories": { file: "art/edit-accessories.webp", width: 1200, height: 1500, alt: "The Air Jordan 4 Retro \"Tour Yellow\" sneaker with the Fossil Neutra Chronograph watch" },
+  "art-story-footwear": { file: "art/story-footwear.webp", width: 1000, height: 1250, alt: "A pair of Nike Dunk Low Retro sneakers in light blue suede" },
+  "art-story-fashion": { file: "art/story-fashion.webp", width: 1600, height: 1200, alt: "A model in the SKIMS Teddy Boxy Zip-Up Jacket" },
+  "art-story-watches": { file: "art/story-watches.webp", width: 1000, height: 1250, alt: "The Fossil Carraway 30mm watch with a gold-tone case and brown leather strap" },
   "art-pop-tag": { file: "art/pop-tag-poster.webp", width: 1024, height: 1024, alt: "" },
   "art-pop-tag-svg": { file: "art/pop-tag-poster.svg", width: 1024, height: 1024, alt: "" },
   "art-category-fashion": { file: "art/category-fashion.webp", width: 1200, height: 1500, alt: "" },

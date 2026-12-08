@@ -1,12 +1,14 @@
 import Form from "next/form";
+import Image from "next/image";
 import Link from "next/link";
-import { Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
+import { Fragment } from "react";
 import { SubmitSelect } from "./catalog-sort";
 import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
-import { brandOf, brandSlug, brands, categories, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
+import { brandOf, brandSlug, brands, categories, productImage, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
-import type { GraphicId } from "@/lib/graphics";
+import { pickGraphic, type GraphicId } from "@/lib/graphics";
 
 export type CatalogFilters = { q?: string | string[]; category?: string | string[]; sort?: string | string[]; gender?: string | string[]; type?: string | string[]; brand?: string | string[] };
 
@@ -50,6 +52,8 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
     brand && { label: brand.name, clear: href({ brand: undefined }) },
   ].filter((entry): entry is { label: string; clear: string } => Boolean(entry));
   const heading = q && !collectionCategory && base === "/shop" ? "Search results" : aisle && !collectionCategory ? aisle.label : title;
+  // The winter edit breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
+  const promo = base === "/shop" && !q && !aisle && items.length > 8 ? pickGraphic("art-editorial-winter") : undefined;
 
   return (
     <div className="catalog">
@@ -59,71 +63,102 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
             <ol role="list"><li><Link href="/">Home</Link></li>{base !== "/shop" && <li><Link href="/shop">All products</Link></li>}<li aria-current="page">{heading}</li></ol>
           </nav>
         </div>
-        <div className="container page-head-inner catalog-title">
-          <h1>{heading}</h1>
-          <p className="page-count"><span className="num">{items.length}</span> {items.length === 1 ? "product" : "products"}{aisle ? `. ${aisle.description}` : ""}</p>
+        <div className="container catalog-mast" data-editorial={Boolean(banner && !q)}>
+          <div className="page-head-inner catalog-title">
+            {!collectionCategory && (
+              <nav className="aisle-tiles" aria-label="Categories">
+                {shopCategories.map(({ slug, label, image }) => (
+                  <Link key={slug} href={aisleHref(slug)} aria-current={aisle?.slug === slug ? "page" : undefined}>
+                    <Image src={productImage(image)} alt="" width={300} height={375} sizes="10rem" />
+                    <span>{label} <span className="num">{catalog.filter((item) => item.category === slug).length}</span></span>
+                  </Link>
+                ))}
+                <Link href={aisleHref()} aria-current={!aisle ? "page" : undefined} data-all><span>All <span className="num">{catalog.length}</span></span></Link>
+              </nav>
+            )}
+            <h1>{heading}</h1>
+            <p className="page-count"><span className="num">{items.length}</span> {items.length === 1 ? "product" : "products"}{aisle ? `. ${aisle.description}` : ""}</p>
+          </div>
+          {banner && !q && <Graphic id={banner} className="collection-banner" sizes="(max-width: 47.99rem) 100vw, 44vw" preload />}
         </div>
-        {banner && !q && <div className="container"><Graphic id={banner} className="collection-banner" sizes="(max-width: 1440px) 100vw, 1440px" preload /></div>}
       </header>
 
-      <div className="container catalog-tools">
-        {!collectionCategory && (
-          <nav className="tabs" aria-label="Categories">
-            <Link href={aisleHref()} aria-current={!aisle ? "page" : undefined}>All</Link>
-            {shopCategories.map(({ slug, label }) => <Link key={slug} href={aisleHref(slug)} aria-current={aisle?.slug === slug ? "page" : undefined}>{label}</Link>)}
-          </nav>
-        )}
-        {!fixedGender && (
-          <nav className="tabs" aria-label="Who it's for">
-            {genders.map(([value, label]) => <Link key={label} href={href({ gender: value || undefined, brand: undefined })} aria-current={(gender ?? "") === value ? "page" : undefined}>{label}</Link>)}
-          </nav>
-        )}
-        {aisle?.slug === "fashion" && (
-          <nav className="tabs" aria-label="Tops or bottoms">
-            {types.map(([value, label]) => <Link key={label} href={href({ type: value || undefined, brand: undefined })} aria-current={(type ?? "") === value ? "page" : undefined}>{label}</Link>)}
-          </nav>
-        )}
-        <Form action={base} className="catalog-form" role="search" aria-label="Search and sort" prefetch={false} scroll={false}>
-          {state.category && <input name="category" type="hidden" value={state.category} />}
-          {gender && <input name="gender" type="hidden" value={gender} />}
-          {type && <input name="type" type="hidden" value={type} />}
-          <div className="search-field">
-            <Search size={18} aria-hidden="true" />
-            <label htmlFor="catalog-search" className="sr-only">Search {aisle ? aisle.label.toLowerCase() : "all products"}</label>
-            <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength}
-              placeholder={aisle ? `Search ${aisle.label.toLowerCase()}` : "Search products or brands"} />
-          </div>
-          <SubmitSelect id="catalog-brand" name="brand" label="Brand" value={brand?.slug ?? ""}
-            options={[["", "All brands"], ...brandOptions.map(({ slug, name, count }): [string, string] => [slug, `${name} (${count})`])]} />
-          <SubmitSelect id="catalog-sort" name="sort" label="Sort" value={sort} options={Object.entries(productSorts)} />
-          <button className="button button-quiet" type="submit">Apply</button>
-        </Form>
-      </div>
+      <div className="container catalog-layout">
+        <aside className="catalog-tools" aria-label="Catalog filters">
+          {!fixedGender && (
+            <nav className="filter-group" aria-labelledby="filter-gender">
+              <p id="filter-gender" className="filter-title">Who it&apos;s for</p>
+              <div className="tabs">
+                {genders.map(([value, label]) => <Link key={label} href={href({ gender: value || undefined, brand: undefined })} aria-current={(gender ?? "") === value ? "page" : undefined}>{label}</Link>)}
+              </div>
+            </nav>
+          )}
+          {aisle?.slug === "fashion" && (
+            <nav className="filter-group" aria-labelledby="filter-type">
+              <p id="filter-type" className="filter-title">Type</p>
+              <div className="tabs">
+                {types.map(([value, label]) => <Link key={label} href={href({ type: value || undefined, brand: undefined })} aria-current={(type ?? "") === value ? "page" : undefined}>{label}</Link>)}
+              </div>
+            </nav>
+          )}
+          <Form action={base} className="catalog-form" role="search" aria-label="Search and sort" prefetch={false} scroll={false}>
+            {state.category && <input name="category" type="hidden" value={state.category} />}
+            {gender && <input name="gender" type="hidden" value={gender} />}
+            {type && <input name="type" type="hidden" value={type} />}
+            <div className="search-field">
+              <Search size={18} aria-hidden="true" />
+              <label htmlFor="catalog-search" className="sr-only">Search {aisle ? aisle.label.toLowerCase() : "all products"}</label>
+              <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength}
+                placeholder={aisle ? `Search ${aisle.label.toLowerCase()}` : "Search products or brands"} />
+            </div>
+            <SubmitSelect id="catalog-brand" name="brand" label="Brand" value={brand?.slug ?? ""}
+              options={[["", "All brands"], ...brandOptions.map(({ slug, name, count }): [string, string] => [slug, `${name} (${count})`])]} />
+            <SubmitSelect id="catalog-sort" name="sort" label="Sort" value={sort} options={Object.entries(productSorts)} />
+            <button className="button button-quiet" type="submit">Apply</button>
+          </Form>
+        </aside>
 
-      <div className="container catalog-results">
-        <div className="results-meta">
-          <p aria-live="polite">{q
-            ? <>{items.length} {found.approximate ? "close " : ""}{items.length === 1 ? "match" : "matches"} for “{q}”</>
-            : <>Showing {items.length} of {scoped.length}</>}</p>
-          {active.length > 0 && (
-            <ul className="active-filters" role="list" aria-label="Active filters">
-              {active.map(({ label, clear }) => <li key={label}><Link href={clear} scroll={false}>{label}<X size={14} aria-hidden="true" /><span className="sr-only"> remove filter</span></Link></li>)}
-              {active.length > 1 && <li><Link className="text-link" href={catalogHref(base, { category: state.category, sort })} scroll={false}>Clear all</Link></li>}
-            </ul>
+        <div className="catalog-results">
+          <div className="results-meta">
+            <p aria-live="polite">{q
+              ? <>{items.length} {found.approximate ? "close " : ""}{items.length === 1 ? "match" : "matches"} for “{q}”</>
+              : <>Showing {items.length} of {scoped.length}</>}</p>
+            {active.length > 0 && (
+              <ul className="active-filters" role="list" aria-label="Active filters">
+                {active.map(({ label, clear }) => <li key={label}><Link href={clear} scroll={false}>{label}<X size={14} aria-hidden="true" /><span className="sr-only"> remove filter</span></Link></li>)}
+                {active.length > 1 && <li><Link className="text-link" href={catalogHref(base, { category: state.category, sort })} scroll={false}>Clear all</Link></li>}
+              </ul>
+            )}
+          </div>
+          {items.length ? (
+            <div className="card-grid">{items.map((item, index) => (
+              <Fragment key={item.slug}>
+                {promo && index === 8 && (
+                  <aside className="grid-promo" aria-labelledby="grid-promo-title">
+                    <p className="grid-promo-ghost" aria-hidden="true">Winter</p>
+                    <div className="grid-promo-copy">
+                      <p className="kicker">The winter edit</p>
+                      <h2 id="grid-promo-title">Layers for cooler days.</h2>
+                      <p>Faux suede jackets, polar fleece and cable knits from the latest drops.</p>
+                      <Link className="button button-light" href="/collections/fashion">Shop fashion <ArrowRight size={16} aria-hidden="true" /></Link>
+                    </div>
+                    <Graphic id={promo} className="grid-promo-art" sizes="(max-width: 47.99rem) 100vw, 40vw" />
+                  </aside>
+                )}
+                <ProductCard product={item} eager={index < 4} />
+              </Fragment>
+            ))}</div>
+          ) : (
+            <div className="empty-state">
+              <h2>{q ? "No products match." : "Nothing here yet."}</h2>
+              <p>{q ? "Try a brand or product name, or clear a filter." : "Clear a filter to see more."}</p>
+              <div className="empty-actions">
+                <Link href={catalogHref(base, { category: state.category })} className="button button-primary">Clear filters</Link>
+                <Link href="/shop" className="text-link">See all products</Link>
+              </div>
+            </div>
           )}
         </div>
-        {items.length ? (
-          <div className="card-grid">{items.map((item, index) => <ProductCard key={item.slug} product={item} eager={index < 4} />)}</div>
-        ) : (
-          <div className="empty-state">
-            <h2>{q ? "No products match." : "Nothing here yet."}</h2>
-            <p>{q ? "Try a brand or product name, or clear a filter." : "Clear a filter to see more."}</p>
-            <div className="empty-actions">
-              <Link href={catalogHref(base, { category: state.category })} className="button button-primary">Clear filters</Link>
-              <Link href="/shop" className="text-link">See all products</Link>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

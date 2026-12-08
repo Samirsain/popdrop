@@ -74,21 +74,21 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   const inBag = useInBag(product.slug);
   const off = discountPercent(product);
   const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
+  const colour = product.colourways?.[0]?.label;
   return (
     <article className="card" data-in-bag={inBag}>
+      <p className="card-top" aria-hidden="true"><span className="card-index num" />{off > 0 && <span className="card-badge num">−{off}%</span>}</p>
       <div className="card-photo">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
           <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 47.99rem) 46vw, (max-width: 63.99rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
           {second && <Image className="card-photo-alt" src={second} alt="" width={600} height={750} sizes="(max-width: 63.99rem) 31vw, 23vw" loading="lazy" />}
         </Link>
-        {off > 0 && <span className="card-badge num" aria-hidden="true">−{off}%</span>}
         <Favorite product={product} />
         <QuickShop items={[product]} />
       </div>
       <div className="card-body">
-        <p className="card-brand">{brandOf(product)}</p>
         <h3 className="card-name"><Link href={href}>{product.name}</Link></h3>
-        <Price product={product} />
+        <div className="card-price-row"><Price product={product} />{colour && <p className="card-colour">{colour}</p>}</div>
         {inBag && <p className="card-state">In your bag</p>}
       </div>
     </article>

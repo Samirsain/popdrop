@@ -74,16 +74,21 @@ export function ProductDetails({ product, initialColour, initialSize }: { produc
         <h1 id="product-title">{product.name}</h1>
         <Price product={product} badge size="large" />
         <Savings product={product} />
-        <p className="pdp-provenance">Retail price from the brand&apos;s US store, December 2026.</p>
-        {colour && <p className="pdp-colour" aria-live="polite">Colour: {colour.label}</p>}
+        <p className="pdp-description">{product.description}</p>
+        {colour && <p className="pdp-colour" aria-live="polite">Colour — {colour.label}</p>}
         {colourPhotos && <div className="segmented" role="group" aria-label="Choose colour">
           {product.colourways?.map((option, index) => <button type="button" key={option.id} aria-pressed={selected === index} onClick={() => { setSelected(index); setShown(0); }}>{option.label}</button>)}
         </div>}
         <ProductPurchase product={product} colour={colour?.id} initialSize={initialSize} sticky />
-        <p className="pdp-notice">Preview store: checkout runs in test mode and no order ships. <Link href="/shipping">Shipping</Link> · <Link href="/returns">Returns</Link></p>
+        <ul className="pdp-promises" role="list">
+          <li><strong>Brand retail shown</strong> Retail price from the brand&apos;s US store, December 2026.</li>
+          <li><strong>Preview checkout</strong> Checkout runs in test mode and no order ships.</li>
+        </ul>
         <div className="pdp-copy">
-          <p>{product.description}</p>
-          {product.details && <dl className="spec-table">{product.details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+          {product.details && <details open><summary><span className="num">01</span>Details</summary><dl className="spec-table">{product.details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>}
+          <details open={!product.details}><summary><span className="num">{product.details ? "02" : "01"}</span>Shipping and returns</summary>
+            <p>Shipping, tax and returns are not set up for live orders yet. Read the <Link href="/shipping">shipping</Link> and <Link href="/returns">returns</Link> pages for the current policy.</p>
+          </details>
         </div>
       </div>
     </section>
