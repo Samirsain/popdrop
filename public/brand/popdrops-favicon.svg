@@ -3,6 +3,6 @@
   <rect width="192" height="192" rx="51" fill="#111111"/>
   <g transform="translate(18.5 53)">
     <path fill="#FFFFFF" d="M56 1h72c17 0 27 12 27 28 0 18-12 30-30 30H81L55 85H27l44-49h52c5 0 8-3 8-7s-3-7-8-7H37L56 1Z"/>
-    <path fill="#C6F36B" d="M22 36h33L34 61H0Z"/>
+    <path fill="#F26A1F" d="M22 36h33L34 61H0Z"/>
   </g>
 </svg>

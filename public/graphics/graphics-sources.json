@@ -167,49 +167,49 @@
     "id": "G08",
     "file": "icon-512.png",
     "method": "export",
-    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "tool": "Pillow 12.2.0 and NumPy 2.4.5",
     "productPhotos": [],
     "otherSources": [
       {
-        "what": "Official app icon, flattened onto its sampled solid black background",
+        "what": "Official app icon with the lime accent recoloured to storefront orange (#F26A1F) over its solid black background",
         "source": "brand-identity/logos/popdrops-app-icon.png",
         "license": "POPDROPS project asset",
         "tool": "Pillow 12.2.0"
       }
     ],
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   },
   {
     "id": "G09",
     "file": "icon-192.png",
     "method": "export",
-    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "tool": "Pillow 12.2.0 and NumPy 2.4.5",
     "productPhotos": [],
     "otherSources": [
       {
-        "what": "Official app icon, flattened onto its sampled solid black background",
+        "what": "Official app icon with the lime accent recoloured to storefront orange (#F26A1F) over its solid black background",
         "source": "brand-identity/logos/popdrops-app-icon.png",
         "license": "POPDROPS project asset",
         "tool": "Pillow 12.2.0"
       }
     ],
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   },
   {
     "id": "G10",
     "file": "apple-touch-icon.png",
     "method": "export",
-    "tool": "Pillow 12.2.0, libwebp 1.6.0",
+    "tool": "Pillow 12.2.0 and NumPy 2.4.5",
     "productPhotos": [],
     "otherSources": [
       {
-        "what": "Official app icon, flattened onto its sampled solid black background",
+        "what": "Official app icon with the lime accent recoloured to storefront orange (#F26A1F) over its solid black background",
         "source": "brand-identity/logos/popdrops-app-icon.png",
         "license": "POPDROPS project asset",
         "tool": "Pillow 12.2.0"
       }
     ],
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   },
   {
     "id": "G11",
