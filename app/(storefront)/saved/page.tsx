@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { SavedProducts } from "@/components/product-card";
 import { Graphic } from "@/components/graphic";
+import { pickGraphic } from "@/lib/graphics";
 
 export const metadata: Metadata = { title: "Saved finds" };
 
 export default function SavedPage() {
+  const emptySaved = pickGraphic("art-empty-saved");
   return (
     <>
       <header className="page-head">
@@ -14,7 +16,7 @@ export default function SavedPage() {
         </div>
       </header>
       <div className="container catalog-results">
-        <SavedProducts emptyArt={<Graphic id="empty-bag" className="empty-bag-art" sizes="200px" />} />
+        <SavedProducts emptyArt={emptySaved && <Graphic id={emptySaved} className="empty-art" sizes="140px" />} />
       </div>
     </>
   );

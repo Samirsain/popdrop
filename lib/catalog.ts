@@ -553,6 +553,7 @@ export const productSorts = {
   new: "New arrivals",
   "price-asc": "Price: low to high",
   "price-desc": "Price: high to low",
+  savings: "Biggest saving",
 } as const;
 
 export function sortProducts(items: Product[], sort?: string) {
@@ -560,6 +561,8 @@ export function sortProducts(items: Product[], sort?: string) {
     case "new": return [...items].sort((a, b) => Number(b.tags.includes("new")) - Number(a.tags.includes("new")));
     case "price-asc": return [...items].sort((a, b) => a.price - b.price);
     case "price-desc": return [...items].sort((a, b) => b.price - a.price);
+    // Every price is 30% under retail, so rank by the amount saved, not the percentage.
+    case "savings": return [...items].sort((a, b) => savings(b) - savings(a));
     default: return items;
   }
 }

@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X, ZoomIn } from "lucide-react";
 import { useState } from "react";
 import { brandOf, brandSlug, productPhotos, type Product } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
@@ -22,6 +22,12 @@ export function ProductDetails({ product, initialColour, initialSize }: { produc
   const photo = photos[photoIndex];
   const alt = colour ? `${product.alt} in ${colour.label}` : product.alt;
   const brand = brandOf(product);
+  const go = (step: number) => {
+    const next = (photoIndex + step + photos.length) % photos.length;
+    setPlaying(false);
+    if (colourPhotos) setShown(next);
+    else setSelected(next);
+  };
 
   return (
     <section className="pdp" aria-labelledby="product-title">
@@ -44,6 +50,11 @@ export function ProductDetails({ product, initialColour, initialSize }: { produc
                 </Dialog.Root>
               </>
             )}
+          {photos.length > 1 && <>
+            <button type="button" className="icon-button pdp-step" data-step="previous" aria-label="Previous photo" onClick={() => go(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>
+            <button type="button" className="icon-button pdp-step" data-step="next" aria-label="Next photo" onClick={() => go(1)}><ChevronRight size={22} aria-hidden="true" /></button>
+            <p className="pdp-counter num" aria-live="polite"><span className="sr-only">Photo </span>{photoIndex + 1} / {photos.length}</p>
+          </>}
         </div>
         {(photos.length > 1 || product.video) && <div className="pdp-thumbs" role="group" aria-label={product.colourways && !colourPhotos ? "Choose colour" : "Product photos"}>
           {photos.map((src, index) => (
@@ -63,12 +74,13 @@ export function ProductDetails({ product, initialColour, initialSize }: { produc
         <h1 id="product-title">{product.name}</h1>
         <Price product={product} badge size="large" />
         <Savings product={product} />
+        <p className="pdp-provenance">Retail price from the brand&apos;s US store, December 2026.</p>
         {colour && <p className="pdp-colour" aria-live="polite">Colour: {colour.label}</p>}
         {colourPhotos && <div className="segmented" role="group" aria-label="Choose colour">
           {product.colourways?.map((option, index) => <button type="button" key={option.id} aria-pressed={selected === index} onClick={() => { setSelected(index); setShown(0); }}>{option.label}</button>)}
         </div>}
-        <ProductPurchase product={product} colour={colour?.id} initialSize={initialSize} />
-        <p className="pdp-provenance">Retail price from the brand&apos;s US store, December 2026.</p>
+        <ProductPurchase product={product} colour={colour?.id} initialSize={initialSize} sticky />
+        <p className="pdp-notice">Preview store: checkout runs in test mode and no order ships. <Link href="/shipping">Shipping</Link> · <Link href="/returns">Returns</Link></p>
         <div className="pdp-copy">
           <p>{product.description}</p>
           {product.details && <dl className="spec-table">{product.details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}

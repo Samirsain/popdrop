@@ -1,0 +1,428 @@
+[
+  {
+    "id": "G01",
+    "file": "hero-campaign.webp",
+    "width": 1800,
+    "height": 1600,
+    "bytes": 242062,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Two adult fashion models with distinct personal styles wearing neutral layered streetwear, relaxed trousers and chunky sneakers, on a brutalist concrete studio set. Natural expressive stance, one slightly ahead, low-angle editorial fashion photography, subtle directional flash and soft daylight, charcoal backdrop with a restrained lime accent reflected on a metal prop. Generically styled, unbranded apparel and footwear. Near-square 9:8 horizontal photograph. Show both complete outfits from head to shoes at roughly x=40% to x=68%, grouped around x=55%, with the visual focus at x=60%, y=45%. Aim the models toward the left side of the shot. Use the upper 12% as quiet backdrop and leave quiet charcoal space from x=72% onward, especially at y=28% and in the bottom-right corner. Both complete silhouettes should also fit within the central 65% of the width and central 76% of the height, for a wide desktop crop and an alternate centered mobile crop. Leave the foreground floor clear with natural contact shadows.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated desktop campaign photograph",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 60,
+      "y": 45
+    },
+    "decorative": false,
+    "alt": "Two adults in neutral layered streetwear and chunky sneakers stand on a charcoal concrete set.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G01",
+    "file": "hero-campaign-mobile.webp",
+    "width": 960,
+    "height": 1200,
+    "bytes": 124004,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Reframe the supplied editorial photo for a narrow 4:5 mobile campaign image. Use the reference to keep the same two adult models, the same neutral layered unbranded streetwear outfits and unbranded sneakers, the same brutalist dark concrete set and small reflected acid-lime accent, with the same photographic lighting and commercial fashion art direction. Compose the two people together at x=50%, with both heads and both pairs of shoes completely inside the central 68% of the frame's height so a centered 4:3 crop also keeps both subjects complete. Generous upper charcoal wall and flooring foreground, pull back slightly so the people have room rather than crowding the portrait. Maintain natural expressive poses, one slightly ahead, and a low editorial camera angle. No writing or branding on the clothing, footwear, set or elsewhere.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated mobile reframing",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      },
+      {
+        "what": "Generated photo used as composition and styling reference",
+        "source": "OpenAI ImageGen master exported as public/art/hero-campaign.webp",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/",
+        "prompt": "Two adult fashion models with distinct personal styles wearing neutral layered streetwear, relaxed trousers and chunky sneakers, on a brutalist concrete studio set. Natural expressive stance, one slightly ahead, low-angle editorial fashion photography, subtle directional flash and soft daylight, charcoal backdrop with a restrained lime accent reflected on a metal prop. Generically styled, unbranded apparel and footwear. Near-square 9:8 horizontal photograph. Show both complete outfits from head to shoes at roughly x=40% to x=68%, grouped around x=55%, with the visual focus at x=60%, y=45%. Aim the models toward the left side of the shot. Use the upper 12% as quiet backdrop and leave quiet charcoal space from x=72% onward, especially at y=28% and in the bottom-right corner. Both complete silhouettes should also fit within the central 65% of the width and central 76% of the height, for a wide desktop crop and an alternate centered mobile crop. Leave the foreground floor clear with natural contact shadows.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details."
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 49
+    },
+    "decorative": false,
+    "alt": "Two adults in layered streetwear and chunky sneakers stand on a concrete set beside a brushed metal plinth.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G02",
+    "file": "pop-tag-poster.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 89594,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "A single abstract sculptural chrome retail hangtag, rounded rectangular metal plate with one circular punched hole, a bold embossed four-point star and a small acid-lime enamel inset, floating in an elegant orbital composition, polished yet lightly brushed aluminum, soft studio reflections, no text, isolated on transparent background, three-quarter perspective, luxury object render. Square centered composition with substantial even margin. Tag width to height 1.35:1.8, slim beveled plate, circular punched hole near top, a small four-point star embossed below the hole and a small circular lime enamel disc near the lower right. A single fine silver orbit ring spans 2.5 times the tag width, with an elegant lightly tilted oval silhouette. Straight-on camera with approximately 40-degree field of view. Tilt tag about minus 10 degrees on X, plus 23 degrees on Y and minus 10 degrees on Z. Actual transparent background including through the punched hole, no floor shadow and no backdrop.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated transparent chrome tag, embossed star, lime inset and orbit ring",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G03",
+    "file": "category-fashion.webp",
+    "width": 1200,
+    "height": 1500,
+    "bytes": 159246,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Full-body editorial portrait of an adult model in an oversized textured charcoal jacket, relaxed tailored trousers and understated neutral shoes, modern concrete gallery, bold posture, warm gray lighting, strong clean architectural lines, generous space along lower-left, tactile streetwear look, unbranded garments. Create one 4:5 portrait master. Put the model's body at x=63%, with the face around y=29%, jacket between y=37% and 56%, shoes above y=84%, and leave adequate margin on all sides. The upper body and face also need to read in a 1600x650 panoramic crop of this same exposure, so frame with the subject modestly sized in the portrait and keep tall quiet architectural space above and below. The left half of the image is darker continuous concrete, especially the lower-left, with a quiet upper-right corner for the arrow.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated portrait master shared with category-fashion-wide.webp",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 62,
+      "y": 38
+    },
+    "decorative": false,
+    "alt": "An adult in an oversized charcoal jacket and wide-leg trousers stands in a concrete gallery.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G03",
+    "file": "category-fashion-wide.webp",
+    "width": 1600,
+    "height": 650,
+    "bytes": 108440,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Full-body editorial portrait of an adult model in an oversized textured charcoal jacket, relaxed tailored trousers and understated neutral shoes, modern concrete gallery, bold posture, warm gray lighting, strong clean architectural lines, generous space along lower-left, tactile streetwear look, unbranded garments. Create one 4:5 portrait master. Put the model's body at x=63%, with the face around y=29%, jacket between y=37% and 56%, shoes above y=84%, and leave adequate margin on all sides. The upper body and face also need to read in a 1600x650 panoramic crop of this same exposure, so frame with the subject modestly sized in the portrait and keep tall quiet architectural space above and below. The left half of the image is darker continuous concrete, especially the lower-left, with a quiet upper-right corner for the arrow.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Landscape crop of the generated portrait master shared with category-fashion.webp",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 62,
+      "y": 48
+    },
+    "decorative": false,
+    "alt": "An adult wears an oversized charcoal jacket in a concrete gallery.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G04",
+    "file": "category-footwear.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 142492,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Reframe this reference still life as a 16:9 uncropped editorial master. Preserve the same three original unbranded sneaker designs and the natural rubber, mesh, dark charcoal setting, pale plinths and lime detailing. Change only the camera framing and plinth spacing to fit all three complete shoes inside the centered panoramic crop. Position the highest heel and laces below 20% from the top, the lowest shoe sole above 80% from the top, and the rightmost heel no farther right than x=90%. Place the group as a whole between x=45% and x=89%, using a wider shot with more empty charcoal wall above and breathing room between the objects and image edges. Keep the entire left 35% dark, uninterrupted and empty. No branding or glyphs.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated footwear still life with crop-safe framing",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      },
+      {
+        "what": "Generated footwear reference used for the final framing",
+        "source": "Earlier OpenAI ImageGen render",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/",
+        "prompt": "Sculptural editorial display of three distinct unbranded contemporary sneaker silhouettes on staggered pale stone plinths, tightly composed right of frame, realistic rubber and mesh textures, subtle raking side light, minimalist concrete studio, warm off-white and charcoal with restrained lime prop, luxury footwear still life. 16:9 landscape composed for a central 2.6:1 panoramic crop. Keep a plain matte dark charcoal backdrop across the entire left 35% for the layout label. Group all three complete shoes into the right half, around x=66%, in a compact band between y=22% and y=73%. Low sculptural warm pale plinths clustered on the right. Shoelaces and soles realistic, no signature panel shapes, logos or glyphs.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details."
+      }
+    ],
+    "focal": {
+      "x": 68,
+      "y": 53
+    },
+    "decorative": false,
+    "alt": "Three unbranded mesh and rubber sneakers sit on staggered pale stone plinths.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G05",
+    "file": "category-watches.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 121926,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Reframe this reference photograph as a 16:9 wide editorial still life from further back. Keep the same two completely unbranded silver and matte graphite watches, realistic steel links, diagonal pairing, smoked stone background and restrained lime hands. Cluster the complete watches into the middle right band, from about x=49% to x=87% and y=20% to y=80%, including bracelets, with both faces safely nearer the center inside x=57–80% and y=36–64%. Make the objects visibly smaller within the frame and let clean empty graphite breathe all the way round them. Keep the entire left 35% empty and dark for site text. Watch faces have only simple hour ticks and hands, no numbers, writing or branding.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated watch still life with crop-safe framing",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      },
+      {
+        "what": "Generated watch reference used for the final framing",
+        "source": "Earlier OpenAI ImageGen render",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/",
+        "prompt": "Macro editorial still life of an unbranded brushed-steel wristwatch and a minimalist dark timepiece on a smoked graphite slab, carefully crafted watch textures, diagonal arrangement, subtle specular reflections, cinematic softbox, sophisticated black-and-silver palette, negative space on left. 16:9 landscape composed for a central 2.6:1 panoramic crop. Position both dials in the right half around x=66%, between y=30% and y=67%. Delicate simple hour marks without numbers, text, date windows or branding, plausible hands and bracelets, distinct shapes. The whole left 35% is a continuous calm dark graphite surface for the label.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details."
+      }
+    ],
+    "focal": {
+      "x": 68,
+      "y": 51
+    },
+    "decorative": false,
+    "alt": "Two wristwatches with steel bracelets, one silver and one dark, rest on graphite stone.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G06",
+    "file": "editorial-winter.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 194312,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Adult fashion model in a layered suede-like winter jacket over a textured knit, relaxed dark trousers, cold-weather city architecture, overcast daylight, muted tan and charcoal, quiet confident streetwear editorial, no snow gimmicks, magazine-quality portrait, wholly unbranded. Landscape 4:3. One adult model at center, medium-full editorial portrait, jacket prominent at the visual center, hands relaxed. Keep the face and entire jacket clear of at least the top and bottom 8%, with calm crop-safe urban architecture along both sides. The jacket is warm muted tan, knit is charcoal, and any acid-lime is confined to a subtle small reflection on surrounding metal. Crisp tactile suede and wool, subtle directional flash, modern quiet city concrete.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated winter editorial photograph",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 51
+    },
+    "decorative": false,
+    "alt": "An adult in a tan suede-like jacket over charcoal knitwear stands among concrete buildings.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G07",
+    "file": "savings-tag.svg",
+    "width": 640,
+    "height": 480,
+    "bytes": 1467,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G08",
+    "file": "collection-men.webp",
+    "width": 1600,
+    "height": 650,
+    "bytes": 133548,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Two adult menswear models in relaxed workwear-inspired contemporary streetwear, charcoal denim and muted earthy layers, urban concrete studio, editorial composition clustered right, natural body proportions, completely unbranded, wide negative space on left. Compose an ultrawide photograph in a 1600:650 aspect ratio, framed from the waist or upper thighs, with both models near x=54% and x=67%, both heads well inside the area x=32% to x=70%, and ample vertical room above both heads. Both people should stay legible together in a narrow center crop on mobile. Different workwear textures, heavy charcoal denim and matte earthy cotton. A single uninterrupted dark charcoal concrete wall on the left 35%, suitable for title overlay.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated menswear campaign photograph",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 63,
+      "y": 47
+    },
+    "decorative": false,
+    "alt": "Two adults wear relaxed charcoal and earthy workwear layers against a concrete wall.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G09",
+    "file": "collection-women.webp",
+    "width": 1600,
+    "height": 650,
+    "bytes": 152684,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Two adult womenswear models with contemporary layered streetwear styling, structured cropped jacket and relaxed wide-leg trousers, refined urban gallery, neutral palette and direct natural light, composition clustered right, completely unbranded, straight fashion editorial. Compose an ultrawide photograph in a 1600:650 aspect ratio, framed at the waist or upper thighs, with both models near x=53% and x=65%, both heads well inside x=32% to x=70% and comfortably clear of the upper crop edge. Let both people remain legible in a narrow center crop on mobile. Contemporary neutral tailoring with an architectural silhouette, physical textured fabrics. The left 35% is calm charcoal warm-gray gallery wall suitable for overlay copy.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated womenswear campaign photograph",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 64,
+      "y": 48
+    },
+    "decorative": false,
+    "alt": "Two adults in structured jackets and wide-leg trousers stand in an urban gallery.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G10",
+    "file": "about-curation.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 179436,
+    "method": "generated",
+    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
+    "prompt": "Carefully curated overhead flat lay of folded neutral streetwear, a pair of contemporary unbranded sneakers and a minimalist metal wristwatch on pale textured stone, editorial retail curation workspace, balanced negative space, soft natural shadows, one acid-lime paper tag without text, premium realistic still life. 8:5 landscape top-down view. The folded garment, two matching shoes and one plausible wristwatch are separated in a deliberate asymmetric composition, with balanced margins and breathing room for a split-header crop. Keep all equipment and props outside the photograph. Natural woven fabric, stone and brushed metal, no visible lettering or digits on any item.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
+    "sources": [
+      {
+        "what": "Generated overhead curation photograph",
+        "source": "OpenAI ImageGen",
+        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
+        "terms": "https://openai.com/policies/row-terms-of-use/"
+      }
+    ],
+    "focal": {
+      "x": 52,
+      "y": 52
+    },
+    "decorative": false,
+    "alt": "Folded charcoal and cream clothing, two unbranded sneakers, a silver watch and a lime tag are arranged on pale stone.",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G11",
+    "file": "grain.svg",
+    "width": 256,
+    "height": 256,
+    "bytes": 633,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G11",
+    "file": "pop-asterisk.svg",
+    "width": 96,
+    "height": 96,
+    "bytes": 293,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G11",
+    "file": "orbit-grid.svg",
+    "width": 640,
+    "height": 640,
+    "bytes": 447,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G11",
+    "file": "empty-bag.svg",
+    "width": 128,
+    "height": 128,
+    "bytes": 521,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  },
+  {
+    "id": "G11",
+    "file": "empty-saved.svg",
+    "width": 128,
+    "height": 128,
+    "bytes": 482,
+    "method": "vector",
+    "tool": "Hand-authored SVG 1.1",
+    "sources": [],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-08"
+  }
+]

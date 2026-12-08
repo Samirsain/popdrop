@@ -2,7 +2,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { SubmitSelect } from "./catalog-sort";
-import { EditorialCover } from "./graphic";
+import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
 import { brandOf, brandSlug, brands, categories, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
@@ -31,7 +31,9 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const type = aisle?.slug === "fashion" ? pick(filters.type, ["tops", "bottoms"]) : undefined;
   const scoped = aisle ? catalog.filter((item) => item.category === aisle.slug) : catalog;
   const narrowed = scoped.filter((item) => (!gender || item.tags.includes(gender)) && (!type || item.tags.includes(type)));
-  const brandOptions = brands.filter(({ name }) => narrowed.some((item) => brandOf(item) === name));
+  const brandOptions = brands
+    .map((brand) => ({ ...brand, count: narrowed.filter((item) => brandOf(item) === brand.name).length }))
+    .filter(({ count }) => count > 0);
   const brand = brandOptions.find(({ slug }) => slug === filters.brand);
   const branded = brand ? narrowed.filter((item) => brandSlug(brandOf(item)) === brand.slug) : narrowed;
   const found = q ? findProducts(q, branded) : { items: branded, approximate: false };
@@ -57,10 +59,11 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
             <ol role="list"><li><Link href="/">Home</Link></li>{base !== "/shop" && <li><Link href="/shop">All products</Link></li>}<li aria-current="page">{heading}</li></ol>
           </nav>
         </div>
-        <EditorialCover id={banner} className="collection-cover">
+        <div className="container page-head-inner catalog-title">
           <h1>{heading}</h1>
-          <p className="page-count"><span className="num">{items.length}</span> {items.length === 1 ? "product" : "products"}{!banner && aisle ? `. ${aisle.description}` : ""}</p>
-        </EditorialCover>
+          <p className="page-count"><span className="num">{items.length}</span> {items.length === 1 ? "product" : "products"}{aisle ? `. ${aisle.description}` : ""}</p>
+        </div>
+        {banner && !q && <div className="container"><Graphic id={banner} className="collection-banner" sizes="(max-width: 1440px) 100vw, 1440px" preload /></div>}
       </header>
 
       <div className="container catalog-tools">

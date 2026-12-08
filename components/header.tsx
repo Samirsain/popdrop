@@ -40,13 +40,13 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
     .sort((first, second) => Number(highlights.has(bagKey(second))) - Number(highlights.has(bagKey(first))));
   const count = lines.reduce((total, line) => total + line.qty, 0);
   const subtotal = lines.reduce((total, line) => total + line.total, 0);
+  const saved = lines.reduce((total, line) => total + line.retail - line.total, 0);
 
   if (!lines.length) return (
     <div className="bag-empty">
-      <div className="empty-illustration">
-        {emptyArt}
-        <p className="empty-illustration-label">Your bag is empty.</p>
-      </div>
+      {emptyArt ?? <ShoppingBag className="empty-icon" size={56} strokeWidth={1.6} aria-hidden="true" />}
+      <p className="bag-empty-title">Your bag is empty.</p>
+      <p className="muted">Everything here is 30% under the brand&apos;s own US price.</p>
       <Link className="button button-primary" href="/shop" onClick={close}>Shop all products</Link>
     </div>
   );
@@ -78,8 +78,13 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
       </ul>
       <div className="bag-summary">
         <RegionSelect id="bag-region" />
-        <p className="bag-subtotal"><span>Subtotal</span><strong className="num">{formatPrice(subtotal, market)} {markets[market].currency}</strong></p>
-        <Link href="/checkout" className="button button-primary" onClick={close}>Review checkout</Link>
+        <dl className="bag-totals">
+          <div className="bag-subtotal"><dt>Subtotal</dt><dd className="num">{formatPrice(subtotal, market)} {markets[market].currency}</dd></div>
+          {saved > 0 && <div><dt>You save on brand retail</dt><dd className="num">{formatPrice(saved, market)}</dd></div>}
+          <div><dt>Shipping and tax</dt><dd>Pending for live orders</dd></div>
+        </dl>
+        <Link href="/checkout" className="button button-primary" onClick={close}>Continue to checkout</Link>
+        <p className="bag-notice">Preview store: checkout runs in test mode and no order ships.</p>
         <button type="button" className="text-button" onClick={close}>Keep shopping</button>
       </div>
     </>
@@ -151,7 +156,7 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
                   ))}
                 </nav>
                 <nav className="menu-links" aria-label="More">
-                  {[{ label: "All products", href: "/shop" }, ...more, { label: "Biggest savings", href: "/collections/deals" }, { label: "Saved finds", href: "/saved" }].map(({ href, label }) => (
+                  {[{ label: "All products", href: "/shop" }, ...more, { label: "New in", href: "/collections/new" }, { label: "Biggest savings", href: "/collections/deals" }, { label: "Under $100", href: "/collections/under" }, { label: "Saved finds", href: "/saved" }].map(({ href, label }) => (
                     <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
                   ))}
                   {showAccount && <Link href="/account" prefetch={false} onClick={close}>Your account</Link>}

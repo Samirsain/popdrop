@@ -1,20 +1,21 @@
 import { notFound } from "next/navigation";
 import { CatalogPage, type CatalogFilters } from "@/components/catalog-page";
 import { categories, collectionProducts, collectionTitles } from "@/lib/catalog";
-import { shareMetadata, type GraphicId } from "@/lib/graphics";
+import { pickGraphic, shareMetadata, type GraphicId } from "@/lib/graphics";
 
 type Properties = { params: Promise<{ slug: string }>; searchParams: Promise<CatalogFilters> };
 
-const artwork: Record<string, { banner: GraphicId; share?: GraphicId }> = {
-  fashion: { banner: "banner-fashion", share: "og-fashion" },
-  sneakers: { banner: "banner-footwear", share: "og-footwear" },
-  watches: { banner: "banner-watches", share: "og-watches" },
-  men: { banner: "banner-men" },
-  women: { banner: "banner-women" },
-  new: { banner: "banner-new" },
-  trending: { banner: "banner-new" },
-  deals: { banner: "banner-savings" },
-  under: { banner: "banner-savings" },
+// Collection banners: 2.0 art (codex-banner.md) first, then the current banner files.
+const artwork: Record<string, { banner: () => GraphicId | undefined; share?: GraphicId }> = {
+  fashion: { banner: () => pickGraphic("art-category-fashion-wide", "banner-fashion"), share: "og-fashion" },
+  sneakers: { banner: () => pickGraphic("art-category-footwear", "banner-footwear"), share: "og-footwear" },
+  watches: { banner: () => pickGraphic("art-category-watches", "banner-watches"), share: "og-watches" },
+  men: { banner: () => pickGraphic("art-collection-men", "banner-men") },
+  women: { banner: () => pickGraphic("art-collection-women", "banner-women") },
+  new: { banner: () => pickGraphic("banner-new") },
+  trending: { banner: () => pickGraphic("banner-new") },
+  deals: { banner: () => pickGraphic("banner-savings") },
+  under: { banner: () => pickGraphic("banner-savings") },
 };
 
 export function generateStaticParams() {
@@ -34,5 +35,5 @@ export default async function CollectionPage({ params, searchParams }: Propertie
   if (!Object.hasOwn(collectionTitles, slug)) notFound();
   const category = categories.find((entry) => entry.slug === slug);
   return <CatalogPage base={`/collections/${slug}`} title={collectionTitles[slug]} catalog={collectionProducts(slug)} filters={filters}
-    collectionCategory={category?.slug} fixedGender={slug === "men" || slug === "women"} banner={artwork[slug]?.banner} />;
+    collectionCategory={category?.slug} fixedGender={slug === "men" || slug === "women"} banner={artwork[slug]?.banner()} />;
 }

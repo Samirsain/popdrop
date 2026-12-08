@@ -26,6 +26,7 @@ export function describeLine(line: BagLine, market: Market) {
     colourway: colour,
     label: [product.name, colour?.label, line.variant].filter(Boolean).join(" · "),
     total: localPrice(product.price, market) * line.qty,
+    retail: localPrice(product.compareAt ?? product.price, market) * line.qty,
   };
 }
 

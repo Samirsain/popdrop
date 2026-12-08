@@ -1,8 +1,9 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
-import { Check, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { brandOf, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
 import { formatPrice, localPrice } from "@/lib/markets";
@@ -23,6 +24,7 @@ export function useBagConfirmation(slug: string) {
   function confirm(variant = "", qty = 1, colour?: string) {
     const visible = addMany(Array.from({ length: qty }, () => ({ slug, variant, colour })));
     setConfirmation((previous) => ({ visible, revision: previous.revision + 1 }));
+    return visible;
   }
 
   return { confirmation, confirm };
@@ -66,27 +68,117 @@ export function Favorite({ product, labelled = false }: { product: Product; labe
   );
 }
 
-/** A product card: photo (second photo on hover), brand, name, price. The whole card is one link. */
+/** A product card: photo (second photo on hover), savings badge, save and quick shop, then brand, name and price. */
 export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const href = productHref(product.slug);
   const inBag = useInBag(product.slug);
+  const off = discountPercent(product);
   const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
   return (
     <article className="card" data-in-bag={inBag}>
       <div className="card-photo">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
-          <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 40rem) 46vw, (max-width: 60rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
-          {second && <Image className="card-photo-alt" src={second} alt="" width={600} height={750} sizes="(max-width: 60rem) 31vw, 23vw" loading="lazy" />}
+          <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 47.99rem) 46vw, (max-width: 63.99rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
+          {second && <Image className="card-photo-alt" src={second} alt="" width={600} height={750} sizes="(max-width: 63.99rem) 31vw, 23vw" loading="lazy" />}
         </Link>
+        {off > 0 && <span className="card-badge num" aria-hidden="true">−{off}%</span>}
         <Favorite product={product} />
+        <QuickShop items={[product]} />
       </div>
       <div className="card-body">
         <p className="card-brand">{brandOf(product)}</p>
         <h3 className="card-name"><Link href={href}>{product.name}</Link></h3>
-        <Price product={product} badge />
+        <Price product={product} />
         {inBag && <p className="card-state">In your bag</p>}
       </div>
     </article>
+  );
+}
+
+/** Quick shop: one product's purchase form, or a two-piece outfit with a size for each, in a dialog. */
+export function QuickShop({ items, label = "Quick shop", className = "quick-shop-trigger" }: { items: Product[]; label?: string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const single = items.length === 1 ? items[0] : undefined;
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger className={className}>{label}<span className="sr-only">: {items.map(({ name }) => name).join(" and ")}</span></Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="panel-overlay" />
+        <Dialog.Content className="quick-shop" data-items={items.length} aria-describedby={undefined}>
+          <div className="panel-heading">
+            <Dialog.Title>{single ? single.name : "Shop the look"}</Dialog.Title>
+            <Dialog.Close className="icon-button" aria-label="Close"><X size={22} aria-hidden="true" /></Dialog.Close>
+          </div>
+          {single ? (
+            <div className="quick-shop-single">
+              <div className="quick-shop-photo"><Image src={productImage(single.slug)} alt={single.alt} width={600} height={750} sizes="(max-width: 47.99rem) 40vw, 260px" /></div>
+              <div className="quick-shop-info">
+                <p className="card-brand">{brandOf(single)}</p>
+                <Price product={single} badge size="large" />
+                <ProductPurchase product={single} colour={single.colourways?.[0]?.id} onAdded={() => setOpen(false)} />
+                <Link className="text-link" href={productHref(single.slug)}>View full details</Link>
+              </div>
+            </div>
+          ) : <OutfitPurchase items={items} onAdded={() => setOpen(false)} />}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+/** Both pieces of an outfit: each needs its own size before one Add both to bag. Nothing is pre-selected. */
+function OutfitPurchase({ items, onAdded }: { items: Product[]; onAdded: () => void }) {
+  const { addMany, ready, market } = useStore();
+  const [sizes, setSizes] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const total = items.reduce((sum, item) => sum + localPrice(item.price, market), 0);
+  return (
+    <form className="outfit-purchase" noValidate onSubmit={(event) => {
+      event.preventDefault();
+      const lacking = items.find((item) => item.variants && !sizes[item.slug]);
+      if (lacking) {
+        setChecked(true);
+        event.currentTarget.querySelector<HTMLInputElement>(`[data-sizes="${lacking.slug}"] input`)?.focus();
+        return;
+      }
+      if (addMany(items.map((item) => ({ slug: item.slug, variant: sizes[item.slug] ?? "", colour: item.colourways?.[0]?.id })))) onAdded();
+    }}>
+      <ul className="outfit-items" role="list">
+        {items.map((item) => (
+          <li key={item.slug}>
+            <Image src={productImage(item.slug)} alt="" width={300} height={375} sizes="96px" />
+            <div className="outfit-item-body">
+              <p className="card-brand">{brandOf(item)}</p>
+              <Link className="outfit-item-name" href={productHref(item.slug)}>{item.name}</Link>
+              <Price product={item} />
+              {item.variants && <SizeField product={item} value={sizes[item.slug] ?? ""} missing={checked && !sizes[item.slug]}
+                onChange={(size) => setSizes((current) => ({ ...current, [item.slug]: size }))} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button className="button button-primary" type="submit" disabled={!ready}><ShoppingBag size={18} aria-hidden="true" />Add both to bag · <span className="num">{formatPrice(total, market)}</span></button>
+    </form>
+  );
+}
+
+/** A size radio group; a missing choice shows its error beside the sizes. */
+export function SizeField({ product, value, onChange, missing }: { product: Product; value: string; onChange: (size: string) => void; missing: boolean }) {
+  const name = useId();
+  const error = useId();
+  return (
+    <fieldset className="sizes" data-sizes={product.slug} aria-describedby={missing ? error : undefined}>
+      <legend>Size</legend>
+      <div className="size-grid">
+        {product.variants?.map((size) => (
+          <label key={size} className="size-chip">
+            <input type="radio" name={name} value={size} checked={value === size} onChange={() => onChange(size)} />
+            <span>{size}</span>
+          </label>
+        ))}
+      </div>
+      {missing && <p className="field-error" id={error} role="alert">Pick a size first.</p>}
+    </fieldset>
   );
 }
 
@@ -96,12 +188,10 @@ export function SavedProducts({ emptyArt }: { emptyArt?: ReactNode }) {
   if (!ready) return <p role="status" className="muted">Loading your saved finds…</p>;
   if (!saved.length) return (
     <div className="empty-state">
-      <div className="empty-illustration">
-        {emptyArt}
-        <h2 className="empty-illustration-label">Nothing saved yet.</h2>
-      </div>
-      <p>Tap the heart on any label to keep it here for later.</p>
-      <Link className="button button-primary" href="/shop">Shop all products</Link>
+      {emptyArt ?? <Heart className="empty-icon" size={56} strokeWidth={1.6} aria-hidden="true" />}
+      <h2>Save the finds you love.</h2>
+      <p>Tap the heart on any product to keep it here. Saved finds stay in this browser only.</p>
+      <Link className="button button-primary" href="/shop">Explore products</Link>
     </div>
   );
   return <div className="card-grid">{saved.map((product) => <ProductCard key={product.slug} product={product} />)}</div>;
@@ -117,47 +207,54 @@ export function QuantityStepper({ quantity, onChange, item }: { quantity: number
   );
 }
 
-/** Size, quantity and Add to bag. Sizes are a radio group so the chosen one carries its notch. */
-export function ProductPurchase({ product, colour, initialSize = "", compact = false }: { product: Product; colour?: string; initialSize?: string; compact?: boolean }) {
-  const legend = useId();
-  const sizeError = useId();
+/** Size, quantity and Add to bag. On the product page a bottom bar repeats the action on phones once the form scrolls away. */
+export function ProductPurchase({ product, colour, initialSize = "", compact = false, sticky = false, onAdded }: {
+  product: Product; colour?: string; initialSize?: string; compact?: boolean; sticky?: boolean; onAdded?: () => void;
+}) {
   const [variant, setVariant] = useState(initialSize);
   const [quantity, setQuantity] = useState(1);
   const [missingSize, setMissingSize] = useState(false);
+  const [barVisible, setBarVisible] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
   const { bag, ready } = useStore();
   const { confirmation, confirm } = useBagConfirmation(product.slug);
   const inBag = bag.some((line) => bagKey(line) === bagKey({ slug: product.slug, variant, colour: colour ?? product.colourways?.[0]?.id }));
+  const needsSize = Boolean(product.variants && !variant);
+
+  useEffect(() => {
+    const button = addButton.current;
+    if (!sticky || !button) return;
+    const observer = new IntersectionObserver(([entry]) => setBarVisible(!entry.isIntersecting));
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [sticky]);
 
   return (
     <form className="purchase" data-compact={compact} noValidate onSubmit={(event) => {
       event.preventDefault();
-      if (product.variants && !variant) { setMissingSize(true); return; }
-      confirm(variant, quantity, colour);
+      if (needsSize) {
+        setMissingSize(true);
+        event.currentTarget.querySelector<HTMLInputElement>(".sizes input")?.focus();
+        return;
+      }
+      if (confirm(variant, quantity, colour)) onAdded?.();
     }}>
-      {product.variants && (
-        <fieldset className="sizes" aria-describedby={missingSize ? sizeError : undefined}>
-          <legend id={legend}>Size</legend>
-          <div className="size-grid">
-            {product.variants.map((size) => (
-              <label key={size} className="size-chip">
-                <input type="radio" name={`size-${product.slug}`} value={size} checked={variant === size}
-                  onChange={() => { setVariant(size); setMissingSize(false); }} />
-                <span>{size}</span>
-              </label>
-            ))}
-          </div>
-          {missingSize && <p className="field-error" id={sizeError} role="alert">Pick a size first.</p>}
-        </fieldset>
-      )}
+      {product.variants && <SizeField product={product} value={variant} missing={missingSize} onChange={(size) => { setVariant(size); setMissingSize(false); }} />}
       <div className="purchase-row">
         {!compact && <QuantityStepper quantity={quantity} onChange={setQuantity} item={product.name} />}
-        <button className="button button-primary add-to-bag" type="submit" disabled={!ready} data-added={confirmation.visible}>
+        <button ref={addButton} className="button button-primary add-to-bag" type="submit" disabled={!ready} data-added={confirmation.visible}>
           <span key={confirmation.revision} aria-hidden="true">{confirmation.visible ? <Check size={18} strokeWidth={2.5} /> : <ShoppingBag size={18} />}</span>
           {confirmation.visible ? "Added to bag" : "Add to bag"}
         </button>
         {!compact && <Favorite product={product} labelled />}
       </div>
       {inBag && !confirmation.visible && <p className="tape-note">This size is already in your bag.</p>}
+      {sticky && (
+        <div className="mobile-add-bar" data-visible={barVisible} inert={!barVisible}>
+          <Price product={product} />
+          <button className="button button-primary" type="submit" disabled={!ready}>{needsSize ? "Choose size" : "Add to bag"}</button>
+        </div>
+      )}
     </form>
   );
 }

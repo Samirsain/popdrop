@@ -37,7 +37,6 @@ export default async function ProductPage({ params, searchParams }: Properties) 
           <ol role="list"><li><Link href="/">Home</Link></li>{aisle && <li><Link href={`/collections/${aisle.slug}`}>{aisle.label}</Link></li>}<li aria-current="page">{product.name}</li></ol>
         </nav>
         <ProductDetails key={JSON.stringify([slug, initialColour, initialSize])} product={product} initialColour={initialColour} initialSize={initialSize} />
-        <p className="policy-links"><Link className="text-link" href="/shipping">Shipping</Link><Link className="text-link" href="/returns">Returns</Link></p>
       </div>
       {partner && (
         <section className="section section-soft" aria-labelledby="pair-title">

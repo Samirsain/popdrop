@@ -10,10 +10,12 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@fontsource/dm-sans": "https://registry.npmjs.org/@fontsource/dm-sans/-/dm-sans-5.3.0.tgz",
+    "@fontsource/inter": "5.3.1",
     "@fontsource/space-grotesk": "5.3.1",
+    "@gsap/react": "2.1.2",
     "@radix-ui/react-dialog": "1.1.15",
     "@radix-ui/react-slot": "1.2.4",
+    "@react-three/fiber": "9.8.2",
     "@supabase/supabase-js": "2.119.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -26,6 +28,7 @@
     "react-dom": "19.2.8",
     "react-hook-form": "7.72.1",
     "tailwind-merge": "3.6.0",
+    "three": "0.187.0",
     "zod": "4.4.3"
   },
   "devDependencies": {
@@ -33,6 +36,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "tailwindcss": "4.3.3",

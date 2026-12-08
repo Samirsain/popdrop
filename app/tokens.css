@@ -1,4 +1,4 @@
-/* POPDROPS tokens: clean premium. Brand values from brand-identity/brand-tokens.css. */
+/* POPDROPS 2.0 tokens (D:\codex.md section 2.1). Ink, warm paper, one acid-lime accent. */
 @theme static {
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -13,7 +13,7 @@
   --text-section: clamp(1.75rem, 1.4vw + 1rem, 2.5rem);
   --text-title: clamp(1.125rem, 0.5vw + 0.875rem, 1.375rem);
   --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-error: oklch(52% 0.19 27);
@@ -22,34 +22,36 @@
   --color-paper: #FFFFFF;
   --color-paper-2: #FFFFFF;
   --color-paper-3: #F4F5F3;
-  --color-ink: #111111;
-  --color-ink-2: #2A2C28;
+  --color-ink: #101010;
+  --color-ink-2: #393939;
   --color-on-ink: #FFFFFF;
-  --color-on-ink-2: #B9BDB4;
-  --color-muted: #595959;
-  --color-rule: #E4E6E1;
+  --color-on-ink-2: #BDBDBD;
+  --color-muted: #60605D;
+  --color-rule: #DAD7D0;
   --color-steel: #8A8E86;
-  /* Electric Lime: Add to bag only. */
-  --color-accent: #C6F36B;
-  --color-accent-2: #B4E54F;
-  --color-accent-ink: #111111;
+  /* Acid lime: primary actions and one highlight per screen. Black text on lime, never lime text on paper. */
+  --color-accent: #D5FA38;
+  --color-accent-2: #C4EC1F;
+  --color-accent-ink: #101010;
   /* Sale Red: the markdown only. Text uses the deeper ink for contrast. */
   --color-sale: #E5484D;
   --color-sale-ink: #B4232A;
-  --color-focus: #111111;
+  --color-focus: #375DDB;
   /* Admin desk status fills. */
   --color-desk-tint: #EDF9D8;
   --color-desk-wait: #FFF3D5;
   --color-desk-wait-ink: #65450D;
   --color-desk-error: #9B222C;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
-  --radius-card: 0px;
-  --radius-input: 0px;
+  --radius-card: 4px;
+  --radius-input: 4px;
+  --radius-button: 6px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
   --shadow-card: none;
-  --tracking-display: -0.025em;
+  --tracking-display: -0.045em;
 }
 :root {
   --space-3xs: 2px;
@@ -62,17 +64,17 @@
   --space-2xl: 64px;
   --space-3xl: 96px;
   --space-4xl: 144px;
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
+  --dur-micro: 160ms;
+  --dur-short: 280ms;
+  --dur-long: 650ms;
   --container: 1440px;
-  --gutter: 64px;
-  --gap-columns: 32px;
-  --section-gap-s: 120px;
+  --gutter: clamp(16px, 4.2vw, 64px);
+  --gap-columns: 24px;
+  --section-gap-s: clamp(48px, 7vw, 112px);
   --section-gap: 144px;
   --section-gap-l: 176px;
   --header-height: 72px;
-  --banner-height: 36px;
+  --banner-height: 32px;
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;
@@ -98,5 +100,5 @@
   --radius: var(--radius-card);
   --radius-large: var(--radius-card);
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; --header-height: 60px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (max-width: 63.99rem) { :root { --section-gap: 96px; --section-gap-l: 120px; --header-height: 60px; --gap-columns: 20px; } }
+@media (max-width: 47.99rem) { :root { --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 12px; } }

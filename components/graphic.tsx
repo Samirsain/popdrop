@@ -1,8 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { graphics, graphicSrc, type GraphicId } from "@/lib/graphics";
+import { graphicAlt, graphics, graphicSrc, type GraphicId } from "@/lib/graphics";
 
-/** A work.md artwork slot: the delivered file when it exists, otherwise the real-photo fallback passed as children. */
+/** An artwork slot (work.md or codex-banner.md): the delivered file when it exists, otherwise the real-photo fallback passed as children. */
 export function Graphic({ id, className, sizes, preload = false, children }: {
   id: GraphicId;
   className?: string;
@@ -11,7 +11,8 @@ export function Graphic({ id, className, sizes, preload = false, children }: {
   children?: ReactNode;
 }) {
   const src = graphicSrc(id, { versioned: true });
-  const { width, height, alt } = graphics[id];
+  const { width, height } = graphics[id];
+  const alt = graphicAlt(id);
   if (!src && !children) return null;
   return (
     <div className={className} data-graphic={id} data-delivered={Boolean(src)}>

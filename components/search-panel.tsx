@@ -48,7 +48,7 @@ export function SearchPanel({ close, inputRef }: { close: () => void; inputRef: 
         <label className="sr-only" htmlFor={inputId}>Search products</label>
         <div className="search-field">
           <Search size={20} aria-hidden="true" />
-          <input id={inputId} ref={inputRef} type="search" name="q" placeholder="Try Carhartt, Samba or G-SHOCK" maxLength={maxSearchLength} autoComplete="off" value={value} onChange={(event) => setValue(event.target.value)} />
+          <input id={inputId} ref={inputRef} type="search" name="q" placeholder="Search products or brands" maxLength={maxSearchLength} autoComplete="off" value={value} onChange={(event) => setValue(event.target.value)} />
           {value && <button type="button" className="icon-button search-clear" aria-label="Clear search" onClick={() => { setValue(""); inputRef.current?.focus(); }}><X size={17} aria-hidden="true" /></button>}
         </div>
         <button className="button button-primary" type="submit">Search</button>

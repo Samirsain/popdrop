@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditorialCover } from "@/components/graphic";
+import { pickGraphic } from "@/lib/graphics";
 import { brands, shopProducts } from "@/lib/catalog";
 
 const content: Record<string, { title: string; body: string[] }> = {
@@ -35,7 +36,7 @@ export default async function ContentPage({ params }: Properties) {
   if (!Object.hasOwn(content, page)) notFound();
   return (
     <article>
-      {page === "about" && <EditorialCover id="about-hero" className="about-cover"><h1>{content[page].title}</h1></EditorialCover>}
+      {page === "about" && <EditorialCover id={pickGraphic("art-about", "about-hero") ?? "about-hero"} className="about-cover"><h1>{content[page].title}</h1></EditorialCover>}
       <div className="container page-pad copy-page">
         {page !== "about" && <h1>{content[page].title}</h1>}
         {content[page].body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
