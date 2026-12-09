@@ -780,6 +780,15 @@
   .footer-base { flex-direction: column; align-items: flex-start; }
 }
 
+/* Phones held sideways: the band is taller than the screen, so the scene becomes a vignette beside the heading,
+   with its own faded road, and the whole story plays above the fold. */
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 63.99rem) {
+  .confirmation-layout { padding-block: var(--space-lg); }
+  .confirmation-copy { grid-column: 1 / span 7; gap: var(--space-sm); }
+  .delivery-scene { --w: 200px; --h: 220px; grid-column: 8 / -1; align-self: start; margin-bottom: 0; overflow: hidden; }
+  .ds-road { left: 0; right: 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* The scene jumps to its last frame: the scooter standing loaded with the box. */
   .delivery-scene *, .delivery-scene *::after { animation-delay: 0s !important; }
