@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
+import { cookies } from "next/headers";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Graphic } from "@/components/graphic";
 import { StoreProvider } from "@/components/store-context";
 import { customerAccountsEnabled } from "@/lib/supabase/client";
 import { pickGraphic } from "@/lib/graphics";
+import { countryCookie, defaultMarket, isMarket, marketList } from "@/lib/markets";
+import { getRates } from "@/lib/rates";
 import { PageMotion, StorefrontMotionProvider } from "@/components/animation/storefront-motion";
 
-export default function StorefrontLayout({ children }: { children: ReactNode }) {
+/** Prices render in the visitor's currency on the server, so the storefront is rendered per request. */
+export default async function StorefrontLayout({ children }: { children: ReactNode }) {
+  const [jar, rates] = await Promise.all([cookies(), getRates()]);
+  const saved = jar.get(countryCookie)?.value;
+  const country = isMarket(saved) ? saved : defaultMarket;
   const showAccount = customerAccountsEnabled();
   const emptyBag = pickGraphic("art-empty-bag");
   return (
-    <StoreProvider>
+    <StoreProvider country={country} rates={rates} countries={marketList}>
       <StorefrontMotionProvider>
         <div className="storefront">
           <a href="#main" className="skip-link">Skip to content</a>

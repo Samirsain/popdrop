@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getOrder } from "./admin-orders";
 import { describeLine, type BagLine } from "./bag";
-import { localPrice, markets, type Market } from "./markets";
+import { localPrice, stripeAmount, type Market, type Pricing } from "./markets";
 
 function stripeOrigin(value: string) {
   try {
@@ -27,8 +27,8 @@ const sessionPattern = /^cs_test_[a-zA-Z0-9]{8,160}$/;
 const receiptCookie = (id: string) => `pd_receipt_${id}`;
 const receiptToken = (id: string, key: string) => createHmac("sha256", key).update(`checkout-receipt:${id}`).digest();
 
-export async function startStripeCheckout(key: string, origin: string, bag: BagLine[], market: Market, attempt: string, customer?: { id: string; email?: string }) {
-  const currency = markets[market].currency.toLowerCase();
+export async function startStripeCheckout(key: string, origin: string, bag: BagLine[], local: Pricing, market: Market, attempt: string, customer?: { id: string; email?: string }) {
+  const currency = local.currency.toLowerCase();
   const params = new URLSearchParams({
     mode: "payment",
     "adaptive_pricing[enabled]": "false",
@@ -45,11 +45,11 @@ export async function startStripeCheckout(key: string, origin: string, bag: BagL
   }
 
   bag.forEach((line, index) => {
-    const item = describeLine(line, market)!;
+    const item = describeLine(line, local)!;
     const name = `line_items[${index}]`;
     params.set(`${name}[quantity]`, String(item.qty));
     params.set(`${name}[price_data][currency]`, currency);
-    params.set(`${name}[price_data][unit_amount]`, String(localPrice(item.product.price, market)));
+    params.set(`${name}[price_data][unit_amount]`, String(stripeAmount(localPrice(item.product.price, local), local.currency)));
     params.set(`${name}[price_data][product_data][name]`, item.label);
   });
 

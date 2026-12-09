@@ -8,6 +8,7 @@ import { useState } from "react";
 import { brandOf, brandSlug, productPhotos, type Product } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
 import { Price, ProductPurchase, Savings } from "./product-card";
+import { StorefrontPortal } from "./ui/storefront-portal";
 
 export function ProductDetails({ product, initialColour, initialSize }: { product: Product; initialColour?: string; initialSize?: string }) {
   const [selected, setSelected] = useState(Math.max(0, product.colourways?.findIndex(({ id }) => id === initialColour) ?? 0));
@@ -39,14 +40,14 @@ export function ProductDetails({ product, initialColour, initialSize }: { produc
                 <Image src={photo} alt={alt} width={1000} height={1250} sizes="(max-width: 60rem) 100vw, 56vw" loading="eager" fetchPriority="high" onError={() => setFailed(photo)} />
                 <Dialog.Root>
                   <Dialog.Trigger className="icon-button pdp-zoom" aria-label="Zoom in on product photo"><ZoomIn size={20} aria-hidden="true" /></Dialog.Trigger>
-                  <Dialog.Portal>
+                  <StorefrontPortal>
                     <Dialog.Overlay className="panel-overlay" />
                     <Dialog.Content className="pdp-zoom-dialog" aria-describedby={undefined}>
                       <Dialog.Title className="sr-only">{product.name} photo</Dialog.Title>
                       <Dialog.Close className="icon-button pdp-zoom" aria-label="Close image zoom"><X size={22} aria-hidden="true" /></Dialog.Close>
                       <Image src={photo} alt={alt} width={1000} height={1250} sizes="(max-width: 900px) 95vw, 880px" />
                     </Dialog.Content>
-                  </Dialog.Portal>
+                  </StorefrontPortal>
                 </Dialog.Root>
               </>
             )}

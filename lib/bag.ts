@@ -1,5 +1,5 @@
 import { products, type Product } from "./catalog";
-import { localPrice, type Market } from "./markets";
+import { localPrice, type Pricing } from "./markets";
 
 export type BagItem = { slug: string; variant: string; colour?: string };
 export type BagLine = BagItem & { qty: number };
@@ -16,7 +16,7 @@ export function resolveItem(product: Product, { variant, colour }: BagItem): Bag
   return { slug: product.slug, variant, colour: colour ?? product.colourways?.[0]?.id };
 }
 
-export function describeLine(line: BagLine, market: Market) {
+export function describeLine(line: BagLine, pricing: Pricing) {
   const product = products.find(({ slug }) => slug === line.slug);
   if (!product) return null;
   const colour = product.colourways?.find(({ id }) => id === line.colour);
@@ -25,8 +25,8 @@ export function describeLine(line: BagLine, market: Market) {
     product,
     colourway: colour,
     label: [product.name, colour?.label, line.variant].filter(Boolean).join(" · "),
-    total: localPrice(product.price, market) * line.qty,
-    retail: localPrice(product.compareAt ?? product.price, market) * line.qty,
+    total: localPrice(product.price, pricing) * line.qty,
+    retail: localPrice(product.compareAt ?? product.price, pricing) * line.qty,
   };
 }
 

@@ -40,6 +40,7 @@ export function Footer({ showAccount }: { showAccount: boolean }) {
         </Link>
         <div className="footer-base">
           <p>© {new Date().getFullYear()} POPDROPS. A preview store: checkout runs in test mode and no order ships.</p>
+          <p><a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">Exchange rates by ExchangeRate-API</a>, updated daily.</p>
           <RegionSelect id="footer-region" />
         </div>
       </div>

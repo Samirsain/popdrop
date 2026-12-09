@@ -9,7 +9,7 @@ Updated December 8, 2026. The owner asked Claude to continue this implementation
 Implemented in the working tree on December 8, 2026, not yet committed. Branch `popdrops-2.0` and its remote still point at `085f29d`. Preserve unrelated untracked files.
 
 - **Homepage** (`app/(storefront)/page.tsx`, `components/home-sections.tsx`): Anton POP / DROPS hero with the orange band and cutout, featured 9060 line, Just landed rail beside a featured find, the orange Shop by edit switcher (one open edit at a time, `aria-expanded`), Why POPDROPS with the bracketed gallery, Style it, questions, the new-drops band and the dark footer (`components/footer.tsx`).
-- **Shop and product pages**: aisle tiles above the title, checklist filters on wide screens, numbered cards with the markdown and colour, the winter-edit promo after eight products on `/shop`, and a product column with policy cards and numbered details. Filters, search, sizes, saved items, bag and demo checkout are unchanged underneath.
+- **Shop and product pages**: `/shop` has no banner (removed December 9, 2026 at the owner's request). Its category tiles sit beside the title. Each tile shows a real-product cutout (`art/story-*.webp`) in a 4:5 cream frame with the label underneath. The page also has checklist filters on wide screens, numbered cards with the markdown and colour, the winter-edit promo after eight products on `/shop`, and a product column with policy cards and numbered details. Filters, search, sizes, saved items, bag and demo checkout are unchanged underneath.
 - **Tokens**: orange replaces lime inside `.storefront` only; the admin desk keeps the root tokens. The orange panels anchor their gradient stops in rem so small white text stays at 4.5:1 or better.
 - **Verified**: lint, typecheck and production build pass. A Playwright pass on the production build covered the edit switcher, arrivals rail, hero product link, gender and aisle filters, search, promo, gallery, size validation, bag, saved finds and the demo checkout, all passing with no page errors.
 - **Cutouts**: Codex delivered all seven from `codex-cutouts.md` (C01–C07, real catalog photos with backgrounds removed, recorded in `public/art/manifest.json`), and they are live. The hero uses the clean C01 re-cut, so its "Featured in this look" line stays accurate. Cutout tiles let their drop shadow overflow instead of clipping it. On phones, Shop by edit uses a portrait frame and Why POPDROPS gives Fashion its own row.
@@ -30,12 +30,20 @@ Updated December 7, 2026. The storefront and admin order dashboard are implement
 - **Storefront pages:** home (hero, Just dropped, categories, outfit pairs, price promise, brands A to Z), shop and collections with category, gender, tops/bottoms, brand, sort and search filters held in the URL, categories and brands, product pages with size picker, saved finds, checkout, order confirmation and accounts.
 - **Campaign graphics** are delivered under `public/graphics/` and wired through `lib/graphics.ts`. The brief is `work.md`, and the delivered sources are recorded in `public/graphics/graphics-sources.json`.
 - **Order dashboard** at `/admin` includes order counts, paid totals by currency, date and payment-status filters, pagination, and individual order details. Its sample orders use real products. The code supports token-protected access and read-only Stripe Checkout Session data through the settings in `.env.example`.
+- **Local currency** (December 9, 2026, branch `local-currency`):
+  - `proxy.ts` saves the visitor's country from the Vercel or Cloudflare header in the `pd_country` cookie, and the footer selector overrides it.
+  - `lib/rates.ts` fetches USD rates from open.er-api.com, cached daily.
+  - `lib/markets.ts` turns USD cents into whole-unit local prices for 221 countries across 129 Stripe currencies. Anything else falls back to USD.
+  - Checkout recomputes amounts on the server, so the charged price is the shown price.
+  - Storefront pages now render per request.
+  - Tests: `npm test`. Design and plan: `docs/superpowers/`.
+- **Search** opens a themed panel: a pill field with the submit inside, brand names typing themselves in while empty, and brand chips. All dialogs mount inside `.storefront` through `components/ui/storefront-portal.tsx`, so they use the orange theme.
 - **Checkout** reviews the bag and confirms test orders in the same browser. Set `POPDROPS_STRIPE_CHECKOUT_KEY` and `POPDROPS_CHECKOUT_ORIGIN` to test Stripe-hosted checkout and server-verified order confirmation.
 - **Customer accounts** use Supabase email codes. Signed Stripe events write orders through a PostgreSQL migration with customer-scoped access. See [storefront setup](docs/storefront-setup.md) for Supabase and Vercel configuration.
 
 ## Pending
 
-- **Live commerce.** Shipping, tax, returns and fulfilment are not set up, and currency rates are samples. Brand product photos need image-rights clearance before a public launch.
+- **Live commerce.** Shipping, tax, returns and fulfilment are not set up. Visitors whose country is not in `lib/markets.ts` can only enter a US shipping address until the shipping countries are decided. Brand product photos need image-rights clearance before a public launch.
 
 ## Local development
 

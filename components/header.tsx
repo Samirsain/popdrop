@@ -9,33 +9,32 @@ import { m, useReducedMotion } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
 import { productHref, productImage, shopCategories } from "@/lib/catalog";
 import { bagKey, describeLine } from "@/lib/bag";
-import { formatPrice, isMarket, markets } from "@/lib/markets";
+import { formatPrice } from "@/lib/markets";
 import { QuantityStepper } from "./product-card";
 import { SearchPanel } from "./search-panel";
 import { useStore } from "./store-context";
+import { StorefrontPortal } from "./ui/storefront-portal";
 
 const more = [{ label: "Women", href: "/collections/women" }, { label: "Men", href: "/collections/men" }];
 const primaryLinks = [{ label: "Shop all", href: "/shop" }, ...more, { label: "New in", href: "/collections/new" }];
 
 export function RegionSelect({ id }: { id: string }) {
-  const { market, setMarket } = useStore();
+  const { market, setMarket, countries } = useStore();
   return (
     <label className="region-field" htmlFor={id}><span>Country and currency</span>
-      <select id={id} value={market} onChange={(event) => {
-        if (isMarket(event.target.value)) setMarket(event.target.value);
-      }}>
-        {Object.entries(markets).map(([key, item]) => <option key={key} value={key}>{item.name} ({item.currency})</option>)}
+      <select id={id} value={market} onChange={(event) => setMarket(event.target.value)}>
+        {countries.map(({ code, name, currency }) => <option key={code} value={code}>{name} ({currency})</option>)}
       </select>
     </label>
   );
 }
 
 function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode }) {
-  const { added, bag, setQty, market } = useStore();
+  const { added, bag, setQty, pricing } = useStore();
   const existing = new Set(bag.map(bagKey));
   const additions = added.filter((line) => existing.has(bagKey(line)));
   const highlights = new Set(additions.map(bagKey));
-  const lines = bag.map((line) => describeLine(line, market)).filter((line) => line !== null)
+  const lines = bag.map((line) => describeLine(line, pricing)).filter((line) => line !== null)
     .sort((first, second) => Number(highlights.has(bagKey(second))) - Number(highlights.has(bagKey(first))));
   const count = lines.reduce((total, line) => total + line.qty, 0);
   const subtotal = lines.reduce((total, line) => total + line.total, 0);
@@ -55,7 +54,7 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
       {additions.length > 0 && (
         <p className="bag-added" role="status"><Check size={18} strokeWidth={2.5} aria-hidden="true" />
           <span><strong>Added to bag</strong> {additions.length === 1
-            ? describeLine(additions[0], market)?.label
+            ? describeLine(additions[0], pricing)?.label
             : `${additions.reduce((total, line) => total + line.qty, 0)} items`}</span>
         </p>
       )}
@@ -71,15 +70,15 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
               {variant && <small>Size {variant}</small>}
               <QuantityStepper quantity={qty} item={label} onChange={(next) => setQty(slug, variant, next, colour)} />
             </div>
-            <div className="bag-line-end"><strong className="num">{formatPrice(line.total, market)}</strong><button type="button" className="text-button" onClick={() => setQty(slug, variant, 0, colour)}>Remove<span className="sr-only"> {label}</span></button></div>
+            <div className="bag-line-end"><strong className="num">{formatPrice(line.total, pricing)}</strong><button type="button" className="text-button" onClick={() => setQty(slug, variant, 0, colour)}>Remove<span className="sr-only"> {label}</span></button></div>
           </li>;
         })}
       </ul>
       <div className="bag-summary">
         <RegionSelect id="bag-region" />
         <dl className="bag-totals">
-          <div className="bag-subtotal"><dt>Subtotal</dt><dd className="num">{formatPrice(subtotal, market)} {markets[market].currency}</dd></div>
-          {saved > 0 && <div><dt>You save on brand retail</dt><dd className="num">{formatPrice(saved, market)}</dd></div>}
+          <div className="bag-subtotal"><dt>Subtotal</dt><dd className="num">{formatPrice(subtotal, pricing)} {pricing.currency}</dd></div>
+          {saved > 0 && <div><dt>You save on brand retail</dt><dd className="num">{formatPrice(saved, pricing)}</dd></div>}
           <div><dt>Shipping and tax</dt><dd>Pending for live orders</dd></div>
         </dl>
         <Link href="/checkout" className="button button-primary" onClick={close}>Continue to checkout</Link>
@@ -128,7 +127,7 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
         </div>
       </header>
       <Dialog.Root open={panel !== null} onOpenChange={(next) => { if (!next) close(); }}>
-        <Dialog.Portal>
+        <StorefrontPortal>
           <Dialog.Overlay className="panel-overlay" />
           <Dialog.Content asChild aria-describedby={undefined} onOpenAutoFocus={(event) => {
             event.preventDefault();
@@ -164,7 +163,7 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
               </>}
             </m.div>
           </Dialog.Content>
-        </Dialog.Portal>
+        </StorefrontPortal>
       </Dialog.Root>
     </>
   );

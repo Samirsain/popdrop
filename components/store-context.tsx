@@ -3,11 +3,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { products } from "@/lib/catalog";
 import { bagKey, maxBagQuantity, resolveItem, type BagItem, type BagLine } from "@/lib/bag";
-import { isMarket, type Market } from "@/lib/markets";
+import { countryCookie, isMarket, pricing as pricingFor, type Market, type MarketOption, type Pricing, type Rates } from "@/lib/markets";
 
 export type { BagItem } from "@/lib/bag";
-export type DemoReceipt = { id: string; market: Market; created: number; total: number; items: { label: string; qty: number; total: number }[] };
-type Saved = { bag: BagLine[]; favorites: string[]; market: Market; demoReceipt: DemoReceipt | null; lastOrder: string | null; completed: string[] };
+/** `currency` is absent on receipts saved before local currencies; they were priced in the market's own currency. */
+export type DemoReceipt = { id: string; market: Market; currency?: string; created: number; total: number; items: { label: string; qty: number; total: number }[] };
+type Saved = { bag: BagLine[]; favorites: string[]; demoReceipt: DemoReceipt | null; lastOrder: string | null; completed: string[] };
 type Store = Saved & {
   ready: boolean;
   bagRevision: number;
@@ -19,11 +20,16 @@ type Store = Saved & {
   addMany: (items: BagItem[]) => boolean;
   setQty: (slug: string, variant: string, qty: number, colour?: string) => void;
   toggleFavorite: (slug: string) => void;
+  /** The visitor's country, from the pd_country cookie the proxy sets or the footer selector. */
+  market: Market;
+  pricing: Pricing;
+  /** Every country the footer offers, named on the server. */
+  countries: MarketOption[];
   setMarket: (market: Market) => void;
 };
 
 const storageKey = "popdrops-store-v1";
-const initial: Saved = { bag: [], favorites: [], market: "US", demoReceipt: null, lastOrder: null, completed: [] };
+const initial: Saved = { bag: [], favorites: [], demoReceipt: null, lastOrder: null, completed: [] };
 const listeners = new Set<() => void>();
 let current: Saved | undefined;
 const Context = createContext<Store | null>(null);
@@ -47,13 +53,14 @@ function readSaved(): Saved {
       : [];
     const receipt = data.demoReceipt;
     const demoReceipt = receipt && typeof receipt.id === "string" && isMarket(receipt.market)
+      && (receipt.currency === undefined || (typeof receipt.currency === "string" && /^[A-Z]{3}$/.test(receipt.currency)))
       && Number.isFinite(receipt.created) && Number.isSafeInteger(receipt.total) && Array.isArray(receipt.items)
       && receipt.items.every((item) => item && typeof item.label === "string" && Number.isInteger(item.qty) && Number.isSafeInteger(item.total))
       ? receipt : null;
     const completed = Array.isArray(data.completed) ? data.completed.filter((id) => typeof id === "string").slice(-20) : [];
     const lastOrder = typeof data.lastOrder === "string" && /^\/checkout\/success\?(demo=1|session_id=cs_test_[a-zA-Z0-9]{8,160})$/.test(data.lastOrder)
       ? data.lastOrder : null;
-    return { bag: [...bag.values()], favorites, market: isMarket(data.market) ? data.market : "US", demoReceipt, lastOrder, completed };
+    return { bag: [...bag.values()], favorites, demoReceipt, lastOrder, completed };
   } catch {
     return initial;
   }
@@ -100,7 +107,8 @@ export function completePurchase(id: string, purchased: BagLine[], lastOrder: st
   persist({ ...latest, bag, demoReceipt: demoReceipt ?? latest.demoReceipt, lastOrder, completed: [...latest.completed.slice(-19), id] });
 }
 
-export function StoreProvider({ children }: { children: ReactNode }) {
+export function StoreProvider({ children, country, rates, countries }: { children: ReactNode; country: Market; rates: Rates; countries: MarketOption[] }) {
+  const [market, setMarketState] = useState(country);
   const saved = useSyncExternalStore(subscribe, snapshot, () => initial);
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [notice, setNotice] = useState({ text: "", id: 0 });
@@ -170,7 +178,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...saved, ready, bagRevision, bagOpen: bagPanel.open, added: bagPanel.added, add, addMany, setQty, toggleFavorite,
       openBag: () => setBagPanel({ open: true, added: [] }),
       closeBag: () => setBagPanel({ open: false, added: [] }),
-      setMarket: (market) => persist({ ...snapshot(), market }),
+      market, pricing: pricingFor(market, rates), countries,
+      setMarket: (next) => {
+        if (!isMarket(next)) return;
+        document.cookie = `${countryCookie}=${next}; path=/; max-age=31536000; samesite=lax`;
+        setMarketState(next);
+      },
     }}>
       {children}
       <div className="sr-only" role="status" aria-live="polite"><span key={notice.id}>{notice.text}</span></div>

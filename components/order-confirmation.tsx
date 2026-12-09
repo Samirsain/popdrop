@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Check, Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { formatPrice, markets } from "@/lib/markets";
+import { currencyOf, formatPrice, marketName, pricing } from "@/lib/markets";
 import { completeStripePurchase } from "./checkout";
 import { DeliveryScene } from "./delivery-scene";
 import { useStore } from "./store-context";
@@ -42,14 +42,16 @@ export function DemoOrderConfirmation() {
   if (!ready) return <div className="container page-pad"><p role="status">Loading your order…</p></div>;
   if (!demoReceipt) return <OrderUnavailable />;
   const { id, created, items, market, total } = demoReceipt;
-  const price = (amount: number) => formatPrice(amount, market);
+  // A receipt keeps the currency it was priced in, whatever the visitor's country is now.
+  const receiptPricing = pricing(market, { [demoReceipt.currency ?? currencyOf(market)]: 1 });
+  const price = (amount: number) => formatPrice(amount, receiptPricing);
 
   return <OrderConfirmation receipt={{
     reference: id,
     status: "demo",
-    date: new Intl.DateTimeFormat(markets[market].locale, { dateStyle: "long" }).format(created),
-    country: markets[market].name,
-    total: `${price(total)} ${markets[market].currency}`,
+    date: new Intl.DateTimeFormat(receiptPricing.locale, { dateStyle: "long" }).format(created),
+    country: marketName(market),
+    total: `${price(total)} ${receiptPricing.currency}`,
     items: items.map((item) => ({ ...item, id: item.label, total: price(item.total) })),
   }} />;
 }

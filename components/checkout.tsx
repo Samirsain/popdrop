@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { placeOrder } from "@/app/(storefront)/checkout/actions";
 import { bagKey, describeLine, maxCheckoutLines, type BagLine } from "@/lib/bag";
 import { productImage } from "@/lib/catalog";
-import { formatPrice, markets, type Market } from "@/lib/markets";
+import { formatPrice, type Market } from "@/lib/markets";
 import { RegionSelect } from "./header";
 import { completePurchase, useStore } from "./store-context";
 import { Button } from "@/components/ui/button";
@@ -33,13 +33,13 @@ export function completeStripePurchase(id: string, attempt: string) {
 }
 
 export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "stripe" | "unavailable"; cancelled: boolean; offerAccount: boolean }) {
-  const { bag, market, ready, openBag, lastOrder } = useStore();
+  const { bag, market, pricing, ready, openBag, lastOrder } = useStore();
   const router = useRouter();
   const running = useRef(false);
   const attemptRef = useRef<Attempt | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const lines = bag.map((line) => describeLine(line, market)).filter((line) => line !== null);
+  const lines = bag.map((line) => describeLine(line, pricing)).filter((line) => line !== null);
   const total = lines.reduce((sum, line) => sum + line.total, 0);
   const overLimit = lines.length > maxCheckoutLines;
   const isDemo = mode === "demo";
@@ -121,7 +121,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
                 <li key={bagKey(line)}>
                   <Image src={line.colourway?.image ?? productImage(line.slug)} alt="" width={60} height={60} unoptimized={Boolean(line.product.photo)} />
                   <div><strong>{line.product.name}</strong><small>{[line.colourway?.label, line.variant ? `Size ${line.variant}` : "", `Qty ${line.qty}`].filter(Boolean).join(", ")}</small></div>
-                  <strong>{formatPrice(line.total, market)}</strong>
+                  <strong>{formatPrice(line.total, pricing)}</strong>
                 </li>
               ))}
             </ul>
@@ -130,8 +130,8 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
             <h2 id="checkout-summary-title">Order summary</h2>
             <fieldset disabled={pending}><RegionSelect id="checkout-region" /></fieldset>
             <dl className="checkout-totals">
-              <div><dt>Items subtotal</dt><dd>{formatPrice(total, market)} {markets[market].currency}</dd></div>
-              {isDemo && <div><dt>Amount charged</dt><dd>{formatPrice(0, market)}</dd></div>}
+              <div><dt>Items subtotal</dt><dd>{formatPrice(total, pricing)} {pricing.currency}</dd></div>
+              {isDemo && <div><dt>Amount charged</dt><dd>{formatPrice(0, pricing)}</dd></div>}
             </dl>
             {mode === "unavailable"
               ? <p className="purchase-message" role="status">Checkout is currently unavailable. Your bag is saved.</p>

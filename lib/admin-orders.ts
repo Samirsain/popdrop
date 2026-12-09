@@ -1,7 +1,7 @@
 import "server-only";
 
 import { products } from "./catalog";
-import { localPrice, markets, type Market } from "./markets";
+import { fromStripeAmount, localPrice, pricing, stripeAmount, type Market } from "./markets";
 
 export const orderStatuses = { paid: "Paid", pending: "Awaiting payment", noPayment: "No payment required" } as const;
 export type OrderStatus = keyof typeof orderStatuses;
@@ -34,6 +34,8 @@ type StripeSession = {
 type StripeItem = { id: string; description: string; quantity: number | null; amount_total: number; currency: string };
 
 const day = 86_400_000;
+// The demo dashboard's fixed sample rates, so its totals never change with the live rates.
+const sampleRates = { USD: 1, CAD: 1.38, NZD: 1.68 };
 const sampleOrders: [number, Market, OrderStatus, string, number][] = [
   [0, "US", "paid", "air-jordan-4-retro-tour-yellow", 2], [1, "CA", "paid", "casio-g-shock-ga2100-1a1", 1],
   [1, "US", "pending", "fossil-raquel-mini-18mm", 1], [2, "US", "paid", "carhartt-wip-og-cargo-pant", 3],
@@ -54,8 +56,9 @@ function demoOrders(): OrderDetail[] {
   return sampleOrders.map(([age, country, status, slug, quantity], index) => {
     const product = products.find((entry) => entry.slug === slug);
     if (!product) throw new Error(`Sample order product missing: ${slug}`);
-    const total = localPrice(product.price, country) * quantity;
-    const currency = markets[country].currency;
+    const local = pricing(country, sampleRates);
+    const total = stripeAmount(localPrice(product.price, local) * quantity, local.currency);
+    const currency = local.currency;
     return {
       id: `PD-${String(1017 - index)}`,
       date: todayUtc() - age * day,
@@ -147,7 +150,7 @@ export function getOrderMetrics(orders: Order[], start: number, days: number) {
 export function adminMoney(total: number, currency: string) {
   if (!currency) return "—";
   const format = new Intl.NumberFormat("en-US", { style: "currency", currency });
-  return format.format(total / 10 ** (format.resolvedOptions().maximumFractionDigits ?? 2));
+  return format.format(fromStripeAmount(total, currency) / 100);
 }
 
 export const adminDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });

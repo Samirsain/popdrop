@@ -10,6 +10,7 @@ import { formatPrice, localPrice } from "@/lib/markets";
 import { bagKey, maxBagQuantity } from "@/lib/bag";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
+import { StorefrontPortal } from "./ui/storefront-portal";
 
 export function useBagConfirmation(slug: string) {
   const { addMany } = useStore();
@@ -38,12 +39,12 @@ function useInBag(slug: string) {
 
 /** The markdown: our price, the brand's retail struck through, and the percentage off. */
 export function Price({ product, badge = false, size = "card" }: { product: Product; badge?: boolean; size?: "card" | "large" }) {
-  const { market } = useStore();
+  const { pricing } = useStore();
   const off = discountPercent(product);
   return (
     <p className="price" data-size={size}>
-      <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(localPrice(product.price, market), market)}</strong>
-      {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, market), market)}</del>}
+      <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(localPrice(product.price, pricing), pricing)}</strong>
+      {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
       {off > 0 && badge && <span className="price-off">{off}% off</span>}
     </p>
   );
@@ -51,9 +52,9 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
 
 /** What the shopper keeps, from the two prices already on the label. */
 export function Savings({ product }: { product: Product }) {
-  const { market } = useStore();
+  const { pricing } = useStore();
   const saved = savings(product);
-  return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, market), market)} on the brand&apos;s own price.</p> : null;
+  return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, pricing), pricing)} on the brand&apos;s own price.</p> : null;
 }
 
 export function Favorite({ product, labelled = false }: { product: Product; labelled?: boolean }) {
@@ -102,7 +103,7 @@ export function QuickShop({ items, label = "Quick shop", className = "quick-shop
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className={className}>{label}<span className="sr-only">: {items.map(({ name }) => name).join(" and ")}</span></Dialog.Trigger>
-      <Dialog.Portal>
+      <StorefrontPortal>
         <Dialog.Overlay className="panel-overlay" />
         <Dialog.Content className="quick-shop" data-items={items.length} aria-describedby={undefined}>
           <div className="panel-heading">
@@ -121,17 +122,17 @@ export function QuickShop({ items, label = "Quick shop", className = "quick-shop
             </div>
           ) : <OutfitPurchase items={items} onAdded={() => setOpen(false)} />}
         </Dialog.Content>
-      </Dialog.Portal>
+      </StorefrontPortal>
     </Dialog.Root>
   );
 }
 
 /** Both pieces of an outfit: each needs its own size before one Add both to bag. Nothing is pre-selected. */
 function OutfitPurchase({ items, onAdded }: { items: Product[]; onAdded: () => void }) {
-  const { addMany, ready, market } = useStore();
+  const { addMany, ready, pricing } = useStore();
   const [sizes, setSizes] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
-  const total = items.reduce((sum, item) => sum + localPrice(item.price, market), 0);
+  const total = items.reduce((sum, item) => sum + localPrice(item.price, pricing), 0);
   return (
     <form className="outfit-purchase" noValidate onSubmit={(event) => {
       event.preventDefault();
@@ -157,7 +158,7 @@ function OutfitPurchase({ items, onAdded }: { items: Product[]; onAdded: () => v
           </li>
         ))}
       </ul>
-      <button className="button button-primary" type="submit" disabled={!ready}><ShoppingBag size={18} aria-hidden="true" />Add both to bag · <span className="num">{formatPrice(total, market)}</span></button>
+      <button className="button button-primary" type="submit" disabled={!ready}><ShoppingBag size={18} aria-hidden="true" />Add both to bag · <span className="num">{formatPrice(total, pricing)}</span></button>
     </form>
   );
 }
