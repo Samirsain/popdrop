@@ -598,11 +598,9 @@
 .confirmation { padding-bottom: var(--section-gap-s); }
 .confirmation-head { position: relative; isolation: isolate; }
 .confirmation-layout { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-3xl); }
-.confirmation-head[data-packed="true"] { color: #fff; background: var(--color-ink); }
-.confirmation-head[data-packed="true"]::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgb(17 15 13 / .82), rgb(17 15 13 / .54) 37%, transparent 77%); }
-.confirmation-head .packed-cover { position: absolute; inset: 0; z-index: -2; background: #c4b5a2; }
-.packed-cover img { object-fit: contain; object-position: right center; mask-image: linear-gradient(90deg, transparent 40%, #000 60%); }
-.confirmation-head[data-packed="true"] .confirmation-copy .lead, .confirmation-head[data-packed="true"] .order-number dt { color: rgb(255 255 255 / .9); }
+/* Starts at #CC490D, the brightest orange that keeps small white text at 4.5:1. */
+.confirmation-head[data-scene="true"] { overflow: hidden; color: #fff; background: linear-gradient(180deg, #CC490D, #B8410C 60%, #A63A0C); }
+.confirmation-head[data-scene="true"] .confirmation-copy .lead, .confirmation-head[data-scene="true"] .order-number dt { color: #fff; }
 .confirmation-copy { grid-column: 1 / span 6; display: grid; gap: var(--space-lg); justify-items: start; }
 .confirmation-copy h1 { font-size: var(--text-display-s); }
 .confirmation-copy h1:focus { outline: none; }
@@ -612,12 +610,51 @@
 .order-number dt { font-size: var(--text-sm); color: var(--color-muted); }
 .order-number dd { font: 600 var(--text-xl)/1 var(--font-display); overflow-wrap: anywhere; }
 .confirmation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
-.confirmation-art { grid-column: 8 / span 5; position: relative; aspect-ratio: 4 / 3; background: var(--color-paper-3); }
-.packed-art { width: 100%; height: 100%; object-fit: cover; }
-.packed-items { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xs); margin: 0; padding: 0; }
-.packed-items[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
-.packed-items li { display: grid; place-items: center; overflow: hidden; }
-.packed-items img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-md); mix-blend-mode: multiply; }
+/* Delivery scene: the box is sealed and stamped (0 to 2.5s), the rider loads it (to 3s), then the ride loops.
+   --w is the scooter width; the box sits where the crate will be, 1.2x larger, so the hop reads as a pick-up. */
+.delivery-scene { --w: 300px; --h: 360px; --ground: 40px; position: relative; grid-column: 7 / -1; align-self: end; height: var(--h); margin-bottom: calc(-1 * var(--space-3xl)); }
+.ds-skyline { position: absolute; left: 0; right: 0; bottom: 56px; height: 170px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ds-track { display: flex; width: max-content; height: 100%; animation: ds-drift 22s linear 2.95s infinite; }
+.ds-track svg { display: block; width: auto; height: 100%; }
+.ds-road { position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 56px; background: var(--color-ink); }
+.ds-road::after { position: absolute; left: 0; right: 0; top: 26px; height: 4px; content: ""; background: repeating-linear-gradient(90deg, var(--color-cream) 0 40px, transparent 40px 90px); animation: ds-dash .42s linear 2.95s infinite; }
+.ds-box { position: absolute; left: calc(50% - var(--w) * .45); bottom: var(--ground); width: calc(var(--w) * .3); height: calc(var(--w) * .24); background: #C8925E; box-shadow: inset calc(var(--w) * -.05) 0 0 #B67F4C; animation: ds-drop .8s .2s both, ds-hop .3s ease-in 2.65s forwards; }
+.ds-flap { position: absolute; top: -6px; width: 50%; height: 6px; background: #B67F4C; animation: ds-close .32s ease-in 1s both; }
+.ds-flap[data-side="left"] { left: 0; transform-origin: left bottom; --open: -112deg; }
+.ds-flap[data-side="right"] { right: 0; transform-origin: right bottom; --open: 112deg; animation-delay: 1.12s; }
+.ds-tape { position: absolute; inset: 0 0 auto; height: 18%; background: var(--color-accent); transform-origin: left; animation: ds-tape .3s ease-out 1.45s both; }
+.ds-sticker { position: absolute; left: 31%; top: 36%; width: 38%; height: auto; rotate: -6deg; animation: ds-stamp .38s cubic-bezier(.2, 1.4, .4, 1) 1.75s both; }
+.ds-check { position: absolute; left: calc(50% - var(--w) * .3 - 20px); bottom: calc(var(--ground) + var(--w) * .24 + 18px); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; animation: ds-pop .36s cubic-bezier(.2, 1.4, .4, 1) 2.05s both, ds-fade .25s 2.55s forwards; }
+.ds-check::after { width: 14px; height: 7px; margin-top: -4px; content: ""; border: solid var(--color-accent-text); border-width: 0 0 3px 3px; rotate: -45deg; }
+.ds-bike { position: absolute; left: calc(50% - var(--w) / 2); bottom: calc(var(--ground) - var(--w) * .05); width: var(--w); animation: ds-arrive .8s cubic-bezier(.15, .7, .3, 1) 1.85s both; }
+.ds-speed { position: absolute; left: -60px; top: 34%; display: grid; gap: 14px; }
+.ds-speed span { display: block; width: 48px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .8); opacity: 0; animation: ds-streak .6s linear 2.95s infinite; }
+.ds-speed span:nth-child(2) { width: 30px; margin-left: 14px; animation-delay: 3.15s; }
+.ds-speed span:nth-child(3) { width: 40px; margin-left: 4px; animation-delay: 3.35s; }
+.ds-scooter { display: block; width: 100%; height: auto; overflow: visible; }
+.ds-spokes, .ds-puffs circle { transform-box: fill-box; transform-origin: center; }
+.ds-spokes { animation: ds-spin .4s linear 1.85s infinite; }
+.ds-puffs circle { opacity: 0; animation: ds-puff .8s ease-out 2.95s infinite; }
+.ds-puffs circle:nth-child(2) { animation-delay: 3.35s; }
+.ds-crate { animation: ds-appear .05s 2.9s both; }
+.ds-ride { animation: ds-bob .26s ease-in-out 2.95s infinite alternate; }
+.ds-body { transform-box: view-box; transform-origin: 26% 80%; animation: ds-surge .55s ease-out 2.95s; }
+@keyframes ds-drop { 0% { opacity: 0; transform: translateY(calc(var(--ground) + var(--w) * .24 - var(--h))); animation-timing-function: cubic-bezier(.5, 0, 1, .6); } 12% { opacity: 1; } 58% { transform: none; animation-timing-function: ease-out; } 74% { transform: translateY(-14px); animation-timing-function: ease-in; } 88%, 100% { opacity: 1; transform: none; } }
+@keyframes ds-hop { 0% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--w) * -.23)) scale(.833); } }
+@keyframes ds-close { from { rotate: var(--open); } }
+@keyframes ds-tape { from { transform: scaleX(0); } }
+@keyframes ds-stamp { from { opacity: 0; transform: scale(1.9); rotate: -20deg; } }
+@keyframes ds-pop { from { transform: scale(0); } }
+@keyframes ds-fade { to { opacity: 0; transform: scale(.6); } }
+@keyframes ds-arrive { from { opacity: 0; transform: translateX(-420px); } 30% { opacity: 1; } }
+@keyframes ds-appear { from { opacity: 0; } }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@keyframes ds-bob { to { transform: translateY(-2px); } }
+@keyframes ds-surge { 40% { transform: translateX(8px) rotate(-3deg); } }
+@keyframes ds-puff { from { opacity: .7; transform: translateX(0) scale(.4); } to { opacity: 0; transform: translateX(-22px) scale(1.5); } }
+@keyframes ds-streak { from { opacity: .9; } to { opacity: 0; transform: translateX(-56px); } }
+@keyframes ds-drift { to { transform: translateX(-50%); } }
+@keyframes ds-dash { to { background-position-x: -90px; } }
 .receipt { margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); max-width: 48rem; }
 .receipt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-md); }
 .receipt-head h2 { font-size: var(--text-xl); }
@@ -690,10 +727,9 @@
   .pair-feature > div:first-child { grid-column: 1 / -1; }
   .pair-feature-card { grid-column: 1 / span 8; }
   .directory { grid-template-columns: minmax(0, 1fr); }
-  .confirmation-copy, .confirmation-art { grid-column: 1 / -1; }
+  .confirmation-copy, .delivery-scene { grid-column: 1 / -1; }
+  .delivery-scene { margin-bottom: calc(-1 * var(--space-xl)); }
   .confirmation-layout { padding-block: var(--space-xl); }
-  .packed-cover img { object-fit: cover; object-position: center 68%; mask-image: none; }
-  .confirmation-head[data-packed="true"]::after { background: linear-gradient(90deg, rgb(16 16 16 / .82), rgb(16 16 16 / .56)); }
   .product-page { padding-bottom: 5.5rem; }
   .mobile-add-bar { position: fixed; z-index: var(--z-sticky); left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--gutter) calc(var(--space-sm) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-rule); background: var(--color-paper); transform: translateY(110%); transition: transform var(--dur-short) var(--ease-out); }
   .mobile-add-bar[data-visible="true"] { transform: none; }
@@ -703,6 +739,7 @@
 @media (max-width: 47.99rem) {
   .storefront { --orange-panel: linear-gradient(180deg, #F06A1C 0, #E65C15 7rem, #CC490D 13rem, #B8410C 34rem, #8D2F0D 100%); }
   .hero-copy h1 { font-size: 2.125rem; }
+  .delivery-scene { --w: 240px; --h: 250px; }
   .arrival-controls { padding-top: var(--space-md); }
   .arrival-controls .icon-button { width: 44px; height: 44px; }
   .arrival-grid { grid-auto-columns: 62%; }
@@ -744,6 +781,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* The scene jumps to its last frame: the scooter standing loaded with the box. */
+  .delivery-scene *, .delivery-scene *::after { animation-delay: 0s !important; }
   .bag-count[data-bag-pop="true"], .store-notice, .quick-shop, .save-pin[aria-pressed="true"] svg { animation: none; }
   .card-photo-alt, .mobile-add-bar, .shop-edit-figure img, .shop-edit-icon { transition: none; }
 }

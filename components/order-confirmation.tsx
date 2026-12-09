@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Check, Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { productImage, products } from "@/lib/catalog";
 import { formatPrice, markets } from "@/lib/markets";
 import { completeStripePurchase } from "./checkout";
+import { DeliveryScene } from "./delivery-scene";
 import { useStore } from "./store-context";
 
 export type ReceiptView = {
@@ -38,14 +37,14 @@ export function OrderUnavailable({ retry }: { retry?: string }) {
   );
 }
 
-export function DemoOrderConfirmation({ packing }: { packing: string | null }) {
+export function DemoOrderConfirmation() {
   const { demoReceipt, ready } = useStore();
   if (!ready) return <div className="container page-pad"><p role="status">Loading your order…</p></div>;
   if (!demoReceipt) return <OrderUnavailable />;
   const { id, created, items, market, total } = demoReceipt;
   const price = (amount: number) => formatPrice(amount, market);
 
-  return <OrderConfirmation packing={packing} receipt={{
+  return <OrderConfirmation receipt={{
     reference: id,
     status: "demo",
     date: new Intl.DateTimeFormat(markets[market].locale, { dateStyle: "long" }).format(created),
@@ -55,21 +54,7 @@ export function DemoOrderConfirmation({ packing }: { packing: string | null }) {
   }} />;
 }
 
-/** The order laid out on the packing bench: the delivered artwork, or the ordered products' own photos. */
-function PackedOrder({ items, packing }: { items: ReceiptView["items"]; packing: string | null }) {
-  if (packing) return <Image className="packed-art" src={packing} alt="Your POPDROPS order packed in a kraft box with white tissue" width={1600} height={1200} unoptimized />;
-  const photos = items.flatMap(({ label }) => {
-    const product = products.find(({ name }) => name === label.split(" · ")[0]);
-    return product ? [{ src: productImage(product.slug), name: product.name }] : [];
-  }).slice(0, 4);
-  return (
-    <ul className="packed-items" role="list" data-count={photos.length}>
-      {photos.map(({ src, name }) => <li key={name}><Image src={src} alt={name} width={400} height={500} sizes="(max-width: 60rem) 45vw, 18vw" /></li>)}
-    </ul>
-  );
-}
-
-export function OrderConfirmation({ receipt, stripe, packing }: { receipt: ReceiptView; stripe?: { id: string; attempt: string }; packing: string | null }) {
+export function OrderConfirmation({ receipt, stripe }: { receipt: ReceiptView; stripe?: { id: string; attempt: string } }) {
   const title = useRef<HTMLHeadingElement>(null);
   const id = stripe?.id;
   const attempt = stripe?.attempt;
@@ -82,8 +67,7 @@ export function OrderConfirmation({ receipt, stripe, packing }: { receipt: Recei
 
   return (
     <div className="confirmation">
-      <section className="confirmation-head" data-pending={pending} data-packed={Boolean(packing && !pending)} aria-labelledby="order-title">
-        {!pending && packing && <div className="packed-cover" data-graphic="confirmation-packing"><PackedOrder items={receipt.items} packing={packing} /></div>}
+      <section className="confirmation-head" data-pending={pending} data-scene={!pending} aria-labelledby="order-title">
         <div className="container confirmation-layout">
           <div className="confirmation-copy">
             <p className="status-chip" role="status">
@@ -101,7 +85,7 @@ export function OrderConfirmation({ receipt, stripe, packing }: { receipt: Recei
               <a href="#order-receipt" className="text-link">View receipt</a>
             </div>
           </div>
-          {!pending && !packing && <div className="confirmation-art" data-graphic="confirmation-packing"><PackedOrder items={receipt.items} packing={null} /></div>}
+          {!pending && <DeliveryScene />}
         </div>
       </section>
       <section className="container receipt" id="order-receipt" aria-labelledby="receipt-title">
