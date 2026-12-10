@@ -17,7 +17,12 @@
 .checkout-summary .button, .checkout-summary .region-field, .checkout-summary select { width: 100%; }
 .checkout-totals { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-ink); }
 .checkout-totals > div { display: flex; justify-content: space-between; gap: var(--space-md); }
-.checkout-totals dd { font: 700 var(--text-lg)/1.2 var(--font-display); font-variant-numeric: tabular-nums; text-align: end; }
+.checkout-totals dt { color: var(--color-muted); }
+.checkout-totals dd { font-variant-numeric: tabular-nums; text-align: end; }
+/* The total is the biggest number on the page and sits directly above the pay button. */
+.checkout-total { margin-top: var(--space-2xs); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.checkout-total dt { color: var(--color-ink); font-weight: 600; }
+.checkout-total dd { font: 700 var(--text-xl)/1.2 var(--font-display); }
 .checkout-lines { margin: 0; padding: 0; list-style: none; }
 .checkout-lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
 .checkout-lines li:last-child { border-bottom: 0; }

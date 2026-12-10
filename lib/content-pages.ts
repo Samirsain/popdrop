@@ -13,6 +13,10 @@ export const contentPages: Record<string, { title: string; body: string[] }> = {
     "How are prices set? Each product is priced 30% under the brand's own US retail, which is shown struck through on every label.",
     "Can I place an order? You can place a test order. Checkout runs in test mode, no payment is taken and nothing ships. Find your confirmation with View last order in the footer.",
   ] },
-  privacy: { title: "Privacy", body: ["This preview keeps your bag, saved finds, chosen region and last order reference in this browser. The full privacy policy will be published before launch."] },
+  privacy: { title: "Privacy", body: [
+    "This preview keeps your bag, saved finds, chosen region and last order reference in this browser.",
+    "A cookie named pd_seen remembers the last 12 products you opened, so an empty bag can suggest similar ones. It holds product names only, stays on this site and expires after 180 days. Clear this site's cookies to reset it.",
+    "The full privacy policy will be published before launch.",
+  ] },
   terms: { title: "Terms", body: ["POPDROPS is a preview store. Purchase terms will be published before the store opens for real orders."] },
 };

@@ -69,16 +69,18 @@ export function Favorite({ product, labelled = false }: { product: Product; labe
   );
 }
 
-/** A product card: photo (second photo on hover), savings badge, save and quick shop, then brand, name and price. */
+/**
+ * A product card. The photo carries the two actions (save, quick add); under it one fact per line:
+ * name, then our price in bold with the brand retail struck through and a quiet percent-off pill, then colour.
+ */
 export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const href = productHref(product.slug);
   const inBag = useInBag(product.slug);
-  const off = discountPercent(product);
   const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
   const colour = product.colourways?.[0]?.label;
   return (
     <article className="card" data-in-bag={inBag}>
-      <p className="card-top" aria-hidden="true"><span className="card-index num" />{off > 0 && <span className="card-badge num">−{off}%</span>}</p>
+      <p className="card-top" aria-hidden="true"><span className="card-index num" /></p>
       <div className="card-photo">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
           <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 47.99rem) 46vw, (max-width: 63.99rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
@@ -89,20 +91,23 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
       </div>
       <div className="card-body">
         <h3 className="card-name"><Link href={href}>{product.name}</Link></h3>
-        <div className="card-price-row"><Price product={product} />{colour && <p className="card-colour">{colour}</p>}</div>
+        <Price product={product} badge />
+        {colour && <p className="card-colour">{colour}</p>}
         {inBag && <p className="card-state">In your bag</p>}
       </div>
     </article>
   );
 }
 
-/** Quick shop: one product's purchase form, or a two-piece outfit with a size for each, in a dialog. */
-export function QuickShop({ items, label = "Quick shop", className = "quick-shop-trigger" }: { items: Product[]; label?: string; className?: string }) {
+/** Quick add: the + on a card photo opens one product's purchase form, or a two-piece outfit with a size for each. */
+export function QuickShop({ items }: { items: Product[] }) {
   const [open, setOpen] = useState(false);
   const single = items.length === 1 ? items[0] : undefined;
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className={className}>{label}<span className="sr-only">: {items.map(({ name }) => name).join(" and ")}</span></Dialog.Trigger>
+      <Dialog.Trigger className="icon-button quick-add" aria-label={`Quick add: ${items.map(({ name }) => name).join(" and ")}`}>
+        <Plus size={20} strokeWidth={2.25} aria-hidden="true" />
+      </Dialog.Trigger>
       <StorefrontPortal>
         <Dialog.Overlay className="panel-overlay" />
         <Dialog.Content className="quick-shop" data-items={items.length} aria-describedby={undefined}>

@@ -7,10 +7,12 @@ import { ChevronLeft, ChevronRight, Play, X, ZoomIn } from "lucide-react";
 import { useState } from "react";
 import { brandOf, brandSlug, productPhotos, type Product } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
+import { useRecordView } from "./picked-for-you";
 import { Price, ProductPurchase, Savings } from "./product-card";
 import { StorefrontPortal } from "./ui/storefront-portal";
 
 export function ProductDetails({ product, initialColour, initialSize }: { product: Product; initialColour?: string; initialSize?: string }) {
+  useRecordView(product.slug);
   const [selected, setSelected] = useState(Math.max(0, product.colourways?.findIndex(({ id }) => id === initialColour) ?? 0));
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(false);

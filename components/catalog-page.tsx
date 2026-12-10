@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Fragment } from "react";
-import { SubmitSelect } from "./catalog-sort";
 import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
 import { brandOf, brandSlug, brands, categories, productImage, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
@@ -19,6 +18,22 @@ const types = [["", "Everything"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as 
 const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches" };
 // On a men's or women's page the fashion tile shows a model of that gender.
 const fashionArt = { men: "art-edit-men", women: "art-edit-women" } as const;
+
+/** One filter as links held in the URL, so each choice works without script and keeps the page where it is. */
+function FilterChips({ id, title, options }: { id: string; title: string; options: { label: string; href: string; current: boolean; count?: number }[] }) {
+  return (
+    <nav className="filter-group" aria-labelledby={id}>
+      <p id={id} className="filter-title">{title}</p>
+      <div className="tabs">
+        {options.map(({ label, href, current, count }) => (
+          <Link key={label} href={href} scroll={false} aria-current={current ? "page" : undefined}>
+            {label}{count !== undefined && <small className="num">{count}</small>}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
 
 /** Shop, collections and search results: one product grid with every filter held in the URL. */
 export function CatalogPage({ title, catalog, base, filters, collectionCategory, fixedGender, banner }: {
@@ -96,37 +111,39 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
 
       <div className="container catalog-layout">
         <aside className="catalog-tools" aria-label="Catalog filters">
-          {!fixedGender && (
-            <nav className="filter-group" aria-labelledby="filter-gender">
-              <p id="filter-gender" className="filter-title">Who it&apos;s for</p>
-              <div className="tabs">
-                {genders.map(([value, label]) => <Link key={label} href={href({ gender: value || undefined, brand: undefined })} aria-current={(gender ?? "") === value ? "page" : undefined}>{label}</Link>)}
-              </div>
-            </nav>
-          )}
-          {aisle?.slug === "fashion" && (
-            <nav className="filter-group" aria-labelledby="filter-type">
-              <p id="filter-type" className="filter-title">Type</p>
-              <div className="tabs">
-                {types.map(([value, label]) => <Link key={label} href={href({ type: value || undefined, brand: undefined })} aria-current={(type ?? "") === value ? "page" : undefined}>{label}</Link>)}
-              </div>
-            </nav>
-          )}
-          <Form action={base} className="catalog-form" role="search" aria-label="Search and sort" prefetch={false} scroll={false}>
+          {/* One search field (Enter submits), then every filter as chips: a swipeable row on phones, a checklist on wide screens. */}
+          <Form action={base} className="catalog-form" role="search" aria-label={`Search ${aisle ? aisle.label.toLowerCase() : "all products"}`} prefetch={false} scroll={false}>
             {state.category && <input name="category" type="hidden" value={state.category} />}
             {gender && <input name="gender" type="hidden" value={gender} />}
             {type && <input name="type" type="hidden" value={type} />}
+            {brand && <input name="brand" type="hidden" value={brand.slug} />}
+            {sort && <input name="sort" type="hidden" value={sort} />}
             <div className="search-field">
               <Search size={18} aria-hidden="true" />
               <label htmlFor="catalog-search" className="sr-only">Search {aisle ? aisle.label.toLowerCase() : "all products"}</label>
-              <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength}
+              <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength} enterKeyHint="search"
                 placeholder={aisle ? `Search ${aisle.label.toLowerCase()}` : "Search products or brands"} />
             </div>
-            <SubmitSelect id="catalog-brand" name="brand" label="Brand" value={brand?.slug ?? ""}
-              options={[["", "All brands"], ...brandOptions.map(({ slug, name, count }): [string, string] => [slug, `${name} (${count})`])]} />
-            <SubmitSelect id="catalog-sort" name="sort" label="Sort" value={sort} options={Object.entries(productSorts)} />
-            <button className="button button-quiet" type="submit">Apply</button>
           </Form>
+          {!fixedGender && (
+            <FilterChips id="filter-gender" title="Who it's for" options={genders.map(([value, label]) => ({
+              label, href: href({ gender: value || undefined, brand: undefined }), current: (gender ?? "") === value,
+            }))} />
+          )}
+          {aisle?.slug === "fashion" && (
+            <FilterChips id="filter-type" title="Type" options={types.map(([value, label]) => ({
+              label, href: href({ type: value || undefined, brand: undefined }), current: (type ?? "") === value,
+            }))} />
+          )}
+          <FilterChips id="filter-sort" title="Sort" options={Object.entries(productSorts).map(([value, label]) => ({
+            label, href: href({ sort: value || undefined }), current: sort === value,
+          }))} />
+          {brandOptions.length > 1 && (
+            <FilterChips id="filter-brand" title="Brand" options={[
+              { label: "All brands", href: href({ brand: undefined }), current: !brand },
+              ...brandOptions.map(({ slug, name, count }) => ({ label: name, count, href: href({ brand: slug }), current: brand?.slug === slug })),
+            ]} />
+          )}
         </aside>
 
         <div className="catalog-results">

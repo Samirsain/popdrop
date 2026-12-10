@@ -566,3 +566,28 @@ export function sortProducts(items: Product[], sort?: string) {
     default: return items;
   }
 }
+
+const interestTags = ["men", "women", "tops", "bottoms"];
+
+/**
+ * Suggestions for an empty bag. Each catalog product scores against what the shopper viewed (newest counts most)
+ * and saved: same brand 3, same aisle 2, each shared men/women/tops/bottoms tag 1. Viewed and saved products are
+ * left out, since the shopper already knows them. With no history, trending products come first.
+ */
+export function pickForYou(seen: string[], saved: string[], limit = 4) {
+  const signals = new Map<Product, number>();
+  const find = (slug: string) => shopProducts.find((product) => product.slug === slug);
+  seen.map(find).filter((product) => product !== undefined).forEach((product, index, all) => signals.set(product, all.length - index));
+  const savedWeight = Math.max(1, ...signals.values());
+  saved.map(find).forEach((product) => { if (product) signals.set(product, Math.max(signals.get(product) ?? 0, savedWeight)); });
+  const score = (product: Product) => [...signals].reduce((sum, [signal, weight]) => sum + weight * (
+    (brandOf(product) === brandOf(signal) ? 3 : 0) + (product.category === signal.category ? 2 : 0)
+    + interestTags.filter((tag) => product.tags.includes(tag) && signal.tags.includes(tag)).length), 0);
+  const items = shopProducts
+    .filter((product) => !signals.has(product))
+    .map((product) => ({ product, rank: signals.size ? score(product) : Number(product.tags.includes("trending")) }))
+    .sort((a, b) => b.rank - a.rank)
+    .slice(0, limit)
+    .map(({ product }) => product);
+  return { items, personal: signals.size > 0 };
+}

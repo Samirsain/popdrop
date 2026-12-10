@@ -10,6 +10,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { productHref, productImage, shopCategories } from "@/lib/catalog";
 import { bagKey, describeLine } from "@/lib/bag";
 import { formatPrice } from "@/lib/markets";
+import { PickedForYou } from "./picked-for-you";
 import { QuantityStepper } from "./product-card";
 import { SearchPanel } from "./search-panel";
 import { useStore } from "./store-context";
@@ -46,6 +47,7 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
       <p className="bag-empty-title">Your bag is empty.</p>
       <p className="muted">Everything here is 30% under the brand&apos;s own US price.</p>
       <Link className="button button-primary" href="/shop" onClick={close}>Shop all products</Link>
+      <PickedForYou layout="list" onNavigate={close} />
     </div>
   );
 

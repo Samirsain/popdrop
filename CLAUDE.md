@@ -38,12 +38,23 @@ Updated December 7, 2026. The storefront and admin order dashboard are implement
   - Storefront pages now render per request.
   - Tests: `npm test`. Design and plan: `docs/superpowers/`.
 - **Search** opens a themed panel: a pill field with the submit inside, brand names typing themselves in while empty, and brand chips. All dialogs mount inside `.storefront` through `components/ui/storefront-portal.tsx`, so they use the orange theme.
+- **App Brainy guide pass** (December 10, 2026; the owner's guide covered search results, checkout and drop pages; drop pages were skipped because no product has a release date):
+  - Product cards: name, then our price in bold with retail struck through and a quiet tinted "30% off" pill (#B33C0C on #FCE7DA, 4.9:1; the guide's #E5484D fails contrast), then colour. The heart and a "+" quick add sit on the photo, always visible.
+  - Shop filters are link chips (search first, then Who it's for, Type, Sort, Brand): swipeable rows under 64rem, the checklist sidebar above. No dropdowns or Apply button; Enter searches and keeps brand and sort.
+  - Checkout lists Items, Shipping and tax (pending), then a bold Total directly above the button.
+  - An empty bag (drawer and `/checkout`) suggests four products. Product pages write the `pd_seen` cookie (last 12 slugs, 180 days, `lib/interests.ts`); `pickForYou` in `lib/catalog.ts` ranks by brand, aisle and men/women/tops/bottoms against those views and saved finds, leaves those out, and shows trending products without history. Tests: `scripts/interests.test.mjs`. The privacy page names the cookie.
+- **Launch basics** (December 9, 2026):
+  - `app/robots.ts` and `app/sitemap.ts`. The sitemap covers 102 public pages.
+  - `app/(storefront)/error.tsx` keeps the header and footer, and `app/global-error.tsx` is a plain fallback.
+  - `next.config.ts` adds HSTS, nosniff, the referrer policy, frame blocking, a permissions policy and a minimal CSP. It also removes `X-Powered-By`.
+  - The store stays out of search engines until `POPDROPS_INDEXABLE=true` is set and the site redeploys.
+  - `lib/site.ts` holds the origin and that switch. Text pages live in `lib/content-pages.ts`.
 - **Checkout** reviews the bag and confirms test orders in the same browser. Set `POPDROPS_STRIPE_CHECKOUT_KEY` and `POPDROPS_CHECKOUT_ORIGIN` to test Stripe-hosted checkout and server-verified order confirmation.
 - **Customer accounts** use Supabase email codes. Signed Stripe events write orders through a PostgreSQL migration with customer-scoped access. See [storefront setup](docs/storefront-setup.md) for Supabase and Vercel configuration.
 
 ## Pending
 
-- **Live commerce.** Shipping, tax, returns and fulfilment are not set up. Visitors whose country is not in `lib/markets.ts` can only enter a US shipping address until the shipping countries are decided. Brand product photos need image-rights clearance before a public launch.
+- **Live commerce.** Shipping, tax, returns and fulfilment are not set up. Visitors whose country is not in `lib/markets.ts` can only enter a US shipping address until the shipping countries are decided. Brand product photos need image-rights clearance before a public launch. If the store sells to the EU or UK, the `pd_seen` personalisation cookie needs a consent choice first.
 
 ## Local development
 

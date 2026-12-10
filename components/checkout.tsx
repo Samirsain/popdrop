@@ -10,6 +10,7 @@ import { bagKey, describeLine, maxCheckoutLines, type BagLine } from "@/lib/bag"
 import { productImage } from "@/lib/catalog";
 import { formatPrice, type Market } from "@/lib/markets";
 import { RegionSelect } from "./header";
+import { PickedForYou } from "./picked-for-you";
 import { completePurchase, useStore } from "./store-context";
 import { Button } from "@/components/ui/button";
 
@@ -41,6 +42,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
   const [error, setError] = useState("");
   const lines = bag.map((line) => describeLine(line, pricing)).filter((line) => line !== null);
   const total = lines.reduce((sum, line) => sum + line.total, 0);
+  const count = lines.reduce((sum, line) => sum + line.qty, 0);
   const overLimit = lines.length > maxCheckoutLines;
   const isDemo = mode === "demo";
 
@@ -104,11 +106,14 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
       <h1>Checkout</h1>
       {cancelled && <p className="purchase-message" role="status">Checkout cancelled. Your items are still in your bag.</p>}
       {!ready || (pending && !lines.length) ? <p role="status" className="purchase-muted">{pending ? "Opening your order…" : "Loading your bag…"}</p> : !lines.length ? (
-        <div className="purchase-card purchase-empty">
-          <h2>Your bag is empty</h2>
-          <Link className="button button-primary" href="/shop">Shop all products</Link>
-          {lastOrder && <Link className="purchase-back" href={lastOrder}>View your last order</Link>}
-        </div>
+        <>
+          <div className="purchase-card purchase-empty">
+            <h2>Your bag is empty</h2>
+            <Link className="button button-primary" href="/shop">Shop all products</Link>
+            {lastOrder && <Link className="purchase-back" href={lastOrder}>View your last order</Link>}
+          </div>
+          <PickedForYou layout="cards" />
+        </>
       ) : (
         <div className="checkout-grid">
           <section className="purchase-card checkout-items" aria-labelledby="checkout-bag-title">
@@ -129,15 +134,17 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
           <section className="purchase-card checkout-summary" aria-labelledby="checkout-summary-title">
             <h2 id="checkout-summary-title">Order summary</h2>
             <fieldset disabled={pending}><RegionSelect id="checkout-region" /></fieldset>
-            <dl className="checkout-totals">
-              <div><dt>Items subtotal</dt><dd>{formatPrice(total, pricing)} {pricing.currency}</dd></div>
-              {isDemo && <div><dt>Amount charged</dt><dd>{formatPrice(0, pricing)}</dd></div>}
-            </dl>
             {mode === "unavailable"
               ? <p className="purchase-message" role="status">Checkout is currently unavailable. Your bag is saved.</p>
               : <p className="purchase-muted">{isDemo
                 ? "Test checkout. No payment is taken and nothing ships; the order is saved in this browser."
                 : "Stripe sandbox. Use Stripe test payment details on the next screen."}</p>}
+            {/* Every charge on its own line and the total right above the button, so nothing new appears at payment. */}
+            <dl className="checkout-totals">
+              <div><dt>Items ({count})</dt><dd className="num">{formatPrice(total, pricing)}</dd></div>
+              <div><dt>Shipping and tax</dt><dd>Pending for live orders</dd></div>
+              <div className="checkout-total"><dt>Total</dt><dd className="num">{formatPrice(total, pricing)} {pricing.currency}</dd></div>
+            </dl>
             {overLimit && <p className="purchase-message" role="status">Checkout supports up to {maxCheckoutLines} different items. Edit your bag to continue.</p>}
             {error && <p className="purchase-message" role="alert">{error}</p>}
             <Button type="button" disabled={pending || overLimit || mode === "unavailable"} onClick={submit}>
