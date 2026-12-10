@@ -3,11 +3,19 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { products } from "@/lib/catalog";
 import { bagKey, maxBagQuantity, resolveItem, type BagItem, type BagLine } from "@/lib/bag";
+import { shippingAddress, type ShippingAddress } from "@/lib/delivery";
 import { countryCookie, isMarket, pricing as pricingFor, type Market, type MarketOption, type Pricing, type Rates } from "@/lib/markets";
 
 export type { BagItem } from "@/lib/bag";
-/** `currency` is absent on receipts saved before local currencies; they were priced in the market's own currency. */
-export type DemoReceipt = { id: string; market: Market; currency?: string; created: number; total: number; items: { label: string; qty: number; total: number }[] };
+/**
+ * `currency` is absent on receipts saved before local currencies; they were priced in the market's own currency.
+ * `address` and `days` are absent on receipts saved before checkout asked for a delivery address.
+ */
+export type DemoReceipt = {
+  id: string; market: Market; currency?: string; created: number; total: number;
+  items: { label: string; qty: number; total: number; retail?: number; slug?: string; variant?: string; colour?: string }[];
+  address?: ShippingAddress; days?: number;
+};
 type Saved = { bag: BagLine[]; favorites: string[]; demoReceipt: DemoReceipt | null; lastOrder: string | null; completed: string[] };
 type Store = Saved & {
   ready: boolean;
@@ -55,7 +63,11 @@ function readSaved(): Saved {
     const demoReceipt = receipt && typeof receipt.id === "string" && isMarket(receipt.market)
       && (receipt.currency === undefined || (typeof receipt.currency === "string" && /^[A-Z]{3}$/.test(receipt.currency)))
       && Number.isFinite(receipt.created) && Number.isSafeInteger(receipt.total) && Array.isArray(receipt.items)
-      && receipt.items.every((item) => item && typeof item.label === "string" && Number.isInteger(item.qty) && Number.isSafeInteger(item.total))
+      && receipt.items.every((item) => item && typeof item.label === "string" && Number.isInteger(item.qty) && Number.isSafeInteger(item.total)
+        && (item.retail === undefined || Number.isSafeInteger(item.retail))
+        && [item.slug, item.variant, item.colour].every((value) => value === undefined || typeof value === "string"))
+      && (receipt.address === undefined || shippingAddress.safeParse(receipt.address).success)
+      && (receipt.days === undefined || (Number.isInteger(receipt.days) && receipt.days >= 7 && receipt.days <= 10))
       ? receipt : null;
     const completed = Array.isArray(data.completed) ? data.completed.filter((id) => typeof id === "string").slice(-20) : [];
     const lastOrder = typeof data.lastOrder === "string" && /^\/checkout\/success\?(demo=1|session_id=cs_test_[a-zA-Z0-9]{8,160})$/.test(data.lastOrder)

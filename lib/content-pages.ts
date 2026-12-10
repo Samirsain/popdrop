@@ -14,7 +14,7 @@ export const contentPages: Record<string, { title: string; body: string[] }> = {
     "Can I place an order? You can place a test order. Checkout runs in test mode, no payment is taken and nothing ships. Find your confirmation with View last order in the footer.",
   ] },
   privacy: { title: "Privacy", body: [
-    "This preview keeps your bag, saved finds, chosen region and last order reference in this browser.",
+    "This preview keeps your bag, saved finds, chosen region, and your last test order with its delivery address in this browser. The address is checked when you place the order but not stored on our side.",
     "A cookie named pd_seen remembers the last 12 products you opened, so an empty bag can suggest similar ones. It holds product names only, stays on this site and expires after 180 days. Clear this site's cookies to reset it.",
     "The full privacy policy will be published before launch.",
   ] },

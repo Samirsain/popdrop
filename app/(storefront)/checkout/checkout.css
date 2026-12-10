@@ -11,7 +11,18 @@
 .purchase-card { display: grid; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); }
 .purchase-card h2 { font-size: var(--text-xl); }
 .purchase-empty { justify-items: start; }
-.checkout-items { grid-column: 1 / span 7; }
+.checkout-main { grid-column: 1 / span 7; display: grid; gap: var(--gap-columns); }
+.checkout-address { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; border: 0; min-width: 0; }
+.checkout-field { display: grid; gap: var(--space-2xs); align-content: start; font-size: var(--text-sm); font-weight: 600; }
+.checkout-field[data-wide] { grid-column: 1 / -1; }
+.checkout-field input { min-height: 48px; border-radius: var(--radius-input); border-color: var(--color-steel); font-weight: 400; outline: 2px solid transparent; outline-offset: -1px; }
+.checkout-field input:focus-visible { outline-color: var(--color-focus); }
+.checkout-field input:user-invalid { border-color: var(--color-error); }
+.checkout-field .region-field { color: inherit; }
+.checkout-field .region-field select { width: 100%; }
+/* The delivery estimate answers "when does it arrive?" right where the address is typed. */
+.checkout-eta { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); background: var(--color-paper); }
+.checkout-eta svg { flex: none; }
 .checkout-summary { grid-column: 8 / span 5; position: sticky; top: calc(var(--header-height) + var(--space-lg)); }
 .checkout-card-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
 .checkout-summary .button, .checkout-summary .region-field, .checkout-summary select { width: 100%; }
@@ -33,7 +44,8 @@
 .checkout-spinner { animation: checkout-spin 0.85s linear infinite; }
 @keyframes checkout-spin { to { transform: rotate(360deg); } }
 @media (max-width: 60rem) {
-  .checkout-items, .checkout-summary { grid-column: 1 / -1; position: static; }
+  .checkout-main, .checkout-summary { grid-column: 1 / -1; position: static; }
   .purchase-card { padding: var(--space-lg); }
 }
+@media (max-width: 30rem) { .checkout-address { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .checkout-spinner { animation: none; } }
