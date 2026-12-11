@@ -920,8 +920,15 @@
   .aisle-tiles a[data-all] .aisle-art { font-size: var(--text-lg); }
   .pdp-promises { grid-template-columns: minmax(0, 1fr); }
   .pair-feature-card { grid-column: 1 / -1; }
-  .footer-links { grid-template-columns: minmax(0, 1fr); }
-  .footer-base { flex-direction: column; align-items: flex-start; }
+  /* Phones: each group's links wrap in rows instead of one long column; taps stay 34px tall. */
+  .site-footer { padding-block: var(--space-2xl) var(--space-md); }
+  .footer-links { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-top: var(--space-lg); }
+  .footer-links > * { padding-top: var(--space-sm); }
+  .footer-links h2 { margin-bottom: var(--space-2xs); }
+  .footer-links ul { display: flex; flex-wrap: wrap; column-gap: var(--space-md); }
+  .footer-facts li { min-height: 28px; }
+  .footer-wordmark { margin-top: var(--space-lg); }
+  .footer-base { flex-direction: column; align-items: flex-start; gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-md); }
 }
 
 /* Phones held sideways: the band is taller than the screen, so the scene becomes a vignette beside the heading,
