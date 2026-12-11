@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { products } from "@/lib/catalog";
+import { productImage, products } from "@/lib/catalog";
+import { flyToBag } from "@/lib/fly-to-bag";
 import { bagKey, maxBagQuantity, resolveItem, type BagItem, type BagLine } from "@/lib/bag";
 import { shippingAddress, type ShippingAddress } from "@/lib/delivery";
 import { countryCookie, isMarket, pricing as pricingFor, type Market, type MarketOption, type Pricing, type Rates } from "@/lib/markets";
@@ -25,7 +26,8 @@ type Store = Saved & {
   openBag: () => void;
   closeBag: () => void;
   add: (slug: string, variant?: string, colour?: string) => boolean;
-  addMany: (items: BagItem[]) => boolean;
+  /** `from` is the button pressed: the photo flies from it into the header bag before the drawer opens. */
+  addMany: (items: BagItem[], from?: Element | null) => boolean;
   setQty: (slug: string, variant: string, qty: number, colour?: string) => void;
   toggleFavorite: (slug: string) => void;
   /** The visitor's country, from the pd_country cookie the proxy sets or the footer selector. */
@@ -136,7 +138,7 @@ export function StoreProvider({ children, country, rates, countries }: { childre
     setNotice((previous) => ({ text, id: previous.id + 1 }));
   }, []);
 
-  const addMany = useCallback((items: BagItem[]) => {
+  const addMany = useCallback((items: BagItem[], from?: Element | null) => {
     if (!items.length) return false;
     const latest = snapshot();
     const bag = latest.bag.map((line) => ({ ...line }));
@@ -157,8 +159,10 @@ export function StoreProvider({ children, country, rates, countries }: { childre
       added.set(key, { ...item, qty: (added.get(key)?.qty ?? 0) + 1 });
     }
     persist({ ...latest, bag });
-    setBagRevision((previous) => previous + 1);
-    setBagPanel({ open: true, added: [...added.values()] });
+    void flyToBag(from, productImage(items[0].slug)).then(() => {
+      setBagRevision((previous) => previous + 1);
+      setBagPanel({ open: true, added: [...added.values()] });
+    });
     return true;
   }, [announce]);
 

@@ -7,7 +7,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 /**
  * S01 "POP Orbit" (codex.md section 11): an original chrome hangtag with a punched hole, a four-point star,
- * a lime inset and one orbit ring. Decorative only; built from procedural geometry, no external assets.
+ * an orange inset and one orbit ring. Decorative only; built from procedural geometry, no external assets.
  */
 const width = 1.35;
 const height = 1.8;
@@ -55,8 +55,8 @@ function Tag({ anchor, onFirstFrame }: { anchor: RefObject<HTMLElement | null>; 
   const shapes = useMemo(() => ({ tag: tagShape(), star: starShape() }), []);
 
   useEffect(() => {
-    // Pointer and scroll are read from the whole hero, not the canvas, which takes no events.
-    const target = anchor.current?.closest<HTMLElement>(".hero");
+    // Pointer and scroll are read from the whole section, not the canvas, which takes no events.
+    const target = anchor.current?.closest<HTMLElement>("section");
     if (!target) return;
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
@@ -68,8 +68,9 @@ function Tag({ anchor, onFirstFrame }: { anchor: RefObject<HTMLElement | null>; 
     const leave = () => { aim.current.x = 0; aim.current.y = 0; invalidate(); };
     const scroll = () => {
       const box = target.getBoundingClientRect();
-      if (box.bottom < 0) return;
-      aim.current.scroll = Math.min(1, Math.max(0, -box.top / box.height));
+      if (box.bottom < 0 || box.top > innerHeight) return;
+      // 0 as the section enters at the bottom of the screen, 1 as it leaves at the top.
+      aim.current.scroll = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
       invalidate();
     };
     target.addEventListener("pointermove", move);
@@ -108,7 +109,7 @@ function Tag({ anchor, onFirstFrame }: { anchor: RefObject<HTMLElement | null>; 
       </mesh>
       <mesh position={[0, -0.56, depth / 2 + bevel + 0.008]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.15, 0.15, 0.025, 40]} />
-        <meshStandardMaterial color="#D5FA38" metalness={0.1} roughness={0.35} />
+        <meshStandardMaterial color="#F26A1F" metalness={0.1} roughness={0.35} />
       </mesh>
       <mesh rotation={[1.25, 0.15, 0]}>
         <torusGeometry args={[1.25, 0.012, 12, 96]} />

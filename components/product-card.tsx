@@ -22,8 +22,8 @@ export function useBagConfirmation(slug: string) {
     return () => window.clearTimeout(timer);
   }, [confirmation]);
 
-  function confirm(variant = "", qty = 1, colour?: string) {
-    const visible = addMany(Array.from({ length: qty }, () => ({ slug, variant, colour })));
+  function confirm(variant = "", qty = 1, colour?: string, from?: Element | null) {
+    const visible = addMany(Array.from({ length: qty }, () => ({ slug, variant, colour })), from);
     setConfirmation((previous) => ({ visible, revision: previous.revision + 1 }));
     return visible;
   }
@@ -147,7 +147,8 @@ function OutfitPurchase({ items, onAdded }: { items: Product[]; onAdded: () => v
         event.currentTarget.querySelector<HTMLInputElement>(`[data-sizes="${lacking.slug}"] input`)?.focus();
         return;
       }
-      if (addMany(items.map((item) => ({ slug: item.slug, variant: sizes[item.slug] ?? "", colour: item.colourways?.[0]?.id })))) onAdded();
+      const picked = items.map((item) => ({ slug: item.slug, variant: sizes[item.slug] ?? "", colour: item.colourways?.[0]?.id }));
+      if (addMany(picked, (event.nativeEvent as SubmitEvent).submitter)) onAdded();
     }}>
       <ul className="outfit-items" role="list">
         {items.map((item) => (
@@ -243,7 +244,7 @@ export function ProductPurchase({ product, colour, initialSize = "", compact = f
         event.currentTarget.querySelector<HTMLInputElement>(".sizes input")?.focus();
         return;
       }
-      if (confirm(variant, quantity, colour)) onAdded?.();
+      if (confirm(variant, quantity, colour, (event.nativeEvent as SubmitEvent).submitter)) onAdded?.();
     }}>
       {product.variants && <SizeField product={product} value={variant} missing={missingSize} onChange={(size) => { setVariant(size); setMissingSize(false); }} />}
       <div className="purchase-row">
