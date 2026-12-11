@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetails } from "@/components/product-details";
+import { ProductReviews } from "@/components/reviews";
 import { brandOf, categories, pairFor, products, shopProducts } from "@/lib/catalog";
+import { summarize } from "@/lib/reviews";
+import { getReviews, reviewsEnabled } from "@/lib/supabase/reviews";
 
 type Properties = { params: Promise<{ slug: string }>; searchParams: Promise<{ size?: string | string[]; colour?: string | string[] }> };
 
@@ -29,6 +32,9 @@ export default async function ProductPage({ params, searchParams }: Properties) 
   const related = [...sameBrand, ...sameAisle].slice(0, 4);
   const initialColour = typeof colour === "string" ? colour : undefined;
   const initialSize = typeof size === "string" && product.variants?.includes(size) ? size : undefined;
+  const reviewsOpen = reviewsEnabled();
+  const reviews = reviewsOpen ? await getReviews(slug) : null;
+  const summary = summarize(reviews?.map(({ rating }) => rating) ?? []);
 
   return (
     <div className="product-page">
@@ -36,8 +42,10 @@ export default async function ProductPage({ params, searchParams }: Properties) 
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <ol role="list"><li><Link href="/">Home</Link></li>{aisle && <li><Link href={`/collections/${aisle.slug}`}>{aisle.label}</Link></li>}<li aria-current="page">{product.name}</li></ol>
         </nav>
-        <ProductDetails key={JSON.stringify([slug, initialColour, initialSize])} product={product} initialColour={initialColour} initialSize={initialSize} />
+        <ProductDetails key={JSON.stringify([slug, initialColour, initialSize])} product={product} initialColour={initialColour} initialSize={initialSize}
+          rating={reviews ? { average: summary.average, count: summary.count } : undefined} />
       </div>
+      <ProductReviews slug={slug} name={product.name} reviews={reviews} summary={summary} open={reviewsOpen} />
       {partner && (
         <section className="section section-soft" aria-labelledby="pair-title">
           <div className="container pair-feature">

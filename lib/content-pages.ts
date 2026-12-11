@@ -16,6 +16,7 @@ export const contentPages: Record<string, { title: string; body: string[] }> = {
   privacy: { title: "Privacy", body: [
     "This preview keeps your bag, saved finds, chosen region, and your last test order with its delivery address in this browser. The address is checked when you place the order but not stored on our side.",
     "A cookie named pd_seen remembers the last 12 products you opened, so an empty bag can suggest similar ones. It holds product names only, stays on this site and expires after 180 days. Clear this site's cookies to reset it.",
+    "Reviews you post show your name, stars and words publicly on the product page. To limit spam we store a one-way code made from your network address, never the address itself.",
     "The full privacy policy will be published before launch.",
   ] },
   terms: { title: "Terms", body: ["POPDROPS is a preview store. Purchase terms will be published before the store opens for real orders."] },
