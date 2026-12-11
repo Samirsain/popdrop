@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { shopCategories } from "@/lib/catalog";
+import { FooterRibbons } from "./footer-ribbons";
 import { RegionSelect } from "./header";
 import { LastOrderLink } from "./order-confirmation";
 
@@ -13,6 +14,7 @@ const facts = ["30% under US brand retail", "Brand retail shown beside our price
 export function Footer({ showAccount }: { showAccount: boolean }) {
   return (
     <footer className="site-footer">
+      <FooterRibbons />
       <div className="container">
         <p className="footer-title">Find what&apos;s<br />popping.</p>
         <div className="footer-links">

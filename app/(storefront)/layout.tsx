@@ -9,6 +9,7 @@ import { pickGraphic } from "@/lib/graphics";
 import { countryCookie, defaultMarket, isMarket, marketList } from "@/lib/markets";
 import { getRates } from "@/lib/rates";
 import { PageMotion, StorefrontMotionProvider } from "@/components/animation/storefront-motion";
+import { ScrollMotion } from "@/components/motion/scroll-motion";
 
 /** Prices render in the visitor's currency on the server, so the storefront is rendered per request. */
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
@@ -25,6 +26,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
           <Header showAccount={showAccount} emptyBagArt={emptyBag && <Graphic id={emptyBag} className="empty-art" sizes="140px" />} />
           <main id="main"><PageMotion>{children}</PageMotion></main>
           <Footer showAccount={showAccount} />
+          <ScrollMotion />
         </div>
       </StorefrontMotionProvider>
     </StoreProvider>

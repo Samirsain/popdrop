@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div className="hero-stage">
             <HeroWordmark />
-            {cutout && <Image className="hero-cutout" data-hero-photo src={cutout} alt="Two models in layered streetwear and New Balance 9060 sneakers"
+            {cutout && <Image className="hero-cutout" data-hero-photo data-parallax="7" src={cutout} alt="Two models in layered streetwear and New Balance 9060 sneakers"
               width={880} height={1100} unoptimized loading="eager" fetchPriority="high" />}
           </div>
           <div className="hero-copy">
@@ -204,7 +204,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-campaign" aria-labelledby="campaign-title">
-        {cutout && <Image className="campaign-figures" src={cutout} alt="" width={880} height={1100} unoptimized loading="lazy" />}
+        {cutout && <Image className="campaign-figures" data-parallax="-12" src={cutout} alt="" width={880} height={1100} unoptimized loading="lazy" />}
         <PopTag />
         <div className="container home-campaign-copy">
           <p className="kicker"><span className="num">06</span> — New drops</p>
