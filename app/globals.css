@@ -840,6 +840,10 @@
 .catalog-mast:not([data-editorial="true"]) .catalog-lead:has(> .aisle-tiles) { grid-template-columns: minmax(0, 1fr) auto; }
 .catalog-mast > * { min-width: 0; }
 .catalog-mast[data-editorial="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+/* Beside a banner the lead column is narrow: the aisle tiles wrap inside it instead of running under the art. Phones keep the scrolling row. */
+@media (min-width: 48rem) {
+  .catalog-mast[data-editorial="true"] .aisle-tiles { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, 6.5rem); }
+}
 .catalog-title { gap: var(--space-md); }
 .catalog-title h1 { max-width: 11ch; font-size: clamp(2.75rem, 1.4rem + 4.2vw, 5.25rem); letter-spacing: -0.055em; line-height: 0.95; }
 .catalog-title .page-count { max-width: 30rem; font-size: 1.0625rem; }
