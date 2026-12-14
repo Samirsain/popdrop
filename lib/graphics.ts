@@ -46,8 +46,6 @@ export const graphics = {
   "art-story-fashion": { file: "art/story-fashion.webp", width: 1600, height: 1200, alt: "A model in the SKIMS Teddy Boxy Zip-Up Jacket" },
   "art-story-watches": { file: "art/story-watches.webp", width: 1000, height: 1250, alt: "The Fossil Carraway 30mm watch with a gold-tone case and brown leather strap" },
   "art-story-figures": { file: "art/story-figures.webp", width: 1000, height: 1250, alt: "The Medicom MAFEX Spider-Man Classic Costume figure in a crouching pose" },
-  "art-pop-tag": { file: "art/pop-tag-poster.webp", width: 1024, height: 1024, alt: "" },
-  "art-pop-tag-svg": { file: "art/pop-tag-poster.svg", width: 1024, height: 1024, alt: "" },
   "art-category-fashion": { file: "art/category-fashion.webp", width: 1200, height: 1500, alt: "" },
   "art-category-fashion-wide": { file: "art/category-fashion-wide.webp", width: 1600, height: 650, alt: "" },
   "art-category-footwear": { file: "art/category-footwear.webp", width: 1600, height: 900, alt: "" },

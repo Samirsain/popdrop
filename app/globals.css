@@ -339,16 +339,13 @@
 .faq-list details > p, .pdp-copy details > :not(summary) { padding: 0 0 var(--space-lg) calc(1.5rem + var(--space-md)); color: var(--color-muted); }
 
 /* ---------- Home: new drops ---------- */
-.home-campaign { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(26rem, 46vw, 40rem); background: linear-gradient(180deg, #FFFFFF 0%, #FDF2E8 18%, #FCBD87 46%, #F57A30 70%, #D0612A 86%, #5B4637 87.2%, #2A231D 100%); }
+.home-campaign { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(26rem, 46vw, 40rem); background: linear-gradient(180deg, #FFFFFF 0%, #FDF2E8 18%, #FCBD87 46%, #F57A30 68%, #B9532A 84%, #1C1B19 100%); }
 .campaign-figures { position: absolute; z-index: -1; right: clamp(1rem, 14vw, 14rem); bottom: 11%; width: auto; height: 74%; opacity: 0.85; filter: brightness(0) blur(5px); pointer-events: none; }
 .home-campaign-copy { display: grid; justify-items: start; gap: var(--space-lg); padding-block: clamp(2rem, 4vw, 3rem); }
 .home-campaign-copy .kicker { color: var(--color-accent-text); }
 .home-campaign h2 { max-width: 12ch; font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem); letter-spacing: -0.05em; line-height: 1.02; }
 .home-campaign h2 span { display: block; color: var(--color-muted); }
 /* The 3D POP tag (desktop with motion only) floats between the headline and the silhouettes. */
-.pop-tag { position: absolute; z-index: 0; top: 4%; left: 38%; width: min(26vw, 24rem); aspect-ratio: 1; pointer-events: none; }
-.pop-tag-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms var(--ease-out); }
-.pop-tag[data-ready="true"] .pop-tag-canvas { opacity: 1; }
 
 /* ---------- Product cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2.5rem, 3.4vw, 3.5rem) var(--gap-columns); }
@@ -448,8 +445,7 @@
 
 /* ---------- Footer ---------- */
 .site-footer { --color-rule: #3A3733; --color-muted: #A9A6A0; --color-paper: #1C1B19; --color-paper-3: #2A2824; --color-focus: #FF9A5C;
-  position: relative; overflow: hidden; padding-block: clamp(4rem, 7vw, 6rem) var(--space-lg); background: radial-gradient(55% 32% at 55% 6%, #2C2219, transparent 72%), #1C1B19; color: #FFFFFF; }
-.footer-ribbons { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  position: relative; overflow: hidden; padding-block: clamp(4rem, 7vw, 6rem) var(--space-lg); background: #1C1B19; color: #FFFFFF; }
 .site-footer > .container { position: relative; }
 .footer-title { font: 500 clamp(2rem, 1.4rem + 1.6vw, 2.75rem)/1.05 var(--font-display); letter-spacing: -0.04em; }
 .footer-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin-top: clamp(2.5rem, 4vw, 3.5rem); }
@@ -465,7 +461,6 @@
 .footer-wordmark:hover { color: #4A4640; }
 .footer-wordmark svg { width: 100%; height: auto; overflow: visible; }
 .footer-wordmark text { font-family: var(--font-display); font-size: 212px; font-weight: 500; fill: currentColor; }
-.footer-wordmark::after { content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #E2531A, #F36928 45%, #FFC79E 80%, #8B7F76); box-shadow: 0 0 18px 4px rgb(243 105 40 / 0.4); pointer-events: none; }
 .footer-base { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
 
 /* ---------- Catalog ---------- */
@@ -951,30 +946,30 @@
   .card-photo-alt, .mobile-add-bar, .shop-edit-figure img, .shop-edit-icon { transition: none; }
 }
 
-/* Festival band (lib/festival.ts): cranberry, pine, snow and gold stay inside .xmas-*. Snow #F6F1E7 on #B3121F is 6.0:1. */
-.xmas-band { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem); background: #B3121F; color: #F6F1E7; }
-.xmas-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-xl); }
-.xmas-kicker { margin: 0; font: 600 0.75rem/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
-.xmas-title { margin: var(--space-sm) 0; font: 400 clamp(2.75rem, 1.5rem + 3.6vw, 4.75rem)/0.92 Anton, Impact, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; color: #F6F1E7; }
-.xmas-sub { max-width: 36ch; margin: 0 0 var(--space-lg); font-size: var(--text-md); line-height: 1.5; }
+/* Festival band (lib/festival.ts): the owner's Santa illustration on #FAE8E8, the cream-pink of its own glow, so its soft edge disappears.
+   Text: #8E0E18 and #B3121F on #FAE8E8 are 9.0:1 and 5.9:1; snow on #B3121F is 6.0:1. */
+.xmas-band { overflow: hidden; padding-block: clamp(2.5rem, 5vw, 4rem); background: #FAE8E8; color: var(--color-ink); }
+.xmas-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: var(--space-xl); }
+.xmas-kicker { margin: 0; color: #B3121F; font: 600 0.75rem/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
+.xmas-title { margin: var(--space-sm) 0; color: #8E0E18; font: 400 clamp(2.75rem, 1.5rem + 3.6vw, 4.75rem)/0.92 Anton, Impact, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
+.xmas-sub { max-width: 36ch; margin: 0 0 var(--space-lg); color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.5; }
 .xmas-clock { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-.xmas-clock > div { min-width: 4.25rem; padding: 0.6rem 0.4rem 0.5rem; border-top: 3px solid #D9A441; background: #8E0E18; text-align: center; }
+.xmas-clock > div { min-width: 4.25rem; padding: 0.6rem 0.4rem 0.5rem; border-top: 3px solid #D9A441; background: #B3121F; color: #F6F1E7; text-align: center; }
 .xmas-clock b { display: block; font: 400 2.25rem/1 Anton, Impact, sans-serif; font-variant-numeric: tabular-nums; }
 .xmas-clock span { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.xmas-button { border-color: #F6F1E7; background: #F6F1E7; color: #8E0E18; }
-.xmas-button:hover { border-color: #FFFFFF; background: #FFFFFF; }
-.xmas-band :focus-visible { outline-color: #F6F1E7; }
-.xmas-santa { justify-self: center; width: min(100%, 22rem); height: auto; }
-.xmas-ground { position: absolute; inset: auto 0 0; height: 2rem; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: #F6F1E7; }
-.xmas-snow i { position: absolute; top: -0.5rem; width: 5px; height: 5px; border-radius: 50%; background: #FFFFFF; opacity: 0.8; }
+.xmas-button { border-color: #B3121F; background: #B3121F; color: #FFFFFF; }
+.xmas-button:hover { border-color: #8E0E18; background: #8E0E18; }
+/* The whole illustration, never cropped, at its own 2:1 proportions. */
+.xmas-art { display: block; width: 100%; height: auto; object-fit: contain;
+  /* Its right and bottom edges are opaque snow: fade the last few percent so they melt into the band. */
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent), linear-gradient(to top, transparent, #000 8%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 92%, transparent), linear-gradient(to top, transparent, #000 8%); mask-composite: intersect; }
 @media (prefers-reduced-motion: no-preference) {
-  .xmas-snow i { animation: xmas-fall linear infinite; }
-  .xmas-santa { animation: xmas-ride 0.9s ease-in-out infinite; }
+  .xmas-art { animation: xmas-float 6s ease-in-out infinite; }
 }
-@keyframes xmas-fall { to { transform: translateY(32rem); } }
-@keyframes xmas-ride { 50% { transform: translateY(-3px); } }
+@keyframes xmas-float { 50% { transform: translateY(-10px); } }
 @media (max-width: 47.99rem) {
-  .xmas-grid { grid-template-columns: 1fr; gap: var(--space-md); }
-  .xmas-santa { width: 200px; }
+  .xmas-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .xmas-clock > div { min-width: 0; flex: 1; }
 }
+

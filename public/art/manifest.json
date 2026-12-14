@@ -629,5 +629,30 @@
     "alt": "The Medicom MAFEX Spider-Man Classic Costume figure in a crouching pose",
     "approved": false,
     "date": "2026-12-14"
+  },
+  {
+    "id": "F01",
+    "file": "festival-santa.webp",
+    "width": 1774,
+    "height": 887,
+    "bytes": 315414,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, no other change)",
+    "prompt": "No generation by us. The owner supplied 'Cheerful Santa Sleigh Celebration.png' on 14 Dec 2026 for the Christmas band; converted to WebP at its original size and proportions.",
+    "sources": [
+      {
+        "what": "Christmas illustration supplied by the owner",
+        "source": "D:/Cheerful Santa Sleigh Celebration.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 62,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "Santa waving from a red sleigh piled with presents",
+    "approved": true,
+    "date": "2026-12-14"
   }
 ]

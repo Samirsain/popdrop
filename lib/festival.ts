@@ -1,7 +1,7 @@
 import type { Product } from "./catalog";
 
 /**
- * The running festival. For the next one, change this object (and the scene in components/home/festival-band.tsx).
+ * The running festival. For the next one, change this object (and the illustration and copy in components/home/festival-band.tsx).
  * The server's clock decides whether it is on; prices, the home band and the edit page all switch off at `ends`.
  */
 export const festival = {

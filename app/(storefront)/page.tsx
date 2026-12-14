@@ -4,7 +4,6 @@ import { ArrowRight, Plus } from "lucide-react";
 import "@fontsource/anton/latin-400.css";
 import { Graphic } from "@/components/graphic";
 import { FestivalBand } from "@/components/home/festival-band";
-import { PopTag } from "@/components/home/pop-tag";
 import { NewArrivals, ShopByEdit } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";
 import { Price } from "@/components/product-card";
@@ -210,8 +209,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-campaign" aria-labelledby="campaign-title">
-        {cutout && <Image className="campaign-figures" data-parallax="-12" src={cutout} alt="" width={880} height={1100} unoptimized loading="lazy" />}
-        <PopTag />
+        {cutout && <Image className="campaign-figures" src={cutout} alt="" width={880} height={1100} unoptimized loading="lazy" />}
         <div className="container home-campaign-copy">
           <p className="kicker"><span className="num">06</span> — New drops</p>
           <h2 id="campaign-title">New drops, first.<span> See what just landed.</span></h2>
