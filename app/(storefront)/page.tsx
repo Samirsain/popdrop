@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import "@fontsource/anton/latin-400.css";
-import { Graphic } from "@/components/graphic";
+import { CategoryTiles } from "@/components/category-grid";
 import { FestivalBand } from "@/components/home/festival-band";
 import { NewArrivals, ShopByEdit } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";
-import { Price } from "@/components/product-card";
+import { Price, Savings } from "@/components/product-card";
 import { brands, categoryLabel, collectionProducts, findProduct, productHref, productImage, products, shopCategories } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
 import { festivalOn } from "@/lib/festival";
@@ -23,14 +23,12 @@ const editOptions: { id: string; title: string; description: string; href: strin
   { id: "men", title: "Men", description: "Workwear jackets, hoodies and track tops with cargo and carpenter pants.", href: catalogHref("/collections/fashion", { gender: "men" }), linkLabel: "Shop men",
     art: ["art-edit-men", "art-editorial-winter", "art-collection-men"], product: "carhartt-wip-jace-shirt-jacket", count: fashion.filter(({ tags }) => tags.includes("men")).length },
   { id: "accessories", title: "Accessories", description: "Sneakers from Nike, adidas and New Balance, and watches from Fossil, Casio, Swatch and Timex.", href: "/categories", linkLabel: "Shop footwear and watches",
-    art: ["art-edit-accessories", "category-footwear", "art-category-footwear"], product: "new-balance-9060", count: products.length - fashion.length },
+    art: ["art-edit-accessories", "category-footwear", "art-category-footwear"], product: "new-balance-9060", count: products.filter(({ category }) => category === "sneakers" || category === "watches").length },
+  { id: "figures", title: "Action Figures", description: "Collector figures from MAFEX, S.H.Figuarts, NECA and McFarlane, from Spider-Man to Godzilla.", href: "/collections/figures", linkLabel: "Shop action figures",
+    art: ["art-story-figures"], product: "medicom-mafex-no-185-spider-man-classic-costume", count: products.filter(({ category }) => category === "figures").length },
 ];
-// Transparent product cutouts first (codex-cutouts.md), then the framed category art.
-const storyArt: [GraphicId[], string, string, string][] = [
-  [["art-story-footwear", "art-category-footwear", "category-footwear"], "02", "Footwear", "/collections/sneakers"],
-  [["art-story-fashion", "art-category-fashion", "category-fashion"], "01", "Fashion", "/collections/fashion"],
-  [["art-story-watches", "art-category-watches", "category-watches"], "03", "Watches", "/collections/watches"],
-];
+// Why POPDROPS: a real price card for one product shows how every price reads.
+const proofSlug = "new-balance-9060";
 const questions = [
   ["How are POPDROPS prices set?", "Each product shows its brand’s listed US retail price beside the POPDROPS price. We price it 30% below that retail reference."],
   ["Can I place a real order?", "This storefront is a preview. Checkout runs in test mode and no order ships."],
@@ -40,7 +38,7 @@ const questions = [
 /** Trending pieces, alternating aisles so the rail shows the whole store. */
 function justDropped(count: number) {
   const trending = collectionProducts("trending");
-  const lanes = ["fashion", "sneakers", "watches"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
+  const lanes = ["fashion", "sneakers", "watches", "figures"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
   const mixed = [];
   for (let i = 0; mixed.length < count && i < trending.length; i++) for (const lane of lanes) if (lane[i] && mixed.length < count) mixed.push(lane[i]);
   return mixed;
@@ -66,12 +64,13 @@ function HeroWordmark() {
 
 export default function HomePage() {
   const featured = findProduct(featuredSlug);
+  const proof = findProduct(proofSlug);
   const heroPiece = findProduct(heroPieceSlug);
   const styled = styledSlugs.flatMap((slug) => findProduct(slug) ?? []);
   const cutout = graphicSrc("art-hero-cutout", { versioned: true });
   const edits = editOptions.map(({ art, product, ...option }) => {
     const graphic = pickGraphic(...art);
-    return { ...option, image: (graphic && graphicSrc(graphic, { versioned: true })) || productImage(product), alt: graphic ? graphicAlt(graphic) : "", cutout: Boolean(graphic?.startsWith("art-edit-")) };
+    return { ...option, image: (graphic && graphicSrc(graphic, { versioned: true })) || productImage(product), alt: graphic ? graphicAlt(graphic) : "", cutout: Boolean(graphic?.startsWith("art-edit-") || graphic?.startsWith("art-story-")) };
   });
 
   return (
@@ -125,34 +124,43 @@ export default function HomePage() {
 
       <section className="editorial-story" aria-labelledby="story-title">
         <Reveal className="container">
-          <div className="story-heading">
-            <div>
+          <div className="why-top">
+            <div className="why-copy">
               <p className="kicker"><span className="num">03</span> — The standard</p>
               <h2 id="story-title" className="display-head" data-reveal>Why<br />POPDROPS</h2>
-              <p className="story-note">How we pick finds and show the price clearly.</p>
+              <p className="why-statement" data-reveal>Fashion, sneakers, watches and collector figures from brands you know, with the brand&apos;s own US retail price right beside ours.</p>
             </div>
-            <p className="story-statement" data-reveal>We pick fashion, sneakers, watches and collector figures from brands you know. You see the brand&apos;s own US retail price beside ours.</p>
+            {proof && (
+              <figure className="why-proof">
+                <Link className="why-proof-photo" href={productHref(proof.slug)}>
+                  <Image src={productImage(proof.slug)} alt={proof.alt} width={600} height={750} sizes="(max-width: 47.99rem) 40vw, 12rem" />
+                </Link>
+                <figcaption>
+                  <p className="why-proof-kicker">How every price reads</p>
+                  <p className="why-proof-name">{proof.name}</p>
+                  <Price product={proof} badge size="large" />
+                  <Savings product={proof} />
+                </figcaption>
+              </figure>
+            )}
           </div>
-          <ul className="story-gallery" role="list">
-            {storyArt.map(([art, index, label, href]) => {
-              const id = pickGraphic(...art);
-              return (
-                <li key={href}>
-                  <Link href={href}>
-                    {id && <Graphic id={id} className="story-photo" sizes="(max-width: 47.99rem) 90vw, 36vw" />}
-                    <span className="story-caption"><span className="num">{index}</span> — {label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <dl className="story-facts">
-            <div><dt><span className="num">01</span> Recognizable brands</dt><dd>{brands.length} brands across the catalog.</dd></div>
-            <div><dt><span className="num">02</span> Prices you can compare</dt><dd>The brand&apos;s US retail price sits beside ours.</dd></div>
-            <div><dt><span className="num">03</span> Three ways to shop</dt><dd>{aisleList}.</dd></div>
-            <div><dt><span className="num">04</span> Real product photos</dt><dd>See the actual items in the catalog.</dd></div>
+          <dl className="why-stats">
+            <div><dt>Real products, photographed as sold</dt><dd className="num">{products.length}</dd></div>
+            <div><dt>Brands you already know</dt><dd className="num">{brands.length}</dd></div>
+            <div><dt>Under the brand&apos;s US retail</dt><dd className="num">30%</dd></div>
+            <div><dt>Aisles: {aisleList}</dt><dd className="num">{shopCategories.length}</dd></div>
           </dl>
         </Reveal>
+      </section>
+
+      <section className="collection" aria-labelledby="collection-title">
+        <div className="container">
+          <div className="collection-head">
+            <p className="collection-eyebrow">The collection</p>
+            <h2 id="collection-title" className="collection-title">Explore the essentials.</h2>
+          </div>
+          <CategoryTiles />
+        </div>
       </section>
 
       <section className="home-looks" aria-labelledby="looks-title">

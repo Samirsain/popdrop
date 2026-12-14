@@ -90,7 +90,7 @@ export function ShopByEdit({ edits }: { edits: Edit[] }) {
       <div className="container shop-edit-grid">
         <div className="shop-edit-copy">
           <h2 id={`${id}-title`} className="display-head">Shop by edit</h2>
-          <p className="shop-edit-sub">Three edits, one wardrobe.</p>
+          <p className="shop-edit-sub">Four edits, from wardrobe to shelf.</p>
           <ol className="shop-edit-list" role="list">
             {edits.map((edit, index) => (
               <li key={edit.id} data-open={open === index}>
