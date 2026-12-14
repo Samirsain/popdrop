@@ -271,7 +271,8 @@
 /* Below 64rem: the moods become a swipeable chip row, then the open mood's line and link, then a 2×2 grid. */
 @media (max-width: 63.99rem) {
   .mood-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .mood-list { display: flex; gap: 0.5rem; padding-bottom: 2px; overflow-x: auto; border: 0; scrollbar-width: none; }
+  /* 4px of padding cancelled by a -4px margin: the scroll box clips, so this is what lets the 2px focus ring show in full. */
+  .mood-list { display: flex; gap: 0.5rem; margin: -4px; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; border: 0; scrollbar-width: none; }
   .mood-list::-webkit-scrollbar { display: none; }
   .mood-list li { flex: none; border: 0; }
   .mood-list button { gap: 0.5rem; width: auto; padding: 0.6rem 1rem; border: 1px solid #E7E3DC; border-radius: 999px; white-space: nowrap; }
