@@ -946,30 +946,74 @@
   .card-photo-alt, .mobile-add-bar, .shop-edit-figure img, .shop-edit-icon { transition: none; }
 }
 
-/* Festival band (lib/festival.ts): the owner's Santa illustration on #FAE8E8, the cream-pink of its own glow, so its soft edge disappears.
-   Text: #8E0E18 and #B3121F on #FAE8E8 are 9.0:1 and 5.9:1; snow on #B3121F is 6.0:1. */
-.xmas-band { overflow: hidden; padding-block: clamp(2.5rem, 5vw, 4rem); background: #FAE8E8; color: var(--color-ink); }
-.xmas-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: var(--space-xl); }
-.xmas-kicker { margin: 0; color: #B3121F; font: 600 0.75rem/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
-.xmas-title { margin: var(--space-sm) 0; color: #8E0E18; font: 400 clamp(2.75rem, 1.5rem + 3.6vw, 4.75rem)/0.92 Anton, Impact, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
-.xmas-sub { max-width: 36ch; margin: 0 0 var(--space-lg); color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.5; }
-.xmas-clock { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-.xmas-clock > div { min-width: 4.25rem; padding: 0.6rem 0.4rem 0.5rem; border-top: 3px solid #D9A441; background: #B3121F; color: #F6F1E7; text-align: center; }
-.xmas-clock b { display: block; font: 400 2.25rem/1 Anton, Impact, sans-serif; font-variant-numeric: tabular-nums; }
-.xmas-clock span { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.xmas-button { border-color: #B3121F; background: #B3121F; color: #FFFFFF; }
-.xmas-button:hover { border-color: #8E0E18; background: #8E0E18; }
-/* The whole illustration, never cropped, at its own 2:1 proportions. */
+/* Festival hero (lib/festival.ts), after the owner's reference: blush off-white, a large pink circle and snowy hills behind
+   the owner's Santa illustration. Contrast: #1F1F24 on #FBF2EF 15.6:1, #5A5560 6.6:1, #6B6670 on white 5.6:1, white on #D3141C 5.1:1. */
+.xmas-hero { position: relative; isolation: isolate; overflow: hidden; background: #FBF2EF; color: #1F1F24; }
+.xmas-hero::before { content: ""; position: absolute; z-index: -3; top: 50%; left: 81%; width: max(60vw, 44rem); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -56%);
+  background: radial-gradient(circle at 55% 45%, #F2B7B8 0%, #F5C6C6 38%, #F8D8D7 62%, #FAE6E4 78%); box-shadow: inset 0 0 0 clamp(2.5rem, 4vw, 4.5rem) rgb(251 233 231 / 0.55); }
+.xmas-hills { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: clamp(5rem, 13vw, 14rem); }
+.xmas-hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1800px; min-height: clamp(36rem, 22rem + 22vw, 48rem); margin-inline: auto; display: flex; align-items: center;
+  padding: clamp(2.5rem, 3.6vw, 3.75rem) var(--gutter) clamp(3rem, 4.6vw, 4.25rem); pointer-events: none; }
+.xmas-copy { display: grid; justify-items: start; width: 50%; pointer-events: auto; }
+.xmas-badge { display: inline-flex; align-items: center; gap: 0.75rem; margin: 0; padding: 0.7rem 1.6rem 0.7rem 0.9rem; border-radius: 999px;
+  background: linear-gradient(90deg, #F6CFCF 0%, #F9E2E0 55%, rgb(251 236 234 / 0.6) 100%); color: #1F1F24; font: 600 0.9375rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.xmas-badge svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.xmas-badge span { color: #8A8189; }
+.xmas-hero .xmas-title { position: relative; display: grid; margin: clamp(1.25rem, 1.6vw, 1.75rem) 0 0; font: 700 clamp(2.75rem, 0.6rem + 5.2vw, 6.75rem)/0.92 var(--font-display); letter-spacing: -0.045em; }
+.xmas-title > span { position: relative; white-space: nowrap; }
+.xmas-title > span:first-child { color: #3B3A40; }
+.xmas-title em { color: #E51B23; font-style: normal; }
+.xmas-sparkle { display: inline-block; width: 0.3em; height: 0.3em; margin-left: 0.4em; vertical-align: 0.55em; }
+/* The hand-drawn stroke under "on 29". */
+.xmas-swoosh { position: absolute; left: 0; top: 98%; width: 1.95em; height: 0.17em; overflow: visible; }
+.xmas-sub { max-width: 620px; margin: clamp(1.5rem, 2vw, 2.125rem) 0 0; color: #5A5560; font-size: clamp(1.0625rem, 0.7rem + 0.85vw, 1.4375rem); font-weight: 500; line-height: 1.42; }
+.xmas-clock { display: grid; grid-template-columns: repeat(4, 7.5rem); gap: 1.375rem; margin-top: clamp(1.25rem, 1.8vw, 1.75rem); }
+.xmas-clock > div { display: grid; place-content: center; gap: 0.5rem; min-height: 6.875rem; border-radius: 0.75rem; background: #FFFFFF; text-align: center; box-shadow: 0 10px 30px rgb(170 90 90 / 0.08); }
+/* Inter, not Space Grotesk: its flagged 1 reads oddly at this size. */
+.xmas-clock b { color: #1F1F24; font: 600 clamp(2.125rem, 1.5rem + 1.1vw, 2.75rem)/1 var(--font-body); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.xmas-clock span { color: #6B6670; font: 600 0.8125rem/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.xmas-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 17.625rem; min-height: 4.5rem; margin-top: clamp(1.5rem, 2vw, 2rem); padding: 0 2.25rem;
+  border-radius: 999px; background: #D3141C; color: #FFFFFF; font: 600 1.375rem/1 var(--font-body); text-decoration: none; box-shadow: 0 14px 30px rgb(211 20 28 / 0.28);
+  transition: background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out), transform 250ms var(--ease-out); }
+.xmas-cta svg { transition: transform 250ms var(--ease-out); }
+.xmas-cta:hover { background: #B3101A; box-shadow: 0 18px 36px rgb(211 20 28 / 0.34); transform: translateY(-2px); }
+.xmas-cta:hover svg { transform: translateX(4px); }
+.xmas-cta:focus-visible { outline: 3px solid #1F1F24; outline-offset: 3px; }
+/* The illustration: large, whole and on the right edge; contain, never cropped, at its own 2:1 proportions. */
+.xmas-art-wrap { position: absolute; z-index: -2; right: 0; bottom: clamp(1.5rem, 4vw, 3.5rem); width: min(62vw, 72rem); }
+/* Fade the top and bottom edges of the illustration's glow and snow; on the right edge it meets the viewport. */
 .xmas-art { display: block; width: 100%; height: auto; object-fit: contain;
-  /* Its right and bottom edges are opaque snow: fade the last few percent so they melt into the band. */
-  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent), linear-gradient(to top, transparent, #000 8%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 92%, transparent), linear-gradient(to top, transparent, #000 8%); mask-composite: intersect; }
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent); }
+/* Snow across the hero: small, slow, faint. Hidden when motion is reduced, since still dots read as dirt. */
+.xmas-snow { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.xmas-snow i { position: absolute; top: -12px; display: none; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 2px rgb(200 120 120 / 0.25); }
 @media (prefers-reduced-motion: no-preference) {
+  .xmas-snow i { display: block; animation: xmas-fall linear infinite; }
   .xmas-art { animation: xmas-float 6s ease-in-out infinite; }
 }
+@keyframes xmas-fall { to { transform: translate3d(var(--drift, 0), 820px, 0); } }
 @keyframes xmas-float { 50% { transform: translateY(-10px); } }
-@media (max-width: 47.99rem) {
-  .xmas-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-  .xmas-clock > div { min-width: 0; flex: 1; }
+@media (max-width: 79.99rem) {
+  .xmas-clock { grid-template-columns: repeat(4, 6.5rem); gap: 1rem; }
+  .xmas-clock > div { min-height: 6.5rem; }
 }
-
+/* Below 56rem: one column, the offer first, then the illustration full width on its own circle. */
+@media (max-width: 55.99rem) {
+  .xmas-hero-inner { min-height: 0; padding-bottom: 1rem; }
+  .xmas-copy { width: 100%; }
+  .xmas-hero::before { top: auto; bottom: 0; left: 62%; width: 120vw; transform: translate(-50%, 38%); }
+  .xmas-art-wrap { position: relative; right: auto; bottom: auto; width: 100%; max-width: 44rem; margin: 0 auto 1.5rem; }
+  /* Centred here, so all four edges fade into the background. */
+  .xmas-art { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
+}
+@media (max-width: 47.99rem) {
+  .xmas-badge { gap: 0.5rem; padding: 0.55rem 1rem 0.55rem 0.7rem; font-size: 0.75rem; letter-spacing: 0.1em; }
+  .xmas-badge svg { width: 1.375rem; height: 1.375rem; }
+  .xmas-hero .xmas-title { font-size: clamp(2.5rem, 0.4rem + 9.4vw, 4rem); }
+  .xmas-clock { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  .xmas-clock > div { min-height: 5.25rem; gap: 0.35rem; }
+  .xmas-clock b { font-size: 1.875rem; }
+  .xmas-clock span { font-size: 0.6875rem; letter-spacing: 0.12em; }
+  .xmas-cta { width: 100%; min-width: 0; min-height: 3.75rem; font-size: 1.125rem; }
+}

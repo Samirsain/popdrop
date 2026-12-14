@@ -1,5 +1,6 @@
 // Run with `npm test`.
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { collectionProducts, discountPercent, products } from "../lib/catalog.ts";
 import { festival, festivalOn, salePrice, staleFestive } from "../lib/festival.ts";
@@ -72,5 +73,13 @@ test("figures whose sourcing is tight stay out of the Christmas discount", () =>
   for (const slug of ["neca-terrifier-2-art-the-clown-little-pale-girl-2-pack", "neca-tmnt-worms-of-madness-shredder-2-pack", "mezco-one-12-collective-alien-xenomorph-concept-edition"]) {
     const figure = products.find((p) => p.slug === slug);
     assert.equal(salePrice(figure, true), figure.price, slug);
+  }
+});
+
+test("each figure lists exactly the photos on disk, white card first", () => {
+  for (const figure of products.filter((p) => p.category === "figures")) {
+    const onDisk = readdirSync(`public/products/${figure.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
+    assert.equal(figure.images.length, onDisk, figure.slug);
+    assert.equal(figure.images[0], `/products/${figure.slug}/4x5/1.webp`, figure.slug);
   }
 });

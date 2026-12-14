@@ -112,27 +112,30 @@ const fashionExtras: Record<string, Partial<Product>> = Object.fromEntries(([
 ] as [string, number, Spec[], string[]?][]).map(([slug, count, details, variants]) =>
   [slug, { images: gallery(slug, count), details, ...(variants && { variants }) }]));
 
-/** Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack. */
+/**
+ * Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack.
+ * Where the pack had no clean white shot, photo 1 is the figure cut out of one of them onto white (rembg), so every card reads the same.
+ */
 const figureExtras: Record<string, Partial<Product>> = Object.fromEntries(([
   ["medicom-mafex-no-185-spider-man-classic-costume", 9, "Medicom Toy", "MAFEX No.185", "Marvel Comics", "1/12, 6.1 in (15.5 cm)", "Out now"],
-  ["bandai-s-h-figuarts-satoru-gojo", 7, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "6.7 in (17 cm)", "Pre-order"],
+  ["bandai-s-h-figuarts-satoru-gojo", 8, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "6.7 in (17 cm)", "Pre-order"],
   ["medicom-mafex-no-321-superman-hush-renewal", 3, "Medicom Toy", "MAFEX No.321 (renewal)", "DC Comics, Batman: Hush", "6.3 in (16 cm)", "Out now"],
-  ["storm-collectibles-street-fighter-6-ryu", 7, "Storm Collectibles", "1/12 scale", "Street Fighter 6", "1/12", "Out now"],
+  ["storm-collectibles-street-fighter-6-ryu", 8, "Storm Collectibles", "1/12 scale", "Street Fighter 6", "1/12", "Out now"],
   ["mcfarlane-dc-multiverse-superman-vs-mongul-2-pack", 1, "McFarlane Toys", "DC Multiverse", "DC Comics, The Return of Superman", "7-inch scale; Mongul megafig 9.75 in", "Out now"],
   ["medicom-mafex-no-118-carnage-comic-ver", 4, "Medicom Toy", "MAFEX No.118", "Marvel Comics", "6.3 in (16 cm)", "Out now"],
-  ["bandai-s-h-figuarts-sukuna", 9, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "5.9 in (15 cm)", "Pre-order, est. Feb 2027"],
-  ["neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", 6, "NECA", "Ultimate 2-pack", "Beetlejuice Beetlejuice", "7-inch scale; Sandworm over 12 in", "Out now"],
-  ["mcfarlane-dc-multiverse-batman-who-laughs-the-merciless-2-pack", 7, "McFarlane Toys", "DC Multiverse Collector Edition", "DC Comics, Dark Nights: Metal", "7-inch scale", "Out now"],
-  ["bandai-s-h-figuarts-inosuke-hashibira", 10, "Bandai", "S.H.Figuarts (reissue)", "Demon Slayer", "5.5 in (14 cm)", "Out now"],
+  ["bandai-s-h-figuarts-sukuna", 10, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "5.9 in (15 cm)", "Pre-order, est. Feb 2027"],
+  ["neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", 7, "NECA", "Ultimate 2-pack", "Beetlejuice Beetlejuice", "7-inch scale; Sandworm over 12 in", "Out now"],
+  ["mcfarlane-dc-multiverse-batman-who-laughs-the-merciless-2-pack", 8, "McFarlane Toys", "DC Multiverse Collector Edition", "DC Comics, Dark Nights: Metal", "7-inch scale", "Out now"],
+  ["bandai-s-h-figuarts-inosuke-hashibira", 11, "Bandai", "S.H.Figuarts (reissue)", "Demon Slayer", "5.5 in (14 cm)", "Out now"],
   ["super7-ultimates-godzilla-millennium", 4, "Super7", "ULTIMATES!", "Godzilla Against Mechagodzilla (Toho)", "8 in tall", "Out now"],
-  ["hasbro-star-wars-the-black-series-imperial-remnant-at-rt-driver-at-rt", 10, "Hasbro", "Star Wars The Black Series", "The Mandalorian and Grogu", "6-inch scale, figure and vehicle", "Out now"],
+  ["hasbro-star-wars-the-black-series-imperial-remnant-at-rt-driver-at-rt", 11, "Hasbro", "Star Wars The Black Series", "The Mandalorian and Grogu", "6-inch scale, figure and vehicle", "Out now"],
   ["neca-terrifier-2-art-the-clown-little-pale-girl-2-pack", 12, "NECA", "Ultimate 2-pack", "Terrifier 2", "7-inch scale", "Pre-order, est. Dec 2026"],
-  ["mezco-one-12-collective-bishop", 4, "Mezco Toyz", "One:12 Collective", "Marvel Comics, X-Men", "1:12, about 17 cm", "Out now"],
+  ["mezco-one-12-collective-bishop", 5, "Mezco Toyz", "One:12 Collective", "Marvel Comics, X-Men", "1:12, about 17 cm", "Out now"],
   ["bandai-s-h-figuarts-sanji-romance-dawn", 12, "Bandai", "S.H.Figuarts Romance Dawn (reissue)", "One Piece", "6.1 in (15.5 cm)", "Pre-order, est. May 2027"],
-  ["storm-collectibles-mortal-kombat-reptile", 3, "Storm Collectibles", "VS Series, exclusive edition", "Mortal Kombat", "1/12, 8 in (20 cm)", "Out now"],
+  ["storm-collectibles-mortal-kombat-reptile", 4, "Storm Collectibles", "VS Series, exclusive edition", "Mortal Kombat", "1/12, 8 in (20 cm)", "Out now"],
   ["bandai-s-h-monsterarts-suko-mothra", 12, "Bandai", "S.H.MonsterArts", "Godzilla x Kong: The New Empire", "Suko 2.75 in; Mothra wingspan 11.4 in", "Out now"],
-  ["neca-tmnt-worms-of-madness-shredder-2-pack", 9, "NECA", "Mirage Comics 2-pack", "Teenage Mutant Ninja Turtles", "7-inch scale", "Out now"],
-  ["bandai-s-h-figuarts-majin-buu-good", 8, "Bandai", "S.H.Figuarts", "Dragon Ball Z", "About 6 in (15 cm)", "Out now"],
+  ["neca-tmnt-worms-of-madness-shredder-2-pack", 10, "NECA", "Mirage Comics 2-pack", "Teenage Mutant Ninja Turtles", "7-inch scale", "Out now"],
+  ["bandai-s-h-figuarts-majin-buu-good", 9, "Bandai", "S.H.Figuarts", "Dragon Ball Z", "About 6 in (15 cm)", "Out now"],
   ["mezco-one-12-collective-alien-xenomorph-concept-edition", 12, "Mezco Toyz", "One:12 Collective, limited edition", "Alien", "1:12, about 7 in (18 cm)", "Out now"],
 ] as [string, number, string, string, string, string, string][]).map(([slug, count, brand, line, franchise, scale, release]) =>
   [slug, { images: gallery(slug, count), details: [["Brand", brand], ["Line", line], ["Franchise", franchise], ["Size", scale], ["Release", release]] }]));
