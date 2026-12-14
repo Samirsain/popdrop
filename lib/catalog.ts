@@ -6,6 +6,7 @@ export const categories = [
   { slug: "sneakers", aisle: "02", label: "Footwear", image: "air-jordan-4-retro-tour-yellow", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
   { slug: "watches", aisle: "03", label: "Watches", image: "casio-g-shock-ga2100-1a1", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
   { slug: "figures", aisle: "04", label: "Action Figures", image: "medicom-mafex-no-185-spider-man-classic-costume", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
+  { slug: "glasses", aisle: "05", label: "Glasses", image: "sunski-tango", detail: "Ray-Ban, Oakley, QUAY, Sunski, Le Specs", description: "Sunglasses and readers from Ray-Ban, Oakley, QUAY, Sunski, Le Specs, Blenders, Shady Rays and eyebobs." },
 ] as const;
 
 export type Category = (typeof categories)[number]["slug"];
@@ -31,6 +32,8 @@ export type Product = {
   source?: string;
   /** Spec rows shown on the product page, e.g. ["Case size", "30mm"]. */
   details?: [label: string, value: string][];
+  /** What the variant choice is called on the product page, when it isn't a size (readers pick a strength). */
+  variantLabel?: string;
   /** Local MP4 shown after the photos in the product gallery. */
   video?: string;
 };
@@ -140,10 +143,39 @@ const figureExtras: Record<string, Partial<Product>> = Object.fromEntries(([
 ] as [string, number, string, string, string, string, string][]).map(([slug, count, brand, line, franchise, scale, release]) =>
   [slug, { images: gallery(slug, count), details: [["Brand", brand], ["Line", line], ["Franchise", franchise], ["Size", scale], ["Release", release]] }]));
 
+/** Glasses: [slug, photo count, brand, style, frame, lens]. Every photo is the brand's studio shot, levelled to white. */
+const glassesExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["shady-rays-classic-timber-deep-timber", 3, "Shady Rays", "Wayfarer, unisex", "Deep Timber matte woodgrain", "Warm grey, Colorush polarized"],
+  ["quay-high-key-extra-large-polarized", 2, "QUAY", "Oversized wire aviator, unisex", "Black metal", "Fade, polarized"],
+  ["blenders-millenia-dx-orchid-cloud", 5, "Blenders", "Frameless wraparound shield, unisex", "Gloss milky orchid", "Lavender champagne mirror, polarized"],
+  ["le-specs-outta-love", 3, "Le Specs", "Slimline '90s oval, unisex", "Tortoiseshell", "Green mono, not polarized"],
+  ["quay-nightfall-medium", 3, "QUAY", "Rimless one-piece shield, unisex", "Black", "Smoke, not polarized"],
+  ["blenders-romeo-blackjacket", 5, "Blenders", "Square, unisex", "Gloss black", "Smoke, polarized"],
+  ["ray-ban-54mm-polarized-wayfarer", 1, "Ray-Ban", "Wayfarer, 54mm, unisex", "Black", "Polarized"],
+  ["oakley-holbrook-matte-grenache", 1, "Oakley", "Holbrook square, 57mm", "Matte Grenache", "Plutonite, 100% UV protection"],
+  ["le-specs-dream-boat", 3, "Le Specs", "Oversized flat-top aviator, unisex", "Cocoa", "Light brown mono, not polarized"],
+  ["blenders-metal-millenia-prime-21-gold", 5, "Blenders", "Metal shield, unisex", "Matte gold, tortoise temple tips", "Gold mirror, polarized"],
+  ["shady-rays-aviator-elite-black-stealth", 3, "Shady Rays", "Aviator, unisex", "Matte black metal, flex-fit arms", "Grey, Pro polarized"],
+  ["shady-rays-x-series-black-glacier", 3, "Shady Rays", "Sport wrap, unisex", "Matte black", "Ice-blue mirror, Pro polarized"],
+  ["sunski-tango", 3, "Sunski", "Modern square, narrow fit", "Black", "Slate, Helio polarized"],
+  ["sunski-tera", 3, "Sunski", "Round alpine, removable magnetic side shields", "Tortoise", "Forest green, Helio polarized"],
+  ["sunski-paladino", 3, "Sunski", "Double-brow oversized aviator, wide fit", "Black", "Indigo, Helio polarized"],
+  ["sunski-treeline", 3, "Sunski", "Alpine, removable sun shields", "Black", "Slate, Helio polarized"],
+  ["sunski-minette", 3, "Sunski", "Oversized vintage", "Tortoise", "Slate, Helio polarized"],
+  ["le-specs-poseidon-deux-polarized", 3, "Le Specs", "Metal '90s oval, unisex", "Gold", "Brown mono, polarized"],
+  ["le-specs-pilferer", 3, "Le Specs", "Shrunken rectangle, unisex", "Cocoa", "Brown mono, not polarized"],
+  ["eyebobs-in-cahoots-readers", 3, "eyebobs", "Angular square readers, unisex", "Milky black, grey and amber acetate", "Clear reading lenses"],
+] as [string, number, string, string, string, string][]).map(([slug, count, brand, style, frame, lens]) =>
+  [slug, { images: gallery(slug, count), details: [["Brand", brand], ["Style", style], ["Frame", frame], ["Lens", lens]] }]));
+// ponytail: the strengths eyebobs usually stocks; the pack only says 0.00 to 4.00, so confirm the list before taking orders.
+glassesExtras["eyebobs-in-cahoots-readers"] = { ...glassesExtras["eyebobs-in-cahoots-readers"], variantLabel: "Strength",
+  variants: ["0.00", "+1.00", "+1.25", "+1.50", "+1.75", "+2.00", "+2.25", "+2.50", "+2.75", "+3.00", "+3.25", "+3.50", "+4.00"] };
+
 /** Full photo sets, copy and specs, added product by product. */
 const productExtras: Record<string, Partial<Product>> = {
   ...fashionExtras,
   ...figureExtras,
+  ...glassesExtras,
   "fossil-carraway-30mm": {
     description: "Carraway takes its cues from mid-century dress watches. The rectangular gold-tone stainless steel case curves to sit close to the wrist, and the two-layered dial with Roman numerals reads at a glance. The brown croco-embossed leather strap has a soft nubuck lining and softens with wear. Quartz movement means no winding. Fine in the rain and while washing hands; not made for diving.",
     images: gallery("fossil-carraway-30mm", 4),
@@ -508,6 +540,29 @@ const realProducts: Product[] = [
     ["Bandai S.H.Figuarts Majin Buu Good", "The good Majin Buu from Dragon Ball Z, a big, instantly recognisable S.H.Figuarts figure.", 79.99, "https://www.bigbadtoystore.com/product/dragon-ball-z-shfiguarts-majin-buu-good-action-figure-147702?variation=293430"],
     ["Mezco One:12 Collective Alien Xenomorph Concept Edition", "H.R. Giger's concept Xenomorph with a seamless body, eggs, a Facehugger and a Chestburster. A limited edition Mezco says will not be made again.", 100, "https://www.mezcotoyz.com/one-12-collective-alien-xenomorph-concept-edition"],
   ]),
+  // Glasses (PopDrops_Glasses_Products.md, verified 14 Dec 2026): sunglasses and one pair of readers, $75–$100 retail.
+  ...drop("glasses", [], undefined, [
+    ["Shady Rays Classic Timber Deep Timber", "Shady Rays' best-selling wayfarer in a matte woodgrain Deep Timber frame, with warm grey Colorush polarized lenses.", 98, "https://shadyrays.com/products/classic-deep-timber-polarized?variant=41772936724527", 1],
+    ["QUAY High Key Extra Large Polarized", "QUAY's best-selling oversized wire-frame aviator in black, with fade polarized lenses.", 95, "https://www.quay.com/products/high-key?variant=40180031651926", 1],
+    ["Blenders Millenia DX Orchid Cloud", "A frameless wraparound shield in milky orchid, with polarized lavender-champagne mirror lenses.", 79, "https://www.blenderseyewear.com/collections/womens-best-sellers/products/millenia-dx-orchid-cloud", 1],
+    ["Le Specs Outta Love", "Le Specs' slimline '90s oval in tortoiseshell with green mono lenses.", 75, "https://lespecs.com/products/outta-love-tort-green-mono-lsp1802498", 1],
+    ["QUAY Nightfall Medium", "QUAY's best-selling rimless one-piece shield in black with smoke lenses.", 80, "https://www.quay.com/products/nightfall?variant=31864484495446", 1],
+    ["Blenders Romeo Blackjacket", "A gloss black square frame with polarized smoke lenses, from Blenders' men's best sellers.", 79, "https://www.blenderseyewear.com/products/romeo-blackjacket", 1],
+    ["Ray-Ban 54mm Polarized Wayfarer", "The classic Ray-Ban Wayfarer shape at 54mm, with polarized lenses.", 89.97, "https://www.nordstromrack.com/s/ray-ban-54mm-polarized-wayfarer-sunglasses/6057773"],
+    ["Oakley Holbrook Matte Grenache", "Oakley's best-selling Holbrook square frame in Matte Grenache, with Plutonite lenses that block 100% of UV.", 99.97, "https://www.nordstromrack.com/s/oakley-holbrook-57mm-square-sunglasses/9092267"],
+    ["Le Specs Dream Boat", "An oversized flat-top aviator in cocoa with light brown mono lenses.", 90, "https://lespecs.com/products/dream-boat-cocoa"],
+    ["Blenders Metal Millenia Prime 21 Gold", "A matte gold metal shield with tortoise temple tips and polarized gold mirror lenses, from the Blenders x Coach Prime line.", 89, "https://www.blenderseyewear.com/products/metal-millenia-prime-21-gold"],
+    ["Shady Rays Aviator Elite Black Stealth", "A matte black metal aviator with flex-fit arms and grey Pro polarized lenses.", 78, "https://shadyrays.com/products/aviator-black-stealth-polarized"],
+    ["Shady Rays X Series Black Glacier", "A matte black sport wrap with ice-blue mirror Pro polarized lenses.", 78, "https://shadyrays.com/collections/x-series/products/x-series-blackglacier-polarized?variant=41137449762863"],
+    ["Sunski Tango", "A modern square frame in black with slate Helio polarized lenses, for narrower faces.", 78, "https://sunski.com/products/tango"],
+    ["Sunski Tera", "A round alpine frame in tortoise with removable magnetic side shields and forest-green Helio polarized lenses.", 98, "https://sunski.com/products/tera"],
+    ["Sunski Paladino", "A bold double-brow oversized aviator in black with indigo Helio polarized lenses.", 78, "https://sunski.com/products/paladino"],
+    ["Sunski Treeline", "Sunski's award-winning alpine frame in black, with removable sun shields and slate Helio polarized lenses.", 98, "https://sunski.com/products/treeline"],
+    ["Sunski Minette", "An oversized vintage frame in tortoise with slate Helio polarized lenses.", 78, "https://sunski.com/products/minette"],
+    ["Le Specs Poseidon Deux Polarized", "A minimal '90s metal oval in gold with brown mono polarized lenses.", 99, "https://lespecs.com/products/poseidon-deux-gold-brown-mono-polarized"],
+    ["Le Specs Pilferer", "A shrunken noughties rectangle in cocoa with brown mono lenses.", 75, "https://lespecs.com/products/pilferer-cocoa"],
+    ["eyebobs In Cahoots Readers", "Angular square readers in layered Italian acetate, milky black over grey and amber.", 98, "https://www.eyebobs.com/products/3410-in-cahoots"],
+  ]),
 ];
 
 /** Every product in the store: real products whose photos and copy are in productExtras. There is no demo catalog. */
@@ -529,7 +584,8 @@ const brandPrefixes: [prefix: string, brand: string][] = [
   ["Fear of God", "Fear of God ESSENTIALS"], ["Abercrombie", "Abercrombie & Fitch"], ["On ", "On"],
   ...["adidas", "ASICS", "Aritzia", "Bardot", "Carhartt WIP", "Casio", "Fossil", "Free People", "HOKA", "I.AM.GIA", "Kith", "Lauren Ralph Lauren",
     "New Balance", "Nike", "Polo Ralph Lauren", "SKIMS", "Stüssy", "Swatch", "Timberland", "Timex", "UGG",
-    "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7"].map((brand): [string, string] => [brand, brand]),
+    "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7",
+    "Blenders", "eyebobs", "Le Specs", "Oakley", "QUAY", "Ray-Ban", "Shady Rays", "Sunski"].map((brand): [string, string] => [brand, brand]),
   ["Medicom", "Medicom Toy"], ["McFarlane", "McFarlane Toys"], ["Mezco", "Mezco Toyz"],
 ];
 export const brandOf = (product: Product) => brandPrefixes.find(([prefix]) => product.name.startsWith(prefix))?.[1] ?? product.name.split(" ")[0];
@@ -587,7 +643,35 @@ export function productHref(slug: string, colour?: string, size?: string) {
 }
 export const categoryLabel = (slug: Category) => categories.find((category) => category.slug === slug)?.label ?? slug;
 
+type MoodEdit = { slug: string; title: string; description: string; picks?: readonly string[] };
+
+/** The home "Shop by mood" rail: three hand-picked edits and one price rule, each also a collection page. */
+export const moodEdits: readonly MoodEdit[] = [
+  { slug: "winter-layers", title: "Winter Layers", description: "Fleece, faux fur and cable knit, with boots that handle the cold.",
+    picks: ["stussy-8-ball-hoodie", "skims-teddy-boxy-zip-up-jacket", "carhartt-wip-hooded-sweatshirt-jacket", "abercrombie-wool-blend-barn-jacket",
+      "lauren-ralph-lauren-cable-knit-cardigan", "timberland-premium-6-inch-waterproof-boot", "ugg-tasman-ii-men", "sunski-treeline"] },
+  { slug: "off-duty-weekend", title: "Off-Duty Weekend", description: "Easy polos, cargos and Sambas, with shades and a G-SHOCK for the weekend.",
+    picks: ["adidas-samba-og", "kith-tilden-polo", "carhartt-wip-og-cargo-pant", "new-balance-9060",
+      "polo-ralph-lauren-relaxed-fit-pleated-chino", "casio-g-shock-ga2100-1a1", "le-specs-outta-love", "sunski-tango"] },
+  { slug: "gifts-under-75", title: "Gifts under $75", description: "Figures, shades and small finds that wrap well, all under $75." },
+  { slug: "statement-pieces", title: "Statement Pieces", description: "The loud ones: Tour Yellow Jordans, zebra faux fur and neon on the wrist.",
+    picks: ["air-jordan-4-retro-tour-yellow", "adidas-originals-zebra-faux-fur-jacket", "swatch-neon-to-the-max", "blenders-millenia-dx-orchid-cloud",
+      "free-people-fitted-velvet-military-jacket", "neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", "adidas-dill-aop-polar-fleece-jacket", "quay-nightfall-medium"] },
+];
+
+/** Round-robin through the aisles in store order, so the first few of a mixed list show different kinds of product. */
+function byAisleTurns(items: Product[]) {
+  const lanes = categories.map(({ slug }) => items.filter((product) => product.category === slug));
+  return Array.from({ length: Math.max(0, ...lanes.map((lane) => lane.length)) }, (_, i) => lanes.flatMap((lane) => lane[i] ?? []))
+    .flat();
+}
+
 export function collectionProducts(collection: string, catalog = shopProducts, festive = festivalOn()) {
+  const mood = moodEdits.find(({ slug }) => slug === collection);
+  if (mood) {
+    return mood.picks ? mood.picks.flatMap((slug) => catalog.filter((product) => product.slug === slug))
+      : byAisleTurns(catalog.filter((product) => salePrice(product, festive) < 7500));
+  }
   switch (collection) {
     case "trending": case "new": case "men": case "women":
       return catalog.filter((product) => product.tags.includes(collection));
@@ -604,6 +688,7 @@ export const collectionTitles: Record<string, string> = {
   deals: "Biggest savings.",
   under: "Under $100.",
   [festival.slug]: festival.title,
+  ...Object.fromEntries(moodEdits.map(({ slug, title }) => [slug, `${title}.`])),
   men: "Men",
   women: "Women",
   ...Object.fromEntries(categories.map(({ slug, label }) => [slug, label])),

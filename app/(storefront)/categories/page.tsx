@@ -6,7 +6,7 @@ import { catalogHref } from "@/lib/catalog-search";
 
 export const metadata: Metadata = {
   title: "Categories and brands",
-  description: "Shop POPDROPS by category or brand: fashion, footwear, watches and action figures.",
+  description: "Shop POPDROPS by category or brand: fashion, footwear, watches, glasses and action figures.",
 };
 
 export default function CategoriesPage() {
@@ -16,7 +16,7 @@ export default function CategoriesPage() {
         <div className="container page-head-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb"><ol role="list"><li><Link href="/">Home</Link></li><li aria-current="page">Categories and brands</li></ol></nav>
           <h1>Categories and brands.</h1>
-          <p className="page-count">Four categories, <span className="num">{brands.length}</span> brands. <Link className="text-link" href="/shop">See every product</Link></p>
+          <p className="page-count">Five categories, <span className="num">{brands.length}</span> brands. <Link className="text-link" href="/shop">See every product</Link></p>
         </div>
       </header>
       <section className="section" aria-label="Categories">

@@ -83,3 +83,32 @@
   .desk-status { font-size: .74rem; padding-inline: .38rem; }
   .desk-order-link svg { display: none; }
 }
+
+/* Desk nav and review moderation. */
+.desk-nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); }
+.desk-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.desk-nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.desk-alert { margin-bottom: .8rem; padding: .7rem 1rem; border-radius: var(--radius); background: var(--desk-error); color: #FFFFFF; }
+.desk-reviews { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.desk-review { display: grid; gap: .55rem; }
+.desk-review[data-hidden="true"] { opacity: .72; border-style: dashed; }
+.desk-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+.desk-review-head a { display: inline-flex; align-items: center; gap: .25rem; font-weight: 700; text-decoration: none; }
+.desk-review-head a:hover { text-decoration: underline; }
+.desk-review-status { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border-radius: 999px; background: var(--desk-tint); font-size: .8rem; font-weight: 600; }
+.desk-review[data-hidden="true"] .desk-review-status { background: var(--desk-wait); color: var(--desk-wait-ink); }
+.desk-review-stars { color: #E0570F; letter-spacing: .1em; }
+.desk-review-stars span { color: var(--border); }
+.desk-review h2 { font-size: 1.05rem; }
+.desk-review-by { color: var(--muted); font-size: .9rem; }
+.desk-review-media { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.desk-review-media li { position: relative; width: 5rem; height: 5rem; overflow: hidden; border-radius: 8px; background: var(--soft); }
+.desk-review-media li:has(video) { width: 9rem; }
+.desk-review-media a { position: absolute; inset: 0; }
+.desk-review-media img, .desk-review-media video { width: 100%; height: 100%; object-fit: cover; }
+.desk-review-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem; margin-top: .3rem; }
+.desk-review-actions .button { min-height: 44px; }
+.desk-review-delete summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-weight: 600; list-style: none; }
+.desk-review-delete summary::-webkit-details-marker { display: none; }
+.desk-review-delete form { display: grid; gap: .5rem; margin-top: .6rem; padding: .8rem; border: 1px solid var(--desk-error); border-radius: var(--radius); }
+.desk-danger { border-color: var(--desk-error); background: var(--desk-error); color: #FFFFFF; }

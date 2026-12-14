@@ -654,5 +654,30 @@
     "alt": "Santa waving from a red sleigh piled with presents",
     "approved": true,
     "date": "2026-12-14"
+  },
+  {
+    "id": "C09",
+    "file": "story-glasses.webp",
+    "width": 1000,
+    "height": 563,
+    "bytes": 52308,
+    "method": "cutout",
+    "tool": "Pillow: near-white made transparent on a soft ramp; frame and lens pixels keep their true colour",
+    "prompt": "No generation. The brand's white studio photo with only near-white pixels made transparent; the sunglasses pixels are unchanged. Fitted to a 1000 × 563 landscape canvas, centred.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/shady-rays-classic-timber-deep-timber/2.webp",
+        "license": "Brand product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "Shady Rays Classic Timber sunglasses in a woodgrain frame",
+    "approved": false,
+    "date": "2026-12-14"
   }
 ]

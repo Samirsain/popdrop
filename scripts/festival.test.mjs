@@ -83,3 +83,15 @@ test("each figure lists exactly the photos on disk, white card first", () => {
     assert.equal(figure.images[0], `/products/${figure.slug}/4x5/1.webp`, figure.slug);
   }
 });
+
+test("glasses are a full aisle at 30% under retail, photos matching the files on disk", () => {
+  const glasses = products.filter((p) => p.category === "glasses");
+  assert.equal(glasses.length, 20);
+  for (const pair of glasses) {
+    assert.equal(pair.price, Math.round(pair.compareAt * 0.7), pair.slug);
+    const onDisk = readdirSync(`public/products/${pair.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
+    assert.equal(pair.images.length, onDisk, pair.slug);
+  }
+  assert.equal(products.find((p) => p.slug === "ray-ban-54mm-polarized-wayfarer").price, 6298);
+  assert.ok(products.find((p) => p.slug === "eyebobs-in-cahoots-readers").variants?.length, "readers ask for a strength");
+});

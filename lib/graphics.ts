@@ -13,6 +13,7 @@ export const graphics = {
   "category-footwear": { file: "graphics/category-footwear.webp", width: 1200, height: 1500, alt: "New Balance 9060 sneakers worn with dark trousers" },
   "category-watches": { file: "graphics/category-watches.webp", width: 1200, height: 1500, alt: "A Swatch See Thru Black watch worn with a blue sleeve" },
   // Not delivered yet: the figures tile shows its product-photo stand-in.
+  "category-glasses": { file: "graphics/category-glasses.webp", width: 1200, height: 1500, alt: "" },
   "category-figures": { file: "graphics/category-figures.webp", width: 1200, height: 1500, alt: "" },
   "confirmation-packing": { file: "graphics/confirmation-packing.webp", width: 1600, height: 1200, alt: "A POPDROPS order packed in a kraft box with white tissue" },
   "og-default": { file: "graphics/og-default.png", width: 1200, height: 630, alt: "POPDROPS. Real brands. 30% under retail." },
@@ -45,6 +46,7 @@ export const graphics = {
   "art-story-footwear": { file: "art/story-footwear.webp", width: 1000, height: 1250, alt: "A pair of Nike Dunk Low Retro sneakers in light blue suede" },
   "art-story-fashion": { file: "art/story-fashion.webp", width: 1600, height: 1200, alt: "A model in the SKIMS Teddy Boxy Zip-Up Jacket" },
   "art-story-watches": { file: "art/story-watches.webp", width: 1000, height: 1250, alt: "The Fossil Carraway 30mm watch with a gold-tone case and brown leather strap" },
+  "art-story-glasses": { file: "art/story-glasses.webp", width: 1000, height: 563, alt: "Shady Rays Classic Timber sunglasses in a woodgrain frame" },
   "art-story-figures": { file: "art/story-figures.webp", width: 1000, height: 1250, alt: "The Medicom MAFEX Spider-Man Classic Costume figure in a crouching pose" },
   "art-category-fashion": { file: "art/category-fashion.webp", width: 1200, height: 1500, alt: "" },
   "art-category-fashion-wide": { file: "art/category-fashion-wide.webp", width: 1600, height: 650, alt: "" },

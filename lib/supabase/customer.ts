@@ -1,10 +1,11 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { customerClient } from "./client";
+import { customerAccountsEnabled, customerClient } from "./client";
 import { accessCookie, customerCookieOptions, expiryCookie, refreshCookie, sessionCookies } from "./session-cookies";
 
 export async function getCustomer() {
+  if (!customerAccountsEnabled()) return null;
   const accessToken = (await cookies()).get(accessCookie)?.value;
   if (!accessToken) return null;
   const client = customerClient();

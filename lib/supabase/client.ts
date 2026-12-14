@@ -17,9 +17,16 @@ function configuration() {
   }
 }
 
+/**
+ * Customer accounts are opt-in: the same Supabase keys also serve product reviews, and a store that uses Supabase only for
+ * reviews must not start offering sign-in. Set POPDROPS_CUSTOMER_ACCOUNTS=on to turn them on.
+ */
 export function customerAccountsEnabled() {
-  return Boolean(configuration());
+  return Boolean(configuration()) && process.env.POPDROPS_CUSTOMER_ACCOUNTS?.trim() === "on";
 }
+
+/** The project's origin, for public storage URLs; null when Supabase isn't configured. */
+export const supabaseOrigin = () => configuration()?.url ?? null;
 
 const auth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
 

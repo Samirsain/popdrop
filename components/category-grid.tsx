@@ -11,10 +11,11 @@ const standIns: Record<Category, string> = {
   sneakers: "/products/new-balance-9060/7.webp",
   watches: "/products/swatch-what-if-see-thru-black/4.webp",
   figures: "/products/medicom-mafex-no-185-spider-man-classic-costume/4x5/1.webp",
+  glasses: "/products/sunski-tango/4x5/1.webp",
 };
 // Transparent real-product cutouts (manifest C-series). Fashion uses the portrait model cutout, since the landscape one
 // leaves the figure small in a 4:5 card.
-const cutouts = { fashion: "art-edit-women", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures" } as const satisfies Record<Category, GraphicId>;
+const cutouts = { fashion: "art-edit-women", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures", glasses: "art-story-glasses" } as const satisfies Record<Category, GraphicId>;
 
 /**
  * The category cards (home "The collection" and /categories): one muted tone per aisle, the product cutout large and
@@ -52,6 +53,7 @@ const bentoArt = {
   sneakers: () => pickGraphic("art-category-footwear", "banner-footwear", "category-footwear") ?? "category-footwear",
   watches: () => pickGraphic("art-category-watches", "banner-watches", "category-watches") ?? "category-watches",
   figures: () => pickGraphic("art-story-figures", "category-figures") ?? "category-figures",
+  glasses: () => pickGraphic("art-story-glasses", "category-glasses") ?? "category-glasses",
 } satisfies Record<Category, () => GraphicId>;
 
 export function CategoryBento() {

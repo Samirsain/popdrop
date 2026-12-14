@@ -18,7 +18,8 @@ export function adminConfiguration() {
   const credential = process.env.POPDROPS_ADMIN_TOKEN || "";
   const stripeKey = process.env.POPDROPS_STRIPE_READ_KEY || "";
   const isDemo = !credential && !stripeKey;
-  const hasValidAccess = credential.length >= 32 && (!stripeKey || /^rk_(test|live)_/.test(stripeKey));
+  // The owner chose a short token (14 Dec 2026); app/admin/actions.ts locks a network out after 5 wrong tries in 15 minutes.
+  const hasValidAccess = credential.length >= 10 && (!stripeKey || /^rk_(test|live)_/.test(stripeKey));
   const enabled = isDemo || hasValidAccess;
   return { credential, stripeKey, enabled };
 }

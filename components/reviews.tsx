@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { Review, ReviewSummary } from "@/lib/reviews";
+import { mediaUrl } from "@/lib/supabase/reviews";
 import { ReviewForm, Stars } from "./review-form";
 
 const firstShown = 6;
@@ -10,6 +12,19 @@ function ReviewItem({ review }: { review: Review }) {
       <Stars value={review.rating} label={`${review.rating} out of 5 stars`} />
       {review.title && <h3>{review.title}</h3>}
       <p>{review.body}</p>
+      {review.media?.length ? (
+        <ul className="review-media" role="list">
+          {review.media.map((item, index) => (
+            <li key={item.path}>
+              {item.kind === "photo"
+                ? <a href={mediaUrl(item.path)} target="_blank" rel="noopener">
+                    <Image src={mediaUrl(item.path)} alt={`Photo ${index + 1} from ${review.author}’s review`} fill sizes="112px" />
+                  </a>
+                : <video src={mediaUrl(item.path)} controls preload="metadata" playsInline aria-label={`Video from ${review.author}’s review`} />}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p className="review-by">{review.author} · <time dateTime={review.created_at}>{reviewDate.format(new Date(review.created_at))}</time></p>
     </li>
   );

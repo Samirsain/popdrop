@@ -4,29 +4,17 @@ import { ArrowRight, Plus } from "lucide-react";
 import "@fontsource/anton/latin-400.css";
 import { CategoryTiles } from "@/components/category-grid";
 import { FestivalBand } from "@/components/home/festival-band";
-import { NewArrivals, ShopByEdit } from "@/components/home-sections";
+import { NewArrivals, ShopByMood } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";
 import { Price, Savings } from "@/components/product-card";
-import { brands, categoryLabel, collectionProducts, findProduct, productHref, productImage, products, shopCategories } from "@/lib/catalog";
-import { catalogHref } from "@/lib/catalog-search";
+import { brands, categoryLabel, collectionProducts, findProduct, productHref, productImage, moodEdits, products, shopCategories } from "@/lib/catalog";
 import { festivalOn } from "@/lib/festival";
-import { graphicAlt, graphicSrc, pickGraphic, type GraphicId } from "@/lib/graphics";
+import { graphicSrc } from "@/lib/graphics";
 
 const featuredSlug = "new-balance-9060";
 const styledSlugs = ["stussy-8-ball-hoodie", "new-balance-9060", "timex-t80"];
 const heroPieceSlug = "aritzia-claudette-unreal-leather-jacket";
-const fashion = collectionProducts("fashion");
 const aisleList = shopCategories.map(({ label }, index) => index ? label.toLowerCase() : label).join(", ").replace(/, (?=[^,]+$)/, " and ");
-const editOptions: { id: string; title: string; description: string; href: string; linkLabel: string; art: GraphicId[]; product: string; count: number }[] = [
-  { id: "women", title: "Women", description: "Leather, faux suede and knit layers with relaxed trousers and denim.", href: catalogHref("/collections/fashion", { gender: "women" }), linkLabel: "Shop women",
-    art: ["art-edit-women", "home-edit-mobile", "art-collection-women"], product: "aritzia-claudette-unreal-leather-jacket", count: fashion.filter(({ tags }) => tags.includes("women")).length },
-  { id: "men", title: "Men", description: "Workwear jackets, hoodies and track tops with cargo and carpenter pants.", href: catalogHref("/collections/fashion", { gender: "men" }), linkLabel: "Shop men",
-    art: ["art-edit-men", "art-editorial-winter", "art-collection-men"], product: "carhartt-wip-jace-shirt-jacket", count: fashion.filter(({ tags }) => tags.includes("men")).length },
-  { id: "accessories", title: "Accessories", description: "Sneakers from Nike, adidas and New Balance, and watches from Fossil, Casio, Swatch and Timex.", href: "/categories", linkLabel: "Shop footwear and watches",
-    art: ["art-edit-accessories", "category-footwear", "art-category-footwear"], product: "new-balance-9060", count: products.filter(({ category }) => category === "sneakers" || category === "watches").length },
-  { id: "figures", title: "Action Figures", description: "Collector figures from MAFEX, S.H.Figuarts, NECA and McFarlane, from Spider-Man to Godzilla.", href: "/collections/figures", linkLabel: "Shop action figures",
-    art: ["art-story-figures"], product: "medicom-mafex-no-185-spider-man-classic-costume", count: products.filter(({ category }) => category === "figures").length },
-];
 // Why POPDROPS: a real price card for one product shows how every price reads.
 const proofSlug = "new-balance-9060";
 const questions = [
@@ -38,7 +26,7 @@ const questions = [
 /** Trending pieces, alternating aisles so the rail shows the whole store. */
 function justDropped(count: number) {
   const trending = collectionProducts("trending");
-  const lanes = ["fashion", "sneakers", "watches", "figures"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
+  const lanes = ["fashion", "sneakers", "watches", "figures", "glasses"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
   const mixed = [];
   for (let i = 0; mixed.length < count && i < trending.length; i++) for (const lane of lanes) if (lane[i] && mixed.length < count) mixed.push(lane[i]);
   return mixed;
@@ -68,9 +56,10 @@ export default function HomePage() {
   const heroPiece = findProduct(heroPieceSlug);
   const styled = styledSlugs.flatMap((slug) => findProduct(slug) ?? []);
   const cutout = graphicSrc("art-hero-cutout", { versioned: true });
-  const edits = editOptions.map(({ art, product, ...option }) => {
-    const graphic = pickGraphic(...art);
-    return { ...option, image: (graphic && graphicSrc(graphic, { versioned: true })) || productImage(product), alt: graphic ? graphicAlt(graphic) : "", cutout: Boolean(graphic?.startsWith("art-edit-") || graphic?.startsWith("art-story-")) };
+  // Shop by mood: each edit's size and first four pieces, worked out per request so Gifts follows the live prices.
+  const moods = moodEdits.map(({ slug, title, description }) => {
+    const items = collectionProducts(slug);
+    return { slug, title, description, count: items.length, products: items.slice(0, 4) };
   });
 
   return (
@@ -88,7 +77,7 @@ export default function HomePage() {
               <span className="hero-line" data-hero-line><span>Wear less.</span></span>
               <span className="hero-line hero-line-accent" data-hero-line><span>Mean more.</span></span>
             </h1>
-            <p className="hero-sub" data-hero-fade>Fashion, sneakers, watches and action figures from brands you know, each 30% under its listed US retail price.</p>
+            <p className="hero-sub" data-hero-fade>Fashion, sneakers, watches, glasses and action figures from brands you know, each 30% under its listed US retail price.</p>
             <ul className="hero-index" role="list" data-hero-fade>
               <li><span className="num">{products.length}</span> finds</li>
               <li><span className="num">{brands.length}</span> brands</li>
@@ -120,7 +109,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <ShopByEdit edits={edits} />
+      <ShopByMood moods={moods} />
 
       <section className="editorial-story" aria-labelledby="story-title">
         <Reveal className="container">
@@ -128,7 +117,7 @@ export default function HomePage() {
             <div className="why-copy">
               <p className="kicker"><span className="num">03</span> — The standard</p>
               <h2 id="story-title" className="display-head" data-reveal>Why<br />POPDROPS</h2>
-              <p className="why-statement" data-reveal>Fashion, sneakers, watches and collector figures from brands you know, with the brand&apos;s own US retail price right beside ours.</p>
+              <p className="why-statement" data-reveal>Fashion, sneakers, watches, glasses and collector figures from brands you know, with the brand&apos;s own US retail price right beside ours.</p>
             </div>
             {proof && (
               <figure className="why-proof">

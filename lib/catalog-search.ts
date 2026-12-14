@@ -15,6 +15,7 @@ const aliases: Record<Category, string> = {
   watches: "watch timepiece timepieces",
   fashion: "clothes clothing apparel streetwear outfits tops bottoms jackets pants",
   figures: "figure figures action toy toys collectible collectibles anime marvel dc kaiju",
+  glasses: "glasses sunglasses shades sunnies eyewear readers reading polarized aviator wayfarer",
 };
 
 const categoryWords = new Map(categories.map((category) => [

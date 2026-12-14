@@ -46,7 +46,7 @@ export function NewArrivals({ products, featured }: { products: Product[]; featu
           <h2 id="new-title" className="display-head" data-reveal>Just landed</h2>
         </div>
         <div className="arrivals-intro">
-          <p>Browse recent arrivals in fashion, footwear, watches and action figures.</p>
+          <p>Browse recent arrivals in fashion, footwear, watches, glasses and action figures.</p>
           <Link className="text-link" href="/collections/new">View all new in <Plus size={14} aria-hidden="true" /></Link>
         </div>
         <div className="arrival-controls">
@@ -78,43 +78,48 @@ export function NewArrivals({ products, featured }: { products: Product[]; featu
   );
 }
 
-type Edit = { id: string; title: string; description: string; href: string; linkLabel: string; count: number; image: string; alt: string; cutout: boolean };
+type Mood = { slug: string; title: string; description: string; count: number; products: Product[] };
 
-/** Women, men and accessories on the orange panel: one edit open at a time, its photo shown beside the list. */
-export function ShopByEdit({ edits }: { edits: Edit[] }) {
+function MoodDetail({ mood }: { mood: Mood }) {
+  return (
+    <div className="mood-detail">
+      <p>{mood.description}</p>
+      <Link className="mood-link" href={`/collections/${mood.slug}`}>View the edit · <span className="num">{mood.count}</span> pieces <ArrowRight size={15} aria-hidden="true" /></Link>
+    </div>
+  );
+}
+
+/** Shop by mood: edits that cut across aisles. Pick one on the left (chips on smaller screens); its first four pieces show as real product cards. */
+export function ShopByMood({ moods }: { moods: Mood[] }) {
   const [open, setOpen] = useState(0);
   const id = useId();
+  const mood = moods[open];
+  if (!mood) return null;
   return (
-    <section className="shop-edit" aria-labelledby={`${id}-title`}>
-      <p className="shop-edit-ghost" aria-hidden="true">{edits[open]?.title}</p>
-      <div className="container shop-edit-grid">
-        <div className="shop-edit-copy">
-          <h2 id={`${id}-title`} className="display-head">Shop by edit</h2>
-          <p className="shop-edit-sub">Four edits, from wardrobe to shelf.</p>
-          <ol className="shop-edit-list" role="list">
-            {edits.map((edit, index) => (
-              <li key={edit.id} data-open={open === index}>
-                <h3>
-                  <button type="button" aria-expanded={open === index} aria-controls={`${id}-${edit.id}`} onClick={() => setOpen(index)}>
-                    <span className="shop-edit-num num" aria-hidden="true">{pad(index + 1)}</span>
-                    <span className="shop-edit-name">{edit.title}</span>
-                    <Plus className="shop-edit-icon" size={22} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="shop-edit-count"><span className="num">{edit.count}</span> pieces</span>
+    <section className="mood" aria-labelledby={`${id}-title`}>
+      <div className="container">
+        <p className="mood-eyebrow">The edits</p>
+        <h2 id={`${id}-title`} className="mood-title">Shop by mood.</h2>
+        <p className="mood-lede">Four edits that cut across every aisle.</p>
+        <div className="mood-grid">
+          <div>
+            <ul className="mood-list" role="list">
+              {moods.map((item, index) => (
+                <li key={item.slug} data-open={index === open}>
+                  <button type="button" aria-pressed={index === open} aria-controls={`${id}-cards`} onClick={() => setOpen(index)}>
+                    <span className="mood-num num" aria-hidden="true">{pad(index + 1)}</span>
+                    <span className="mood-name">{item.title}</span>
                   </button>
-                </h3>
-                <div id={`${id}-${edit.id}`} className="shop-edit-body" hidden={open !== index}>
-                  <p>{edit.description}</p>
-                  <Link className="button button-light" href={edit.href}>{edit.linkLabel} <ArrowRight size={16} aria-hidden="true" /></Link>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="shop-edit-figure">
-          {edits.map((edit, index) => (
-            <Image key={edit.id} src={edit.image} alt={open === index ? edit.alt : ""} aria-hidden={open !== index} data-active={open === index} data-cutout={edit.cutout}
-              fill sizes="(max-width: 47.99rem) 100vw, 46vw" unoptimized />
-          ))}
+                  {index === open && <MoodDetail mood={item} />}
+                </li>
+              ))}
+            </ul>
+            {/* Smaller screens show the moods as chips, so the open mood's line and link sit under the row instead. */}
+            <div className="mood-detail-below"><MoodDetail mood={mood} /></div>
+          </div>
+          <div className="mood-cards" id={`${id}-cards`} key={mood.slug}>
+            {mood.products.slice(0, 4).map((product) => <ProductCard key={product.slug} product={product} />)}
+          </div>
         </div>
       </div>
     </section>

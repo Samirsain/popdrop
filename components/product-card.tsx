@@ -178,7 +178,7 @@ export function SizeField({ product, value, onChange, missing }: { product: Prod
   const error = useId();
   return (
     <fieldset className="sizes" data-sizes={product.slug} aria-describedby={missing ? error : undefined}>
-      <legend>Size</legend>
+      <legend>{product.variantLabel ?? "Size"}</legend>
       <div className="size-grid">
         {product.variants?.map((size) => (
           <label key={size} className="size-chip">
@@ -187,7 +187,7 @@ export function SizeField({ product, value, onChange, missing }: { product: Prod
           </label>
         ))}
       </div>
-      {missing && <p className="field-error" id={error} role="alert">Pick a size first.</p>}
+      {missing && <p className="field-error" id={error} role="alert">Pick a {(product.variantLabel ?? "size").toLowerCase()} first.</p>}
     </fieldset>
   );
 }
@@ -262,7 +262,7 @@ export function ProductPurchase({ product, colour, initialSize = "", compact = f
       {sticky && (
         <div className="mobile-add-bar" data-visible={barVisible} inert={!barVisible}>
           <Price product={product} />
-          <button className="button button-primary" type="submit" disabled={!ready}>{needsSize ? "Choose size" : "Add to bag"}</button>
+          <button className="button button-primary" type="submit" disabled={!ready}>{needsSize ? `Choose ${(product.variantLabel ?? "size").toLowerCase()}` : "Add to bag"}</button>
         </div>
       )}
     </form>

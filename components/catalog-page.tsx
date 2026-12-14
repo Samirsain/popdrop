@@ -16,7 +16,7 @@ const pick = <T extends string>(value: unknown, allowed: readonly T[]) => (typeo
 const genders = [["", "Everyone"], ["men", "Men"], ["women", "Women"]] as const;
 const types = [["", "Everything"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as const;
 // Category tiles use the real-product cutouts from public/art, so every tile shows a whole product on one ground.
-const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures" };
+const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures", glasses: "art-story-glasses" };
 // On a men's or women's page the fashion tile shows a model of that gender.
 const fashionArt = { men: "art-edit-men", women: "art-edit-women" } as const;
 
