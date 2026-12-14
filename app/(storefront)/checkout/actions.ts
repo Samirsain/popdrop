@@ -4,13 +4,14 @@ import { describeLine, validateBag } from "@/lib/bag";
 import { deliveryDays, shippingAddress } from "@/lib/delivery";
 import { isMarket, pricing } from "@/lib/markets";
 import { getRates } from "@/lib/rates";
+import { festivalOn, staleFestive } from "@/lib/festival";
 import { checkoutConfiguration, startStripeCheckout } from "@/lib/stripe-checkout";
 import { getCustomer } from "@/lib/supabase/customer";
 import { z } from "zod";
 
 const checkoutAttempt = z.uuidv4();
 
-export async function placeOrder(input: unknown, market: unknown, attempt: unknown, mode: unknown, address?: unknown) {
+export async function placeOrder(input: unknown, market: unknown, attempt: unknown, mode: unknown, festive: unknown, address?: unknown) {
   const bag = validateBag(input);
   const attemptId = checkoutAttempt.safeParse(attempt);
   if (!bag || !isMarket(market) || !attemptId.success) {
@@ -22,8 +23,13 @@ export async function placeOrder(input: unknown, market: unknown, attempt: unkno
     return { error: "Checkout is currently unavailable. Your bag is saved." };
   }
 
+  // The page priced the bag with festival prices that have since ended (or started): show the new total first.
+  if (staleFestive(festive)) {
+    return { error: "The Christmas prices have ended. Check your updated total, then place your order.", refresh: true };
+  }
+
   // Amounts are recomputed here with today's rate; the shown and charged price come from the same helpers.
-  const local = pricing(market, await getRates());
+  const local = pricing(market, await getRates(), festivalOn());
   if (config.mode === "demo") {
     // Stripe collects the address in its own checkout; the test checkout collects it here.
     const shipTo = shippingAddress.safeParse(address);

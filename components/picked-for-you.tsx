@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { categoryLabel, pickForYou, productHref, productImage } from "@/lib/catalog";
 import { readSeen, rememberSeen } from "@/lib/interests";
-import { formatPrice, localPrice } from "@/lib/markets";
+import { formatPrice, productPrice } from "@/lib/markets";
 import { ProductCard } from "./product-card";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
@@ -38,7 +38,7 @@ export function PickedForYou({ layout, onNavigate }: { layout: "list" | "cards";
             <Link href={productHref(item.slug)} onClick={onNavigate}>
               <ProductThumbnail src={productImage(item.slug)} width={56} height={56} unoptimized={Boolean(item.photo)} />
               <span>{item.name}<small>{categoryLabel(item.category)}</small></span>
-              <strong className="num">{formatPrice(localPrice(item.price, pricing), pricing)}</strong>
+              <strong className="num">{formatPrice(productPrice(item, pricing), pricing)}</strong>
             </Link>
           </li>)}
         </ul>}

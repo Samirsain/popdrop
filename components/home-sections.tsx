@@ -46,7 +46,7 @@ export function NewArrivals({ products, featured }: { products: Product[]; featu
           <h2 id="new-title" className="display-head" data-reveal>Just landed</h2>
         </div>
         <div className="arrivals-intro">
-          <p>Browse recent arrivals in fashion, footwear and watches.</p>
+          <p>Browse recent arrivals in fashion, footwear, watches and action figures.</p>
           <Link className="text-link" href="/collections/new">View all new in <Plus size={14} aria-hidden="true" /></Link>
         </div>
         <div className="arrival-controls">

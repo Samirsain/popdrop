@@ -92,7 +92,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
     let leaving = false;
     try {
       const attempt = checkoutAttempt(bag, market);
-      const result = await placeOrder(attempt.bag, market, attempt.id, mode, isDemo ? address : undefined);
+      const result = await placeOrder(attempt.bag, market, attempt.id, mode, pricing.festive, isDemo ? address : undefined);
       if (result.demo) {
         completePurchase(attempt.id, attempt.bag, "/checkout/success?demo=1", result.demo);
         try {
@@ -104,6 +104,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
         window.location.assign(result.url);
         leaving = true;
       } else {
+        if ("refresh" in result) router.refresh();
         setError(result.error ?? "We couldn’t place your order. Try again.");
       }
     } catch {

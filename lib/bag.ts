@@ -1,5 +1,5 @@
 import { products, type Product } from "./catalog";
-import { localPrice, type Pricing } from "./markets";
+import { localPrice, productPrice, type Pricing } from "./markets";
 
 export type BagItem = { slug: string; variant: string; colour?: string };
 export type BagLine = BagItem & { qty: number };
@@ -25,7 +25,7 @@ export function describeLine(line: BagLine, pricing: Pricing) {
     product,
     colourway: colour,
     label: [product.name, colour?.label, line.variant].filter(Boolean).join(" · "),
-    total: localPrice(product.price, pricing) * line.qty,
+    total: productPrice(product, pricing) * line.qty,
     retail: localPrice(product.compareAt ?? product.price, pricing) * line.qty,
   };
 }

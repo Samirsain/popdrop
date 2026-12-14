@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(siteOrigin()),
     title: { default: "POPDROPS | Find What's Popping.", template: "%s | POPDROPS" },
-    description: "Real fashion, footwear and watches from Carhartt WIP, adidas, Nike, Fossil, Casio and more, priced 30% under the brand's US retail.",
+    description: "Real fashion, footwear, watches and action figures from Carhartt WIP, adidas, Nike, Fossil, Bandai and more, priced 30% under the brand's US retail.",
     icons: { icon: "/brand/popdrops-favicon.svg", ...(appleIcon && { apple: { url: appleIcon, sizes: `${width}x${height}`, type: "image/png" } }) },
     robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
     ...shareMetadata("og-default"),

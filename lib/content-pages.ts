@@ -3,7 +3,7 @@ import { brands, shopProducts } from "./catalog";
 /** The store's text pages, served at /<slug>. The legal pages will replace their placeholder text before launch. */
 export const contentPages: Record<string, { title: string; body: string[] }> = {
   about: { title: "Real brands, 30% under retail.", body: [
-    `POPDROPS stocks ${shopProducts.length} real products from ${brands.length} brands across fashion, footwear and watches.`,
+    `POPDROPS stocks ${shopProducts.length} real products from ${brands.length} brands across fashion, footwear, watches and action figures.`,
     "Every price is set 30% under the brand's own US retail, and every label shows both prices so you can check the saving.",
   ] },
   contact: { title: "Contact", body: ["Customer support details will be published before the store opens for real orders."] },

@@ -7,6 +7,7 @@ import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
 import { brandOf, brandSlug, brands, categories, productImage, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
+import { festival, festivalOn } from "@/lib/festival";
 import { graphicSrc, pickGraphic, type GraphicId } from "@/lib/graphics";
 
 export type CatalogFilters = { q?: string | string[]; category?: string | string[]; sort?: string | string[]; gender?: string | string[]; type?: string | string[]; brand?: string | string[] };
@@ -15,7 +16,7 @@ const pick = <T extends string>(value: unknown, allowed: readonly T[]) => (typeo
 const genders = [["", "Everyone"], ["men", "Men"], ["women", "Women"]] as const;
 const types = [["", "Everything"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as const;
 // Category tiles use the real-product cutouts from public/art, so every tile shows a whole product on one ground.
-const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches" };
+const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures" };
 // On a men's or women's page the fashion tile shows a model of that gender.
 const fashionArt = { men: "art-edit-men", women: "art-edit-women" } as const;
 
@@ -48,11 +49,13 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const q = searchQuery(filters.q);
   const sort = pick(filters.sort, Object.keys(productSorts)) ?? "";
   const aisle = categories.find(({ slug }) => slug === (collectionCategory ?? filters.category));
-  const gender = fixedGender ? undefined : pick(filters.gender, ["men", "women"]);
+  const scoped = aisle ? catalog.filter((item) => item.category === aisle.slug) : catalog;
+  // Action figures are for everyone: an aisle with no men's or women's pieces shows no gender filter and ignores one in the URL.
+  const gendered = scoped.some((item) => item.tags.includes("men") || item.tags.includes("women"));
+  const gender = fixedGender || !gendered ? undefined : pick(filters.gender, ["men", "women"]);
   const type = aisle?.slug === "fashion" ? pick(filters.type, ["tops", "bottoms"]) : undefined;
   const who = gender ?? (fixedGender ? pick(base.split("/").pop(), ["men", "women"]) : undefined);
   const tileArt = (slug: Category) => graphicSrc(slug === "fashion" && who ? fashionArt[who] : aisleArt[slug]);
-  const scoped = aisle ? catalog.filter((item) => item.category === aisle.slug) : catalog;
   const narrowed = scoped.filter((item) => (!gender || item.tags.includes(gender)) && (!type || item.tags.includes(type)));
   const brandOptions = brands
     .map((brand) => ({ ...brand, count: narrowed.filter((item) => brandOf(item) === brand.name).length }))
@@ -75,6 +78,10 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const heading = q && !collectionCategory && base === "/shop" ? "Search results" : aisle && !collectionCategory ? aisle.label : title;
   // The winter edit breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
   const promo = base === "/shop" && !q && !aisle && items.length > 8 ? pickGraphic("art-editorial-winter") : undefined;
+  // While the festival runs, the same slot sells its edit; the winter copy comes back when it ends.
+  const promoCopy = festivalOn()
+    ? { ghost: festival.name, kicker: "The Christmas edit", title: `Extra ${festival.extraOff}% on ${festival.picks.length} gift picks.`, body: "Hoodies, boots, watches and collector figures worth wrapping, on top of our 30% under retail.", href: `/collections/${festival.slug}`, cta: "Shop the edit" }
+    : { ghost: "Winter", kicker: "The winter edit", title: "Layers for cooler days.", body: "Faux suede jackets, polar fleece and cable knits from the latest drops.", href: "/collections/fashion", cta: "Shop fashion" };
 
   return (
     <div className="catalog">
@@ -125,7 +132,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
                 placeholder={aisle ? `Search ${aisle.label.toLowerCase()}` : "Search products or brands"} />
             </div>
           </Form>
-          {!fixedGender && (
+          {!fixedGender && gendered && (
             <FilterChips id="filter-gender" title="Who it's for" options={genders.map(([value, label]) => ({
               label, href: href({ gender: value || undefined, brand: undefined }), current: (gender ?? "") === value,
             }))} />
@@ -163,12 +170,12 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
               <Fragment key={item.slug}>
                 {promo && index === 8 && (
                   <aside className="grid-promo" aria-labelledby="grid-promo-title">
-                    <p className="grid-promo-ghost" aria-hidden="true">Winter</p>
+                    <p className="grid-promo-ghost" aria-hidden="true">{promoCopy.ghost}</p>
                     <div className="grid-promo-copy">
-                      <p className="kicker">The winter edit</p>
-                      <h2 id="grid-promo-title">Layers for cooler days.</h2>
-                      <p>Faux suede jackets, polar fleece and cable knits from the latest drops.</p>
-                      <Link className="button button-light" href="/collections/fashion">Shop fashion <ArrowRight size={16} aria-hidden="true" /></Link>
+                      <p className="kicker">{promoCopy.kicker}</p>
+                      <h2 id="grid-promo-title">{promoCopy.title}</h2>
+                      <p>{promoCopy.body}</p>
+                      <Link className="button button-light" href={promoCopy.href}>{promoCopy.cta} <ArrowRight size={16} aria-hidden="true" /></Link>
                     </div>
                     <Graphic id={promo} className="grid-promo-art" sizes="(max-width: 47.99rem) 100vw, 40vw" />
                   </aside>

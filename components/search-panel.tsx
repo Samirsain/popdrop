@@ -6,7 +6,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { brands, categoryLabel, productHref, productImage, shopCategories } from "@/lib/catalog";
 import { catalogHref, findProducts, matchingCategories, maxSearchLength, searchQuery } from "@/lib/catalog-search";
-import { formatPrice, localPrice } from "@/lib/markets";
+import { formatPrice, productPrice } from "@/lib/markets";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
 
@@ -89,7 +89,7 @@ export function SearchPanel({ close, inputRef }: { close: () => void; inputRef: 
             <Link href={productHref(item.slug)} prefetch={false} onNavigate={close} data-search-suggestion>
               <ProductThumbnail src={productImage(item.slug)} width={48} height={48} unoptimized={Boolean(item.photo)} />
               <span>{item.name}<small>{categoryLabel(item.category)}</small></span>
-              <strong>{formatPrice(localPrice(item.price, pricing), pricing)}</strong>
+              <strong>{formatPrice(productPrice(item, pricing), pricing)}</strong>
             </Link>
           </li>)}
         </ul>}

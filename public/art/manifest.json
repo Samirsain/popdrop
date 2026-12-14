@@ -604,5 +604,30 @@
     "alt": "The Fossil Carraway 30mm watch with a gold-tone case and brown leather strap",
     "approved": false,
     "date": "2026-12-08"
+  },
+  {
+    "id": "C08",
+    "file": "story-figures.webp",
+    "width": 1000,
+    "height": 1250,
+    "bytes": 106620,
+    "method": "cutout",
+    "tool": "Pillow flood fill from the white backdrop, 1px edge feather, Pillow with libwebp",
+    "prompt": "No generation. The white studio backdrop of the brand photo was removed by flood fill from the image edges; the figure pixels are unchanged. Fitted whole into 1000 × 1250, centred.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/medicom-mafex-no-185-spider-man-classic-costume/1.webp",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "The Medicom MAFEX Spider-Man Classic Costume figure in a crouching pose",
+    "approved": false,
+    "date": "2026-12-14"
   }
 ]

@@ -6,7 +6,8 @@ import { Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { brandOf, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
-import { formatPrice, localPrice } from "@/lib/markets";
+import { festival, inFestival } from "@/lib/festival";
+import { formatPrice, localPrice, productPrice } from "@/lib/markets";
 import { bagKey, maxBagQuantity } from "@/lib/bag";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
@@ -40,12 +41,14 @@ function useInBag(slug: string) {
 /** The markdown: our price, the brand's retail struck through, and the percentage off. */
 export function Price({ product, badge = false, size = "card" }: { product: Product; badge?: boolean; size?: "card" | "large" }) {
   const { pricing } = useStore();
-  const off = discountPercent(product);
+  const off = discountPercent(product, pricing.festive);
+  const festive = pricing.festive && inFestival(product.slug);
   return (
     <p className="price" data-size={size}>
-      <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(localPrice(product.price, pricing), pricing)}</strong>
+      <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(productPrice(product, pricing), pricing)}</strong>
       {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
       {off > 0 && badge && <span className="price-off">{off}% off</span>}
+      {festive && <span className="price-festive">{festival.tag}</span>}
     </p>
   );
 }
@@ -53,7 +56,7 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
 /** What the shopper keeps, from the two prices already on the label. */
 export function Savings({ product }: { product: Product }) {
   const { pricing } = useStore();
-  const saved = savings(product);
+  const saved = savings(product, pricing.festive);
   return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, pricing), pricing)} on the brand&apos;s own price.</p> : null;
 }
 
@@ -137,7 +140,7 @@ function OutfitPurchase({ items, onAdded }: { items: Product[]; onAdded: () => v
   const { addMany, ready, pricing } = useStore();
   const [sizes, setSizes] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
-  const total = items.reduce((sum, item) => sum + localPrice(item.price, pricing), 0);
+  const total = items.reduce((sum, item) => sum + productPrice(item, pricing), 0);
   return (
     <form className="outfit-purchase" noValidate onSubmit={(event) => {
       event.preventDefault();

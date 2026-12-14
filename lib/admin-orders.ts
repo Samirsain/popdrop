@@ -1,7 +1,7 @@
 import "server-only";
 
 import { products } from "./catalog";
-import { fromStripeAmount, localPrice, pricing, stripeAmount, type Market } from "./markets";
+import { fromStripeAmount, pricing, productPrice, stripeAmount, type Market } from "./markets";
 
 export const orderStatuses = { paid: "Paid", pending: "Awaiting payment", noPayment: "No payment required" } as const;
 export type OrderStatus = keyof typeof orderStatuses;
@@ -57,7 +57,7 @@ function demoOrders(): OrderDetail[] {
     const product = products.find((entry) => entry.slug === slug);
     if (!product) throw new Error(`Sample order product missing: ${slug}`);
     const local = pricing(country, sampleRates);
-    const total = stripeAmount(localPrice(product.price, local) * quantity, local.currency);
+    const total = stripeAmount(productPrice(product, local) * quantity, local.currency);
     const currency = local.currency;
     return {
       id: `PD-${String(1017 - index)}`,

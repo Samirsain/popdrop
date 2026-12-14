@@ -10,8 +10,9 @@ const standIns: Record<Category, string> = {
   fashion: "/products/skims-teddy-boxy-zip-up-jacket/1.webp",
   sneakers: "/products/new-balance-9060/7.webp",
   watches: "/products/swatch-what-if-see-thru-black/4.webp",
+  figures: "/products/medicom-mafex-no-185-spider-man-classic-costume/4x5/1.webp",
 };
-const artwork = { fashion: "category-fashion", sneakers: "category-footwear", watches: "category-watches" } as const;
+const artwork = { fashion: "category-fashion", sneakers: "category-footwear", watches: "category-watches", figures: "category-figures" } as const;
 
 /** One tall photograph per category with its name and count beneath. */
 export function CategoryTiles({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
@@ -44,6 +45,7 @@ const bentoArt = {
   fashion: () => pickGraphic("art-category-fashion", "category-fashion") ?? "category-fashion",
   sneakers: () => pickGraphic("art-category-footwear", "banner-footwear", "category-footwear") ?? "category-footwear",
   watches: () => pickGraphic("art-category-watches", "banner-watches", "category-watches") ?? "category-watches",
+  figures: () => pickGraphic("art-story-figures", "category-figures") ?? "category-figures",
 } satisfies Record<Category, () => GraphicId>;
 
 export function CategoryBento() {

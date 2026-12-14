@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import "@fontsource/anton/latin-400.css";
 import { Graphic } from "@/components/graphic";
+import { FestivalBand } from "@/components/home/festival-band";
 import { PopTag } from "@/components/home/pop-tag";
 import { NewArrivals, ShopByEdit } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";
 import { Price } from "@/components/product-card";
 import { brands, categoryLabel, collectionProducts, findProduct, productHref, productImage, products, shopCategories } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
+import { festivalOn } from "@/lib/festival";
 import { graphicAlt, graphicSrc, pickGraphic, type GraphicId } from "@/lib/graphics";
 
 const featuredSlug = "new-balance-9060";
@@ -88,7 +90,7 @@ export default function HomePage() {
               <span className="hero-line" data-hero-line><span>Wear less.</span></span>
               <span className="hero-line hero-line-accent" data-hero-line><span>Mean more.</span></span>
             </h1>
-            <p className="hero-sub" data-hero-fade>Fashion, sneakers and watches from brands you know, each 30% under its listed US retail price.</p>
+            <p className="hero-sub" data-hero-fade>Fashion, sneakers, watches and action figures from brands you know, each 30% under its listed US retail price.</p>
             <ul className="hero-index" role="list" data-hero-fade>
               <li><span className="num">{products.length}</span> finds</li>
               <li><span className="num">{brands.length}</span> brands</li>
@@ -110,6 +112,10 @@ export default function HomePage() {
         </div>
       </HeroMotion>
 
+      {/* The storefront renders per request; the server's time seeds the countdown so it matches the price switch. */}
+      {/* eslint-disable-next-line react-hooks/purity */}
+      {festivalOn() && <FestivalBand now={Date.now()} />}
+
       <section className="home-arrivals" aria-labelledby="new-title">
         <Reveal className="container">
           <NewArrivals products={justDropped(10)} featured={featured} />
@@ -126,7 +132,7 @@ export default function HomePage() {
               <h2 id="story-title" className="display-head" data-reveal>Why<br />POPDROPS</h2>
               <p className="story-note">How we pick finds and show the price clearly.</p>
             </div>
-            <p className="story-statement" data-reveal>We pick fashion, sneakers and watches from brands you know. You see the brand&apos;s own US retail price beside ours.</p>
+            <p className="story-statement" data-reveal>We pick fashion, sneakers, watches and collector figures from brands you know. You see the brand&apos;s own US retail price beside ours.</p>
           </div>
           <ul className="story-gallery" role="list">
             {storyArt.map(([art, index, label, href]) => {

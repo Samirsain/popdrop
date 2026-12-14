@@ -1,8 +1,11 @@
+import { festival, festivalOn, salePrice } from "./festival.ts";
+
 /** The store's aisles. `aisle` is the number on the aisle sign; `image` is the fallback photo for its graphic slot. */
 export const categories = [
   { slug: "fashion", aisle: "01", label: "Fashion", image: "carhartt-wip-og-cargo-pant", detail: "Tops and bottoms, men and women", description: "Hoodies, jackets, pants and skirts from Carhartt WIP, adidas, Free People, SKIMS and more." },
   { slug: "sneakers", aisle: "02", label: "Footwear", image: "air-jordan-4-retro-tour-yellow", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
   { slug: "watches", aisle: "03", label: "Watches", image: "casio-g-shock-ga2100-1a1", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
+  { slug: "figures", aisle: "04", label: "Action Figures", image: "medicom-mafex-no-185-spider-man-classic-costume", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
 ] as const;
 
 export type Category = (typeof categories)[number]["slug"];
@@ -109,9 +112,35 @@ const fashionExtras: Record<string, Partial<Product>> = Object.fromEntries(([
 ] as [string, number, Spec[], string[]?][]).map(([slug, count, details, variants]) =>
   [slug, { images: gallery(slug, count), details, ...(variants && { variants }) }]));
 
+/** Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack. */
+const figureExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["medicom-mafex-no-185-spider-man-classic-costume", 9, "Medicom Toy", "MAFEX No.185", "Marvel Comics", "1/12, 6.1 in (15.5 cm)", "Out now"],
+  ["bandai-s-h-figuarts-satoru-gojo", 7, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "6.7 in (17 cm)", "Pre-order"],
+  ["medicom-mafex-no-321-superman-hush-renewal", 3, "Medicom Toy", "MAFEX No.321 (renewal)", "DC Comics, Batman: Hush", "6.3 in (16 cm)", "Out now"],
+  ["storm-collectibles-street-fighter-6-ryu", 7, "Storm Collectibles", "1/12 scale", "Street Fighter 6", "1/12", "Out now"],
+  ["mcfarlane-dc-multiverse-superman-vs-mongul-2-pack", 1, "McFarlane Toys", "DC Multiverse", "DC Comics, The Return of Superman", "7-inch scale; Mongul megafig 9.75 in", "Out now"],
+  ["medicom-mafex-no-118-carnage-comic-ver", 4, "Medicom Toy", "MAFEX No.118", "Marvel Comics", "6.3 in (16 cm)", "Out now"],
+  ["bandai-s-h-figuarts-sukuna", 9, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "5.9 in (15 cm)", "Pre-order, est. Feb 2027"],
+  ["neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", 6, "NECA", "Ultimate 2-pack", "Beetlejuice Beetlejuice", "7-inch scale; Sandworm over 12 in", "Out now"],
+  ["mcfarlane-dc-multiverse-batman-who-laughs-the-merciless-2-pack", 7, "McFarlane Toys", "DC Multiverse Collector Edition", "DC Comics, Dark Nights: Metal", "7-inch scale", "Out now"],
+  ["bandai-s-h-figuarts-inosuke-hashibira", 10, "Bandai", "S.H.Figuarts (reissue)", "Demon Slayer", "5.5 in (14 cm)", "Out now"],
+  ["super7-ultimates-godzilla-millennium", 4, "Super7", "ULTIMATES!", "Godzilla Against Mechagodzilla (Toho)", "8 in tall", "Out now"],
+  ["hasbro-star-wars-the-black-series-imperial-remnant-at-rt-driver-at-rt", 10, "Hasbro", "Star Wars The Black Series", "The Mandalorian and Grogu", "6-inch scale, figure and vehicle", "Out now"],
+  ["neca-terrifier-2-art-the-clown-little-pale-girl-2-pack", 12, "NECA", "Ultimate 2-pack", "Terrifier 2", "7-inch scale", "Pre-order, est. Dec 2026"],
+  ["mezco-one-12-collective-bishop", 4, "Mezco Toyz", "One:12 Collective", "Marvel Comics, X-Men", "1:12, about 17 cm", "Out now"],
+  ["bandai-s-h-figuarts-sanji-romance-dawn", 12, "Bandai", "S.H.Figuarts Romance Dawn (reissue)", "One Piece", "6.1 in (15.5 cm)", "Pre-order, est. May 2027"],
+  ["storm-collectibles-mortal-kombat-reptile", 3, "Storm Collectibles", "VS Series, exclusive edition", "Mortal Kombat", "1/12, 8 in (20 cm)", "Out now"],
+  ["bandai-s-h-monsterarts-suko-mothra", 12, "Bandai", "S.H.MonsterArts", "Godzilla x Kong: The New Empire", "Suko 2.75 in; Mothra wingspan 11.4 in", "Out now"],
+  ["neca-tmnt-worms-of-madness-shredder-2-pack", 9, "NECA", "Mirage Comics 2-pack", "Teenage Mutant Ninja Turtles", "7-inch scale", "Out now"],
+  ["bandai-s-h-figuarts-majin-buu-good", 8, "Bandai", "S.H.Figuarts", "Dragon Ball Z", "About 6 in (15 cm)", "Out now"],
+  ["mezco-one-12-collective-alien-xenomorph-concept-edition", 12, "Mezco Toyz", "One:12 Collective, limited edition", "Alien", "1:12, about 7 in (18 cm)", "Out now"],
+] as [string, number, string, string, string, string, string][]).map(([slug, count, brand, line, franchise, scale, release]) =>
+  [slug, { images: gallery(slug, count), details: [["Brand", brand], ["Line", line], ["Franchise", franchise], ["Size", scale], ["Release", release]] }]));
+
 /** Full photo sets, copy and specs, added product by product. */
 const productExtras: Record<string, Partial<Product>> = {
   ...fashionExtras,
+  ...figureExtras,
   "fossil-carraway-30mm": {
     description: "Carraway takes its cues from mid-century dress watches. The rectangular gold-tone stainless steel case curves to sit close to the wrist, and the two-layered dial with Roman numerals reads at a glance. The brown croco-embossed leather strap has a soft nubuck lining and softens with wear. Quartz movement means no winding. Fine in the rain and while washing hands; not made for diving.",
     images: gallery("fossil-carraway-30mm", 4),
@@ -453,6 +482,29 @@ const realProducts: Product[] = [
     ["Fossil Scarlette Mini 20mm", "Petite 20mm three-hand watch in two-tone stainless steel.", 180, "https://www.fossil.com/en-us/products/scarlette-mini-20mm-three-hand-two-tone-stainless-steel-watch/ES5473.html"],
     ["Casio G-SHOCK GMAP2100-7A", "White analog-digital G-SHOCK sized for smaller wrists.", 110, "https://www.casio.com/us/watches/gshock/product.GMA-P2100-7A/"],
   ]),
+  // Action figures (PopDrops_Action_Figures_Products.md, verified 14 Dec 2026): collector lines, $70–$100 retail.
+  ...drop("figures", [], undefined, [
+    ["Medicom MAFEX No.185 Spider-Man Classic Costume", "The comic-book Spider-Man from Medicom's premium MAFEX line, in his classic red-and-blue costume, built to hold deep crouches and web-slinging poses.", 99.99, "http://bigbadtoystore.com/product/variationdetails/210202", 1],
+    ["Bandai S.H.Figuarts Satoru Gojo", "Jujutsu Kaisen's strongest sorcerer from Bandai's S.H.Figuarts line, reissued after the first run sold through.", 74.99, "https://www.bigbadtoystore.com/product/jujutsu-kaisen-shfiguarts-satoru-gojo-action-figure-reissue-190294", 1],
+    ["Medicom MAFEX No.321 Superman Hush Renewal", "Jim Lee's Superman from Batman: Hush, back in Medicom's MAFEX line as a renewal edition with a flowing cape.", 89.99, "https://www.bigbadtoystore.com/product/batman-hush-mafex-no321-superman-renewal-ver-action-figure-201244?variation=396875"],
+    ["Storm Collectibles Street Fighter 6 Ryu", "Ryu as he appears in Street Fighter 6, with four head sculpts, a Hadouken effect and a soft-goods cloak.", 89.99, "https://www.bigbadtoystore.com/product/street-fighter-6-ryu-1_12-scale-action-figure-135635?variation=266710"],
+    ["McFarlane DC Multiverse Superman vs. Mongul 2-Pack", "The black-suit Superman from The Return of Superman faces Mongul as an oversized megafig, two figures in one box.", 79.99, "https://www.bigbadtoystore.com/product/return-superman-dc-multiverse-superman-vs-mongul-action-figure-two-pack-183539?variation=361032"],
+    ["Medicom MAFEX No.118 Carnage Comic Ver.", "Marvel's symbiote killer in his comic look, with tendril effects and an unmasked Cletus Kasady head.", 99.99, "https://www.bigbadtoystore.com/product/marvel-mafex-no118-carnage-comic-ver-action-figure-52260?variation=107537", 1],
+    ["Bandai S.H.Figuarts Sukuna", "Ryomen Sukuna, the King of Curses from Jujutsu Kaisen, reissued in Bandai's S.H.Figuarts line. Pairs with Satoru Gojo.", 74.99, "https://www.entertainmentearth.com/product/jujutsu-kaisen-sukuna-shfiguarts-action-figure-reissue/blfbas84196", 1],
+    ["NECA Beetlejuice Beetlejuice Matador Beetlejuice & Sandworm", "Matador Beetlejuice and a Sandworm over 12 inches long, from the Beetlejuice sequel. A centrepiece for any shelf.", 84.99, "https://store.necaonline.com/collections/con-releases/products/beetlejuice-beetlejuice-ultimate-matador-beetlejuice-and-sandworm-7-inch-scale-action-figure-2-pack"],
+    ["McFarlane DC Multiverse Batman Who Laughs & The Merciless 2-Pack", "Two evil Dark Knights from Dark Nights: Metal in one Collector Edition box.", 79.99, "https://www.bigbadtoystore.com/product/dark-nights-metal-dc-multiverse-collector-edition-batman-who-laughs-merciless-action-figure-two-pack-177463?variation=348342"],
+    ["Bandai S.H.Figuarts Inosuke Hashibira", "Demon Slayer's boar-masked swordsman in Bandai's S.H.Figuarts line, with his twin jagged blades.", 89.99, "https://www.entertainmentearth.com/product/demon-slayer-inosuke-shfiguarts-figure/blfbas72129", 1],
+    ["Super7 ULTIMATES! Godzilla Millennium", "Godzilla from Godzilla Against Mechagodzilla, 8 inches tall in Super7's ULTIMATES! line, with a heat-ray head and swap-out hands.", 95, "https://www.entertainmentearth.com/product/godzilla-ultimates-millennium-8inch-scale-action-figure/sup82824"],
+    ["Hasbro Star Wars The Black Series Imperial Remnant AT-RT Driver & AT-RT", "An Imperial Remnant driver and AT-RT walker from The Mandalorian and Grogu, in 6-inch Black Series scale.", 79.99, "https://www.hasbropulse.com/product/star-wars-the-black-series-imperial-remnant-atrt-driver-atrt/G33365L00"],
+    ["NECA Terrifier 2 Art the Clown & Little Pale Girl 2-Pack", "Art the Clown and the Little Pale Girl from Terrifier 2, an Ultimate two-pack with 22 accessories.", 72.99, "https://www.bigbadtoystore.com/product/terrifier-2-ultimate-art-clown-little-pale-girl-action-figure-two-pack-186115", 1],
+    ["Mezco One:12 Collective Bishop", "The X-Men's Bishop in Mezco's One:12 Collective line, with tailored soft goods, an energy cannon, a blaster, a scimitar and effects.", 90, "https://www.mezcotoyz.com/one-12-collective-bishop"],
+    ["Bandai S.H.Figuarts Sanji Romance Dawn", "One Piece's Straw Hat cook in his East Blue suit, from Bandai's S.H.Figuarts Romance Dawn line.", 74.99, "https://www.entertainmentearth.com/product/one-piece-sanji-romance-dawn-shfiguarts-action-figure-reissue/blfbas68744"],
+    ["Storm Collectibles Mortal Kombat Reptile", "Mortal Kombat's Reptile at 1/12 scale, with acid-spit and forceball effects. This exclusive edition adds invisible hands.", 99.99, "https://www.bigbadtoystore.com/product/mortal-kombat-vs-series-reptile-1_12-scale-bbts-exclusive-action-figure-109274?variation=210650"],
+    ["Bandai S.H.MonsterArts Suko & Mothra", "Suko and Mothra from Godzilla x Kong: The New Empire in Bandai's S.H.MonsterArts line, with a bonus Kong head.", 89.99, "https://www.bigbadtoystore.com/product/godzilla-x-kong-new-empire-shmonsterarts-suko-mothra-144037?variation=285177"],
+    ["NECA TMNT Worms of Madness Shredder 2-Pack", "Shredder and a Space Worm Shredder clone drawn from Kevin Eastman's Mirage comics art.", 79.99, "https://www.bigbadtoystore.com/product/teenage-mutant-ninja-turtles-worms-madness-shredder-mirage-comics-action-figure-two-pack-156969"],
+    ["Bandai S.H.Figuarts Majin Buu Good", "The good Majin Buu from Dragon Ball Z, a big, instantly recognisable S.H.Figuarts figure.", 79.99, "https://www.bigbadtoystore.com/product/dragon-ball-z-shfiguarts-majin-buu-good-action-figure-147702?variation=293430"],
+    ["Mezco One:12 Collective Alien Xenomorph Concept Edition", "H.R. Giger's concept Xenomorph with a seamless body, eggs, a Facehugger and a Chestburster. A limited edition Mezco says will not be made again.", 100, "https://www.mezcotoyz.com/one-12-collective-alien-xenomorph-concept-edition"],
+  ]),
 ];
 
 /** Every product in the store: real products whose photos and copy are in productExtras. There is no demo catalog. */
@@ -461,17 +513,21 @@ export const products = shopProducts;
 export const shopCategories = categories.filter(({ slug }) => shopProducts.some((product) => product.category === slug));
 
 /** Whole-number percent off the compare-at price, or 0. */
-export const discountPercent = ({ price, compareAt }: Product) =>
-  compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
+export const discountPercent = (product: Product, festive = false) => {
+  const price = salePrice(product, festive), { compareAt } = product;
+  return compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
+};
 /** Cents saved against the brand's retail price. */
-export const savings = ({ price, compareAt }: Product) => Math.max(0, (compareAt ?? price) - price);
+export const savings = (product: Product, festive = false) => Math.max(0, (product.compareAt ?? product.price) - salePrice(product, festive));
 
 // The brand a product name starts with; collaborations file under the house that makes the piece.
 const brandPrefixes: [prefix: string, brand: string][] = [
   ["Air Jordan", "Jordan"], ["Bob's Burgers x Fossil", "Fossil"], ["Peanuts x Timex", "Timex"], ["ESSENTIALS", "Fear of God ESSENTIALS"],
   ["Fear of God", "Fear of God ESSENTIALS"], ["Abercrombie", "Abercrombie & Fitch"], ["On ", "On"],
   ...["adidas", "ASICS", "Aritzia", "Bardot", "Carhartt WIP", "Casio", "Fossil", "Free People", "HOKA", "I.AM.GIA", "Kith", "Lauren Ralph Lauren",
-    "New Balance", "Nike", "Polo Ralph Lauren", "SKIMS", "Stüssy", "Swatch", "Timberland", "Timex", "UGG"].map((brand): [string, string] => [brand, brand]),
+    "New Balance", "Nike", "Polo Ralph Lauren", "SKIMS", "Stüssy", "Swatch", "Timberland", "Timex", "UGG",
+    "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7"].map((brand): [string, string] => [brand, brand]),
+  ["Medicom", "Medicom Toy"], ["McFarlane", "McFarlane Toys"], ["Mezco", "Mezco Toyz"],
 ];
 export const brandOf = (product: Product) => brandPrefixes.find(([prefix]) => product.name.startsWith(prefix))?.[1] ?? product.name.split(" ")[0];
 export const brandSlug = (brand: string) => slugify(brand.replace(/&/g, "and"));
@@ -528,12 +584,13 @@ export function productHref(slug: string, colour?: string, size?: string) {
 }
 export const categoryLabel = (slug: Category) => categories.find((category) => category.slug === slug)?.label ?? slug;
 
-export function collectionProducts(collection: string, catalog = shopProducts) {
+export function collectionProducts(collection: string, catalog = shopProducts, festive = festivalOn()) {
   switch (collection) {
     case "trending": case "new": case "men": case "women":
       return catalog.filter((product) => product.tags.includes(collection));
-    case "deals": return [...catalog].sort((a, b) => savings(b) - savings(a));
-    case "under": return catalog.filter((product) => product.price < 10000);
+    case festival.slug: return festival.picks.flatMap((slug) => catalog.filter((product) => product.slug === slug));
+    case "deals": return [...catalog].sort((a, b) => savings(b, festive) - savings(a, festive));
+    case "under": return catalog.filter((product) => salePrice(product, festive) < 10000);
     default: return catalog.filter((product) => product.category === collection);
   }
 }
@@ -543,6 +600,7 @@ export const collectionTitles: Record<string, string> = {
   new: "New arrivals.",
   deals: "Biggest savings.",
   under: "Under $100.",
+  [festival.slug]: festival.title,
   men: "Men",
   women: "Women",
   ...Object.fromEntries(categories.map(({ slug, label }) => [slug, label])),
@@ -556,13 +614,14 @@ export const productSorts = {
   savings: "Biggest saving",
 } as const;
 
-export function sortProducts(items: Product[], sort?: string) {
+export function sortProducts(items: Product[], sort?: string, festive = festivalOn()) {
+  const price = (product: Product) => salePrice(product, festive);
   switch (sort) {
     case "new": return [...items].sort((a, b) => Number(b.tags.includes("new")) - Number(a.tags.includes("new")));
-    case "price-asc": return [...items].sort((a, b) => a.price - b.price);
-    case "price-desc": return [...items].sort((a, b) => b.price - a.price);
+    case "price-asc": return [...items].sort((a, b) => price(a) - price(b));
+    case "price-desc": return [...items].sort((a, b) => price(b) - price(a));
     // Every price is 30% under retail, so rank by the amount saved, not the percentage.
-    case "savings": return [...items].sort((a, b) => savings(b) - savings(a));
+    case "savings": return [...items].sort((a, b) => savings(b, festive) - savings(a, festive));
     default: return items;
   }
 }

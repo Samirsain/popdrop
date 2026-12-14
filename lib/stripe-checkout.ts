@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getOrder } from "./admin-orders";
 import { describeLine, type BagLine } from "./bag";
-import { localPrice, stripeAmount, type Market, type Pricing } from "./markets";
+import { pricingKey, productPrice, stripeAmount, type Market, type Pricing } from "./markets";
 
 function stripeOrigin(value: string) {
   try {
@@ -49,7 +49,7 @@ export async function startStripeCheckout(key: string, origin: string, bag: BagL
     const name = `line_items[${index}]`;
     params.set(`${name}[quantity]`, String(item.qty));
     params.set(`${name}[price_data][currency]`, currency);
-    params.set(`${name}[price_data][unit_amount]`, String(stripeAmount(localPrice(item.product.price, local), local.currency)));
+    params.set(`${name}[price_data][unit_amount]`, String(stripeAmount(productPrice(item.product, local), local.currency)));
     params.set(`${name}[price_data][product_data][name]`, item.label);
   });
 
@@ -58,7 +58,8 @@ export async function startStripeCheckout(key: string, origin: string, bag: BagL
     headers: {
       Authorization: `Bearer ${key}`,
       "Stripe-Version": "2026-11-18.endive",
-      "Idempotency-Key": customer ? `popdrops-${attempt}-${customer.id}` : `popdrops-${attempt}`,
+      // A retry with new prices (the festival ended, the day's rate moved) needs a new key, or Stripe refuses it.
+      "Idempotency-Key": `popdrops-${attempt}-${pricingKey(local)}${customer ? `-${customer.id}` : ""}`,
     },
     body: params,
     cache: "no-store",
