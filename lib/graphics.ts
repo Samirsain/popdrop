@@ -57,6 +57,9 @@ export const graphics = {
   "art-collection-men": { file: "art/collection-men.webp", width: 1600, height: 650, alt: "" },
   "art-collection-women": { file: "art/collection-women.webp", width: 1600, height: 650, alt: "" },
   "art-about": { file: "art/about-curation.webp", width: 1600, height: 1000, alt: "Streetwear, sneakers and a watch laid out on pale stone" },
+  // /about's two photo slots for the owner's art (15 Dec 2026); until the files land, /about shows art-about and art-category-footwear.
+  "art-about-hero": { file: "art/about-hero.webp", width: 1600, height: 1000, alt: "A sweatshirt, a watch and sneakers laid out on pale stone" },
+  "art-about-drops": { file: "art/about-drops.webp", width: 1600, height: 900, alt: "" },
   "art-grain": { file: "art/grain.svg", width: 256, height: 256, alt: "" },
   "art-asterisk": { file: "art/pop-asterisk.svg", width: 96, height: 96, alt: "" },
   "art-orbit": { file: "art/orbit-grid.svg", width: 640, height: 640, alt: "" },

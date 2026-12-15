@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EditorialCover } from "@/components/graphic";
-import { pickGraphic } from "@/lib/graphics";
+import { AboutPage } from "@/components/about-page";
 import { contentPages as content } from "@/lib/content-pages";
 
 type Properties = { params: Promise<{ page: string }> };
@@ -18,11 +17,11 @@ export async function generateMetadata({ params }: Properties) {
 export default async function ContentPage({ params }: Properties) {
   const { page } = await params;
   if (!Object.hasOwn(content, page)) notFound();
+  if (page === "about") return <AboutPage />;
   return (
     <article>
-      {page === "about" && <EditorialCover id={pickGraphic("art-about", "about-hero") ?? "about-hero"} className="about-cover"><h1>{content[page].title}</h1></EditorialCover>}
       <div className="container page-pad copy-page">
-        {page !== "about" && <h1>{content[page].title}</h1>}
+        <h1>{content[page].title}</h1>
         {content[page].body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <Link href="/shop" className="button button-primary">Shop all products</Link>
       </div>

@@ -2,10 +2,10 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
-import { Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { Bookmark, Check, Heart, Minus, Plus, Share2, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { brandOf, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
+import { brandOf, categoryLabel, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
 import { festival, inFestival } from "@/lib/festival";
 import { formatPrice, localPrice, productPrice } from "@/lib/markets";
 import { bagKey, maxBagQuantity } from "@/lib/bag";
@@ -102,14 +102,52 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   );
 }
 
+// Brand logos for the saved card's chip (public/brands, sources.json): file and viewBox aspect. Other brands show their name.
+const brandLogos: Record<string, [file: string, aspect: number]> = {
+  adidas: ["adidas", 24 / 15.07], Nike: ["nike", 24 / 8.401], "New Balance": ["new-balance", 24 / 11.542], Casio: ["casio", 298 / 56.4],
+  Fossil: ["fossil", 132.393 / 25.507], Swatch: ["swatch", 744.094 / 162.283], Bandai: ["bandai", 13.7 / 13.3], "Carhartt WIP": ["carhartt-wip-mark", 37.367 / 39.523],
+};
+
+/**
+ * A saved find, after the owner's reference and asset board (15 Dec 2026): the percent off and the brand on the photo with
+ * the heart, then the name, what it is, the price and a bag button that opens the same quick add as other cards.
+ */
+function SavedCard({ product }: { product: Product }) {
+  const { pricing } = useStore();
+  const href = productHref(product.slug);
+  const off = discountPercent(product, pricing.festive);
+  const brand = brandOf(product);
+  const logo = brandLogos[brand];
+  const gender = product.tags.includes("men") === product.tags.includes("women") ? "" : product.tags.includes("men") ? "Men's " : "Women's ";
+  return (
+    <article className="card saved-card" data-category={product.category}>
+      <div className="card-photo">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
+          <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 63.99rem) 46vw, 30vw" />
+        </Link>
+        {off > 0 && <span className="saved-off" aria-hidden="true">{off}% off</span>}
+        <Favorite product={product} />
+        <span className="saved-brand" aria-hidden="true">
+          {logo ? <Image src={`/brands/${logo[0]}.svg`} alt="" width={Math.round(logo[1] * 22)} height={22} unoptimized /> : brand}
+        </span>
+      </div>
+      <div className="card-body">
+        <h3 className="card-name"><Link href={href}>{product.name}</Link></h3>
+        <p className="saved-type">{gender}{gender ? categoryLabel(product.category).toLowerCase() : categoryLabel(product.category)}</p>
+        <div className="saved-row"><Price product={product} badge /><QuickShop items={[product]} bag /></div>
+      </div>
+    </article>
+  );
+}
+
 /** Quick add: the + on a card photo opens one product's purchase form, or a two-piece outfit with a size for each. */
-export function QuickShop({ items }: { items: Product[] }) {
+export function QuickShop({ items, bag = false }: { items: Product[]; bag?: boolean }) {
   const [open, setOpen] = useState(false);
   const single = items.length === 1 ? items[0] : undefined;
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="icon-button quick-add" aria-label={`Quick add: ${items.map(({ name }) => name).join(" and ")}`}>
-        <Plus size={20} strokeWidth={2.25} aria-hidden="true" />
+      <Dialog.Trigger className={bag ? "icon-button saved-bag" : "icon-button quick-add"} aria-label={`Quick add: ${items.map(({ name }) => name).join(" and ")}`}>
+        {bag ? <ShoppingBag size={20} strokeWidth={1.75} aria-hidden="true" /> : <Plus size={20} strokeWidth={2.25} aria-hidden="true" />}
       </Dialog.Trigger>
       <StorefrontPortal>
         <Dialog.Overlay className="panel-overlay" />
@@ -192,19 +230,49 @@ export function SizeField({ product, value, onChange, missing }: { product: Prod
   );
 }
 
-export function SavedProducts({ emptyArt }: { emptyArt?: ReactNode }) {
-  const { favorites, ready } = useStore();
-  const saved = products.filter(({ slug }) => favorites.includes(slug));
-  if (!ready) return <p role="status" className="muted">Loading your saved finds…</p>;
+/**
+ * Saved finds, newest save last as saved. With `shared` (from /saved?items=…) it shows that list instead, read-only apart
+ * from each card's own heart. Share sends a link to the current list; Clear all asks for a second tap.
+ */
+export function SavedProducts({ emptyArt, shared }: { emptyArt?: ReactNode; shared?: string[] }) {
+  const { favorites, ready, clearFavorites } = useStore();
+  const [confirming, setConfirming] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const saved = (shared ?? favorites).flatMap((slug) => products.filter((product) => product.slug === slug));
+  if (!ready && !shared) return <p role="status" className="muted">Loading your saved finds…</p>;
   if (!saved.length) return (
     <div className="empty-state">
       {emptyArt ?? <Heart className="empty-icon" size={56} strokeWidth={1.6} aria-hidden="true" />}
-      <h2>Save the finds you love.</h2>
-      <p>Tap the heart on any product to keep it here. Saved finds stay in this browser only.</p>
+      <h2>{shared ? "This shared list is empty." : "Save the finds you love."}</h2>
+      <p>{shared ? "The link may be out of date. Browse the store instead." : "Tap the heart on any product to keep it here. Saved finds stay in this browser only."}</p>
       <Link className="button button-primary" href="/shop">Explore products</Link>
     </div>
   );
-  return <div className="card-grid">{saved.map((product) => <ProductCard key={product.slug} product={product} />)}</div>;
+
+  async function share() {
+    const url = `${location.origin}/saved?items=${saved.map(({ slug }) => slug).join(",")}`;
+    try {
+      if (navigator.share) await navigator.share({ title: "My POPDROPS saved finds", url });
+      else { await navigator.clipboard.writeText(url); setCopied(true); window.setTimeout(() => setCopied(false), 2500); }
+    } catch { /* the share sheet was dismissed */ }
+  }
+
+  return (
+    <>
+      <div className="saved-bar">
+        <p className="saved-count"><Bookmark size={16} aria-hidden="true" />{shared ? "Shared list" : "All saved"} <span className="num">({saved.length})</span></p>
+        {!shared && <div className="saved-actions">
+          <button type="button" className="saved-action" onClick={share}><Share2 size={17} aria-hidden="true" />{copied ? "Link copied" : "Share list"}</button>
+          <button type="button" className="saved-action" data-confirming={confirming} onBlur={() => setConfirming(false)}
+            onClick={() => { if (confirming) { clearFavorites(); setConfirming(false); } else setConfirming(true); }}>
+            <Trash2 size={17} aria-hidden="true" />{confirming ? `Remove all ${saved.length}?` : "Clear all"}
+          </button>
+        </div>}
+        <p className="sr-only" role="status">{copied ? "Link to your saved finds copied." : ""}</p>
+      </div>
+      <div className="card-grid saved-grid">{saved.map((product) => <SavedCard key={product.slug} product={product} />)}</div>
+    </>
+  );
 }
 
 export function QuantityStepper({ quantity, onChange, item }: { quantity: number; onChange: (next: number) => void; item: string }) {

@@ -31,6 +31,7 @@ type Store = Saved & {
   addMany: (items: BagItem[], from?: Element | null) => boolean;
   setQty: (slug: string, variant: string, qty: number, colour?: string) => void;
   toggleFavorite: (slug: string) => void;
+  clearFavorites: () => void;
   /** The visitor's country, from the pd_country cookie the proxy sets or the footer selector. */
   market: Market;
   pricing: Pricing;
@@ -199,9 +200,14 @@ export function StoreProvider({ children, country, rates, countries, festive, en
     announce(selected ? "Removed from saved finds." : "Added to saved finds.");
   }
 
+  function clearFavorites() {
+    persist({ ...snapshot(), favorites: [] });
+    announce("Saved finds cleared.");
+  }
+
   return (
     <Context.Provider value={{
-      ...saved, ready, bagRevision, bagOpen: bagPanel.open, added: bagPanel.added, add, addMany, setQty, toggleFavorite,
+      ...saved, ready, bagRevision, bagOpen: bagPanel.open, added: bagPanel.added, add, addMany, setQty, toggleFavorite, clearFavorites,
       openBag: () => setBagPanel({ open: true, added: [] }),
       closeBag: () => setBagPanel({ open: false, added: [] }),
       market, pricing: pricingFor(market, rates, festive), countries,

@@ -668,7 +668,8 @@ export const moodEdits: readonly MoodEdit[] = [
 ];
 
 /** Round-robin through the aisles in store order, so the first few of a mixed list show different kinds of product. */
-function byAisleTurns(items: Product[]) {
+/** Products taken in turns across the aisles, so a short row shows the whole store. */
+export function byAisleTurns(items: Product[]) {
   const lanes = categories.map(({ slug }) => items.filter((product) => product.category === slug));
   return Array.from({ length: Math.max(0, ...lanes.map((lane) => lane.length)) }, (_, i) => lanes.flatMap((lane) => lane[i] ?? []))
     .flat();

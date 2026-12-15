@@ -631,8 +631,8 @@
 .editorial-cover-copy { position: relative; z-index: 2; display: grid; justify-items: start; gap: var(--space-xs); padding-block: clamp(1.5rem, 4vw, 4rem); }
 .editorial-cover h1 { font-size: clamp(2.8rem, 6.6vw, 7rem); letter-spacing: -.075em; line-height: .93; max-width: 14ch; }
 .editorial-cover[data-has-art="true"] .page-count { color: rgb(255 255 255 / .9); }
-.about-cover[data-has-art="true"], .missing-cover[data-has-art="true"] { min-height: clamp(21rem, 41vw, 41rem); }
-.about-cover h1, .missing-cover h1 { max-width: 11ch; }
+.missing-cover[data-has-art="true"] { min-height: clamp(21rem, 41vw, 41rem); }
+.missing-cover h1 { max-width: 11ch; }
 .missing-cover .hero-actions { margin-top: var(--space-md); }
 .breadcrumb { margin-bottom: var(--space-sm); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; font-size: var(--text-sm); color: var(--color-muted); }
@@ -1062,25 +1062,25 @@
 @media (prefers-reduced-motion: reduce) { .edit-aisle { transition: none; } }
 /* Catalog cards: square photos on one warm ground. Apparel and sneakers fill the square from the top of the shot; watches,
    figures and glasses (all shot on white) sit whole, their white multiplied into the ground. */
-.catalog .card-top, .catalog .card-colour { display: none; }
-.catalog .card-photo { aspect-ratio: 1 / 1; border-radius: 16px; background: #F1EEE9; }
-.catalog .card-photo .product-thumbnail img, .catalog .card-photo-alt { object-position: 50% 30%; }
-.catalog .card:is([data-category="watches"], [data-category="figures"], [data-category="glasses"]) .product-thumbnail img { padding: 8%; object-fit: contain; mix-blend-mode: multiply; }
-.catalog .card-body { gap: 0.4rem; padding-inline: 0.25rem; }
-.catalog .card-name { font-size: 1.0625rem; font-weight: 400; }
-.catalog .card-body .price { font-size: 1.0625rem; }
-.catalog .card-body .price-retail { font-size: 0.9375rem; }
-.catalog .card-body .price { align-items: center; }
-.catalog .card-body .price-ours { color: var(--color-ink); font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.01em; }
-.catalog .card-body .price-off { margin-left: auto; padding: 4px 10px; border-radius: 999px; font-size: 0.875rem; }
-.catalog .price-off-sign { display: inline; }
-.catalog .price-off-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:is(.catalog, .about, .saved) .card-top, .catalog .card-colour { display: none; }
+:is(.catalog, .about, .saved) .card-photo { aspect-ratio: 1 / 1; border-radius: 16px; background: #F1EEE9; }
+:is(.catalog, .about, .saved) .card-photo .product-thumbnail img, :is(.catalog, .about, .saved) .card-photo-alt { object-position: 50% 30%; }
+:is(.catalog, .about, .saved) .card:is([data-category="watches"], [data-category="figures"], [data-category="glasses"]) .product-thumbnail img { padding: 8%; object-fit: contain; mix-blend-mode: multiply; }
+:is(.catalog, .about, .saved) .card-body { gap: 0.4rem; padding-inline: 0.25rem; }
+:is(.catalog, .about, .saved) .card-name { font-size: 1.0625rem; font-weight: 400; }
+:is(.catalog, .about, .saved) .card-body .price { font-size: 1.0625rem; }
+:is(.catalog, .about, .saved) .card-body .price-retail { font-size: 0.9375rem; }
+:is(.catalog, .about, .saved) .card-body .price { align-items: center; }
+:is(.catalog, .about, .saved) .card-body .price-ours { color: var(--color-ink); font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.01em; }
+:is(.catalog, .about, .saved) .card-body .price-off { margin-left: auto; padding: 4px 10px; border-radius: 999px; font-size: 0.875rem; }
+:is(.catalog, .about, .saved) .price-off-sign { display: inline; }
+:is(.catalog, .about, .saved) .price-off-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The festival note as one quiet line of red text, not a second pill. */
-.catalog .card-body .price-festive { flex-basis: 100%; padding: 0; background: none; color: #B3121F; font-size: 0.8125rem; }
+:is(.catalog, .about, .saved) .card-body .price-festive { flex-basis: 100%; padding: 0; background: none; color: #B3121F; font-size: 0.8125rem; }
 /* Quick add stays a keystroke or tap away; with a mouse it shows on hover so the photo reads clean. */
 @media (hover: hover) and (pointer: fine) {
-  .catalog .quick-add { opacity: 0; transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
-  .catalog .card:is(:hover, :focus-within) .quick-add { opacity: 1; }
+  :is(.catalog, .about) .quick-add { opacity: 0; transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+  :is(.catalog, .about) .card:is(:hover, :focus-within) .quick-add { opacity: 1; }
 }
 .pdp-photo { border-radius: var(--radius-card); }
 .pdp-step { position: absolute; z-index: var(--z-raised); top: 50%; translate: 0 -50%; background: rgb(245 243 238 / 0.9); }
@@ -1185,12 +1185,12 @@
   .sort-label::after { content: none; }
   .sort-select select { position: absolute; inset: 0; width: 100%; opacity: 0; }
   .sort-select:has(select:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 8px; }
-  .catalog .card-body .price { gap: 0.25rem 0.3rem; font-size: 0.9375rem; }
-  .catalog .card-body .price-retail { font-size: 0.75rem; }
-  .catalog .card-body .price-ours { font-size: 1rem; }
+  :is(.catalog, .about, .saved) .card-body .price { gap: 0.25rem 0.3rem; font-size: 0.9375rem; }
+  :is(.catalog, .about, .saved) .card-body .price-retail { font-size: 0.75rem; }
+  :is(.catalog, .about, .saved) .card-body .price-ours { font-size: 1rem; }
   /* Narrow cards: the badge follows the prices, and wraps under them when a long price leaves no room. */
-  .catalog .card-body .price-off { margin-left: 0; padding: 2px 6px; font-size: 0.6875rem; }
-  .catalog .card-name { font-size: 0.9375rem; }
+  :is(.catalog, .about, .saved) .card-body .price-off { margin-left: 0; padding: 2px 6px; font-size: 0.6875rem; }
+  :is(.catalog, .about, .saved) .card-name { font-size: 0.9375rem; }
   .collection-banner { margin: 0 12px 12px 0; box-shadow: 12px 12px 0 #EAE5DD; }
   .aisle-tiles { grid-auto-columns: minmax(0, 1fr); gap: var(--space-xs); }
   /* Six aisle tiles don't fit a phone row: keep each 4.6rem wide and let the row scroll sideways on its own. */
@@ -1287,3 +1287,159 @@
   .xmas-clock b { font-size: 1.625rem; }
   .xmas-cta { width: 100%; min-height: 3.5rem; }
 }
+
+
+/* ---------- About ---------- */
+/* /about (components/about-page.tsx), after the owner's reference (public/graphics/image copy 10.png, 15 Dec 2026): the promise
+   over a stone flat-lay, four promises, the aisles, the brands, why POPDROPS, trending products and a new-drops band. */
+.about { padding-bottom: 1px; background: #FAF8F5; }
+.about-eyebrow { margin: 0; color: var(--color-ink); font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.about-hero { position: relative; isolation: isolate; overflow: hidden; background: #ECE6DE; }
+.about-hero-grid { display: grid; align-items: center; min-height: clamp(26rem, 36vw, 34rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.about-hero-copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.1rem; max-width: min(100%, 31rem); }
+.about-hero h1 { max-width: 12ch; font: 700 clamp(2.5rem, 1.4rem + 3.4vw, 4.25rem)/1 var(--font-body); letter-spacing: -0.045em; }
+.about-hero-copy > p:not(.about-eyebrow) { color: var(--color-muted); font-size: clamp(1rem, 0.9rem + 0.35vw, 1.1875rem); line-height: 1.5; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.about-actions .button { min-height: 52px; padding-inline: 1.5rem; font-weight: 600; }
+/* The photo fills the right of the band and fades into the stone on its left edge. */
+.about-hero-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 58%; background: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+.about-hero-art .graphic-art { object-position: 60% 50%; }
+.about-badge { position: absolute; top: clamp(1rem, 3vw, 2rem); right: clamp(1rem, 3vw, 2.5rem); display: grid; place-content: center; gap: 0.15rem; width: clamp(6rem, 9vw, 7.75rem); aspect-ratio: 1; margin: 0;
+  border-radius: 50%; background: #1C1A17; box-shadow: inset 0 0 0 5px #1C1A17, inset 0 0 0 6.5px rgb(255 255 255 / 0.8); color: #FFFFFF; text-align: center; line-height: 1; }
+.about-badge span { font-size: 0.6875rem; font-weight: 600; }
+.about-badge span:first-child { font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.about-badge strong { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.03em; }
+.about-promises { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; padding: 1rem 0; border-radius: 18px; background: #FFFFFF; box-shadow: 0 10px 30px rgb(28 26 23 / 0.05); list-style: none; }
+.about-promises li { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.5rem 1.25rem; }
+.about-promises li + li { border-left: 1px solid var(--color-rule); }
+.about-promises svg { flex: none; }
+.about-promises span { display: grid; gap: 0.15rem; color: var(--color-muted); font-size: 0.875rem; line-height: 1.35; }
+.about-promises strong { color: var(--color-ink); font-size: 1rem; font-weight: 600; }
+.about-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.about-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+:is(.about-head, .about-brands, .about-why) h2 { margin-top: 0.5rem; font: 700 clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem)/1.1 var(--font-body); letter-spacing: -0.035em; }
+.about-more { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.about-more:hover { text-decoration: underline; }
+.about-aisle-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.625rem, 1.2vw, 1rem); margin: 0; padding: 0; list-style: none; }
+.about-aisle-row a { display: grid; justify-items: center; gap: 0.75rem; padding: 1rem 0.75rem; border-radius: 16px; background: #F0EDE7; font-weight: 600; text-align: center; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.about-aisle-row a:hover { background: #E8E3DB; }
+.about-aisle-art { position: relative; width: 100%; height: clamp(5rem, 8vw, 7rem); }
+.about-aisle-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.about-brands { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); align-items: center; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.about-brands > div > p:not(.about-eyebrow) { margin-top: 0.75rem; color: var(--color-muted); }
+.about-logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.about-logo-grid a { display: grid; place-items: center; height: 5.5rem; padding-inline: 0.5rem; border: 1px solid #E8E2D9; border-radius: 16px; background: #FFFFFF; text-decoration: none; transition: border-color var(--dur-short) var(--ease-out); }
+.about-logo-grid a:hover { border-color: var(--color-ink); }
+.about-logo-grid img { width: auto; max-width: 85%; filter: brightness(0); }
+.about-logo-more { font-weight: 700; line-height: 1.25; text-align: center; }
+.about-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: 2rem; margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 20px; background: #F0EDE7; scroll-margin-top: calc(var(--header-height) + 1rem); }
+.about-why-title { padding-right: 2rem; border-right: 1px solid #DDD6CC; }
+.about-why-title p { margin-top: 0.5rem; color: var(--color-muted); }
+.about-why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.about-why li { display: grid; align-content: start; gap: 0.35rem; color: var(--color-muted); font-size: 0.9375rem; line-height: 1.45; }
+.about-why li svg { margin-bottom: 0.4rem; color: var(--color-ink); }
+.about-why li strong { color: var(--color-ink); font-size: 1rem; font-weight: 700; }
+.about-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.about-tabs button { min-height: 40px; padding: 0 1rem; border: 1px solid #DDD6CC; border-radius: 999px; background: #FFFFFF; color: var(--color-ink); font: 500 0.875rem/1 var(--font-body); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.about-tabs button:hover { border-color: var(--color-ink); }
+.about-tabs button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #FFFFFF; }
+.about .about-trending { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.about-drops { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(15rem, 22vw, 18rem); margin-block: clamp(3rem, 6vw, 4.5rem); overflow: hidden; border-radius: 20px; background: #26301F; color: #FFFFFF; }
+.about-drops-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 60%; background: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
+.about-drops-copy { display: grid; justify-items: start; gap: 0.75rem; max-width: 34rem; padding: clamp(1.5rem, 4vw, 3rem); }
+.about-drops .about-eyebrow { color: #D9D4CB; }
+.about-drops h2 { font: 700 clamp(2rem, 1.3rem + 2.4vw, 3.25rem)/1 var(--font-body); letter-spacing: -0.04em; }
+.about-drops-copy > p:not(.about-eyebrow) { color: #E6E1D8; }
+.about-drops .button { min-height: 48px; margin-top: 0.5rem; }
+@media (max-width: 63.99rem) {
+  /* Tablets and phones: the photo on top with the badge on it, the copy under it. */
+  .about-hero { display: flex; flex-direction: column; }
+  .about-hero-art { position: relative; inset: auto; order: -1; width: 100%; aspect-ratio: 16 / 9; -webkit-mask-image: none; mask-image: none; }
+  .about-hero-grid { min-height: 0; padding-block: 1.75rem 2.25rem; }
+  .about-promises { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.25rem; }
+  .about-promises li { justify-content: flex-start; }
+  .about-promises li:nth-child(3) { border-left: 0; }
+  .about-brands { grid-template-columns: minmax(0, 1fr); }
+  .about-why { grid-template-columns: minmax(0, 1fr); }
+  .about-why-title { padding: 0; border: 0; }
+  .about-why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about .about-trending { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-drops { align-items: end; }
+  .about-drops-art { width: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%); mask-image: linear-gradient(to bottom, #000 30%, transparent 85%); }
+  .about-drops-copy { padding-top: 9rem; }
+}
+/* Phones: aisles and trending products in rows that scroll sideways; logos three across. */
+@media (max-width: 47.99rem) {
+  .about-promises li { gap: 0.6rem; padding: 0.5rem 0.75rem; }
+  .about-promises svg { width: 24px; height: 24px; }
+  .about-promises strong { font-size: 0.875rem; }
+  .about-promises span { font-size: 0.75rem; }
+  :is(.about-aisle-row, .about .about-trending) { grid-template-columns: none; grid-auto-flow: column; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; }
+  :is(.about-aisle-row, .about .about-trending)::-webkit-scrollbar { display: none; }
+  .about-aisle-row { grid-auto-columns: 7.5rem; }
+  .about .about-trending { grid-auto-columns: 44vw; }
+  :is(.about-aisle-row, .about .about-trending) > * { scroll-snap-align: start; }
+  .about-tabs { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .about-tabs::-webkit-scrollbar { display: none; }
+  .about-tabs button { flex: none; }
+  .about-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-logo-grid a { height: 4.5rem; }
+  .about-head .about-more { font-size: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .about-aisle-row a, .about-logo-grid a, .about-tabs button { transition: none; } }
+
+
+/* ---------- Saved finds ---------- */
+/* /saved, after the owner's reference (public/graphics/image copy 11.png) and asset pack (POPDROPS_Saved_Finds_Assets, 15 Dec
+   2026): the title with an orange heart, a count pill, Share list and Clear all, three saved cards across, then the promises. */
+.saved { padding-bottom: clamp(3rem, 6vw, 5rem); background: #FAF8F5; }
+.saved-head { padding-block: clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.saved-head h1 { display: flex; align-items: center; gap: 0.6rem; max-width: none; margin-top: clamp(1rem, 3vw, 2rem); font: 700 clamp(2.5rem, 1.6rem + 3vw, 4rem)/1 var(--font-body); letter-spacing: -0.045em; }
+.saved-heart { flex: none; width: 0.7em; height: 0.7em; color: var(--color-accent); }
+.saved-head > p { margin-top: 0.75rem; color: var(--color-muted); font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); }
+.saved-body { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+.saved-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.saved-count { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin: 0; padding: 0 1.25rem; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-weight: 600; }
+.saved-actions { display: flex; gap: 0.75rem; }
+.saved-action { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.25rem; border: 1px solid #DDD6CC; border-radius: 999px; background: #FFFFFF; color: var(--color-ink); font: 600 0.9375rem/1 var(--font-body);
+  cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.saved-action:hover { border-color: var(--color-ink); }
+/* The second tap clears: the button turns red to say so. */
+.saved-action[data-confirming="true"] { border-color: #B3121F; color: #B3121F; }
+.saved .saved-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.saved .save-pin { background: #FFFFFF; box-shadow: 0 2px 8px rgb(16 16 16 / 0.1); }
+/* The saved card, after the owner's asset board: the percent off and the brand on the photo, what it is under the name, an
+   orange price and a black bag button. White on #C2410C is 5.2:1; the #B33C0C price 6:1. */
+.saved-off { position: absolute; z-index: var(--z-raised); top: 0.75rem; left: 0.75rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.saved-brand { position: absolute; z-index: var(--z-raised); left: 0.75rem; bottom: 0.75rem; display: grid; place-items: center; min-width: 3.5rem; height: 2.75rem; padding: 0 0.75rem; border-radius: 12px; background: #FFFFFF; box-shadow: 0 2px 10px rgb(16 16 16 / 0.08); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+/* A brand without a logo file shows its name, cut short if it runs long. */
+.saved-brand { display: block; max-width: 65%; overflow: hidden; line-height: 2.75rem; text-overflow: ellipsis; white-space: nowrap; }
+.saved-brand img { display: block; width: auto; max-width: 5.5rem; height: 20px; margin-block: calc((2.75rem - 20px) / 2); object-fit: contain; }
+.saved-card .card-name { font-size: 1.0625rem; font-weight: 600; }
+.saved-type { color: var(--color-muted); font-size: 0.875rem; }
+.saved-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.35rem; }
+.saved-row .price { flex: 1; }
+.saved .saved-card .price-ours { color: var(--color-accent-text); font-size: 1.375rem; }
+.saved .saved-row .price-off { margin-left: 0; }
+.saved-bag { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--color-ink); color: #FFFFFF; }
+.saved-bag:hover { background: var(--color-ink-2); }
+.saved .save-pin[aria-pressed="true"] { color: var(--color-accent); }
+.saved .about-promises { margin-top: clamp(1rem, 2.5vw, 2rem); }
+.saved .about-promises svg { color: var(--color-accent); }
+@media (max-width: 63.99rem) { .saved .saved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 47.99rem) {
+  .saved-actions { flex: 1 1 100%; }
+  .saved-action { flex: 1; justify-content: center; padding-inline: 0.75rem; }
+  .saved-off { top: 0.5rem; left: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.625rem; }
+  .saved-brand { left: 0.5rem; bottom: 0.5rem; min-width: 2.75rem; height: 2.25rem; padding: 0 0.5rem; border-radius: 10px; font-size: 0.625rem; }
+  .saved-brand { max-width: 62%; line-height: 2.25rem; }
+  .saved-brand img { max-width: 3.75rem; height: 16px; margin-block: calc((2.25rem - 16px) / 2); }
+  .saved-card .card-name { font-size: 0.9375rem; }
+  .saved-type { font-size: 0.8125rem; }
+  .saved .saved-card .price-ours { font-size: 1.0625rem; }
+  .saved-row { align-items: flex-end; gap: 0.5rem; }
+  .saved-bag { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .saved-action { transition: none; } }
