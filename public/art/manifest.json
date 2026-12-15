@@ -86,33 +86,6 @@
     "date": "2026-12-08"
   },
   {
-    "id": "G02",
-    "file": "pop-tag-poster.webp",
-    "width": 1024,
-    "height": 1024,
-    "bytes": 89594,
-    "method": "generated",
-    "tool": "OpenAI ImageGen (built-in, model version unavailable), Pillow 12.2.0",
-    "prompt": "A single abstract sculptural chrome retail hangtag, rounded rectangular metal plate with one circular punched hole, a bold embossed four-point star and a small acid-lime enamel inset, floating in an elegant orbital composition, polished yet lightly brushed aluminum, soft studio reflections, no text, isolated on transparent background, three-quarter perspective, luxury object render. Square centered composition with substantial even margin. Tag width to height 1.35:1.8, slim beveled plate, circular punched hole near top, a small four-point star embossed below the hole and a small circular lime enamel disc near the lower right. A single fine silver orbit ring spans 2.5 times the tag width, with an elegant lightly tilted oval silhouette. Straight-on camera with approximately 40-degree field of view. Tilt tag about minus 10 degrees on X, plus 23 degrees on Y and minus 10 degrees on Z. Actual transparent background including through the punched hole, no floor shadow and no backdrop.\n\npremium independent fashion editorial, tactile materials, carefully controlled studio shadows, muted warm-white and charcoal palette with a restrained acid-lime #D5FA38 accent, fashion magazine art direction, realistic lighting, deliberate negative space, sophisticated composition, no embedded typography, no watermark, no fake brand marks, no extra objects, no distracting gradients.\n\nAvoid: generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
-    "negativePrompt": "generic ecommerce banner, plastic stock photo, cartoon, cyberpunk, excessive neon, random logo, distorted lettering, malformed anatomy, warped product construction, inaccurate product colorway, overprocessed HDR, fake discount labels, heavy bokeh, illegible details.",
-    "sources": [
-      {
-        "what": "Generated transparent chrome tag, embossed star, lime inset and orbit ring",
-        "source": "OpenAI ImageGen",
-        "license": "OpenAI Terms of Use (Output ownership, subject to applicable terms)",
-        "terms": "https://openai.com/policies/row-terms-of-use/"
-      }
-    ],
-    "focal": {
-      "x": 50,
-      "y": 50
-    },
-    "decorative": true,
-    "alt": "",
-    "approved": false,
-    "date": "2026-12-08"
-  },
-  {
     "id": "G03",
     "file": "category-fashion.webp",
     "width": 1200,
@@ -416,24 +389,6 @@
   },
   {
     "id": "G11",
-    "file": "empty-bag.svg",
-    "width": 128,
-    "height": 128,
-    "bytes": 521,
-    "method": "vector",
-    "tool": "Hand-authored SVG 1.1",
-    "sources": [],
-    "focal": {
-      "x": 50,
-      "y": 50
-    },
-    "decorative": true,
-    "alt": "",
-    "approved": false,
-    "date": "2026-12-08"
-  },
-  {
-    "id": "G11",
     "file": "empty-saved.svg",
     "width": 128,
     "height": 128,
@@ -628,31 +583,6 @@
     "decorative": false,
     "alt": "The Medicom MAFEX Spider-Man Classic Costume figure in a crouching pose",
     "approved": false,
-    "date": "2026-12-14"
-  },
-  {
-    "id": "F01",
-    "file": "festival-santa.webp",
-    "width": 1774,
-    "height": 887,
-    "bytes": 315414,
-    "method": "supplied",
-    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, no other change)",
-    "prompt": "No generation by us. The owner supplied 'Cheerful Santa Sleigh Celebration.png' on 14 Dec 2026 for the Christmas band; converted to WebP at its original size and proportions.",
-    "sources": [
-      {
-        "what": "Christmas illustration supplied by the owner",
-        "source": "D:/Cheerful Santa Sleigh Celebration.png",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 62,
-      "y": 50
-    },
-    "decorative": false,
-    "alt": "Santa waving from a red sleigh piled with presents",
-    "approved": true,
     "date": "2026-12-14"
   },
   {
