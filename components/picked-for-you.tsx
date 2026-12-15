@@ -5,7 +5,7 @@ import { useEffect, useId, useSyncExternalStore } from "react";
 import { categoryLabel, pickForYou, productHref, productImage } from "@/lib/catalog";
 import { readSeen, rememberSeen } from "@/lib/interests";
 import { formatPrice, productPrice } from "@/lib/markets";
-import { ProductCard } from "./product-card";
+import { Favorite, ProductCard } from "./product-card";
 import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
 
@@ -19,7 +19,10 @@ export function useRecordView(slug: string) {
   }, [slug]);
 }
 
-/** Four products for an empty bag: like what this browser viewed and saved, or trending ones without history. */
+/**
+ * Four products for an empty bag: like what this browser viewed and saved, or trending ones without history. In the bag
+ * drawer they are small cards two across (photo with a save heart, name, aisle, price); on checkout, full product cards.
+ */
 export function PickedForYou({ layout, onNavigate }: { layout: "list" | "cards"; onNavigate?: () => void }) {
   const titleId = useId();
   const { favorites, pricing } = useStore();
@@ -29,17 +32,22 @@ export function PickedForYou({ layout, onNavigate }: { layout: "list" | "cards";
 
   return (
     <section className="picks" data-layout={layout} aria-labelledby={titleId}>
-      <Heading id={titleId} className="picks-title">{personal ? "Picked for you" : "Trending now"}</Heading>
+      <div className="picks-head">
+        <Heading id={titleId} className="picks-title">{personal ? "Picked for you" : "Trending now"}</Heading>
+        {layout === "list" && <Link className="picks-more" href="/shop" onClick={onNavigate}>See more</Link>}
+      </div>
       {personal && <p className="picks-note">Based on what you viewed and saved.</p>}
       {layout === "cards"
         ? <div className="card-grid">{items.map((item) => <ProductCard key={item.slug} product={item} />)}</div>
-        : <ul className="search-results" role="list">
-          {items.map((item) => <li key={item.slug}>
+        : <ul className="picks-grid" role="list">
+          {items.map((item) => <li key={item.slug} className="pick" data-category={item.category}>
             <Link href={productHref(item.slug)} onClick={onNavigate}>
-              <ProductThumbnail src={productImage(item.slug)} width={56} height={56} unoptimized={Boolean(item.photo)} />
-              <span>{item.name}<small>{categoryLabel(item.category)}</small></span>
+              <span className="pick-photo"><ProductThumbnail src={productImage(item.slug)} width={300} height={375} sizes="(max-width: 30rem) 45vw, 13rem" unoptimized={Boolean(item.photo)} /></span>
+              <span className="pick-name">{item.name}</span>
+              <small>{categoryLabel(item.category)}</small>
               <strong className="num">{formatPrice(productPrice(item, pricing), pricing)}</strong>
             </Link>
+            <Favorite product={item} />
           </li>)}
         </ul>}
     </section>

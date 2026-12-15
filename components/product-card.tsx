@@ -47,7 +47,7 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
     <p className="price" data-size={size}>
       <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(productPrice(product, pricing), pricing)}</strong>
       {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
-      {off > 0 && badge && <span className="price-off">{off}% off</span>}
+      {off > 0 && badge && <span className="price-off"><span className="price-off-sign" aria-hidden="true">-</span>{off}%<span className="price-off-word"> off</span></span>}
       {festive && <span className="price-festive">{festival.tag}</span>}
     </p>
   );
@@ -82,7 +82,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
   const colour = product.colourways?.[0]?.label;
   return (
-    <article className="card" data-in-bag={inBag}>
+    <article className="card" data-in-bag={inBag} data-category={product.category}>
       <p className="card-top" aria-hidden="true"><span className="card-index num" /></p>
       <div className="card-photo">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">

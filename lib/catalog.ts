@@ -569,6 +569,14 @@ const realProducts: Product[] = [
 export const shopProducts: Product[] = realProducts.flatMap((product) => productExtras[product.slug] ? [{ ...product, ...productExtras[product.slug] }] : []);
 export const products = shopProducts;
 export const shopCategories = categories.filter(({ slug }) => shopProducts.some((product) => product.category === slug));
+/** Each aisle's card art: one real product cut out (public/art/cat-*.webp, manifest C11–C18), with its pixel size. */
+export const aisleArt: Record<Category, { src: string; width: number; height: number }> = {
+  fashion: { src: "/art/cat-fashion.webp", width: 755, height: 874 },
+  sneakers: { src: "/art/cat-footwear.webp", width: 920, height: 368 },
+  watches: { src: "/art/cat-watches.webp", width: 499, height: 1149 },
+  figures: { src: "/art/cat-figures.webp", width: 916, height: 1084 },
+  glasses: { src: "/art/cat-glasses.webp", width: 920, height: 424 },
+};
 
 /** Whole-number percent off the compare-at price, or 0. */
 export const discountPercent = (product: Product, festive = false) => {

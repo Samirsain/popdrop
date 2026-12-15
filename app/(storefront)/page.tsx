@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
-import "@fontsource/anton/latin-400.css";
+import { ArrowRight, Plus, ShieldCheck, Sparkle, Tag, Truck } from "lucide-react";
 import { CategoryTiles } from "@/components/category-grid";
 import { FestivalBand } from "@/components/home/festival-band";
 import { NewArrivals, ShopByMood } from "@/components/home-sections";
@@ -32,23 +31,14 @@ function justDropped(count: number) {
   return mixed;
 }
 
-/** POP / DROPS set in Anton and stretched to one width, with an orange band cut through the letters. */
-function HeroWordmark() {
-  return (
-    <svg className="hero-wordmark" viewBox="0 0 1060 840" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <clipPath id="hero-word-shape">
-          <text x="0" y="392" textLength="1060" lengthAdjust="spacingAndGlyphs">POP</text>
-          <text x="0" y="834" textLength="1060" lengthAdjust="spacingAndGlyphs">DROPS</text>
-        </clipPath>
-      </defs>
-      <g clipPath="url(#hero-word-shape)" data-hero-mark>
-        <rect width="1060" height="840" fill="currentColor" />
-        <path d="M10 840 1060 126V256L200 840Z" className="hero-accent" data-hero-accent />
-      </g>
-    </svg>
-  );
-}
+// The hero's logo marquee: carried brands only, so every logo leads to real products. Each SVG in public/brands is named
+// after the brand's slug (sources.json); the aspect is its viewBox and the height evens out the marks' visual weight.
+const heroLogos = [["Nike", 24 / 8.401, 26], ["adidas", 24 / 15.07, 34], ["New Balance", 24 / 11.542, 30], ["Carhartt WIP", 148.744 / 22.68, 19], ["Casio", 298 / 56.4, 18]] as const;
+const heroBrands = heroLogos.flatMap(([name, aspect, height]) => {
+  const brand = brands.find((entry) => entry.name === name);
+  return brand ? [{ name, slug: brand.slug, height, width: Math.round(aspect * height) }] : [];
+});
+const heroBenefits = [[Tag, "30% under US retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"]] as const;
 
 export default function HomePage() {
   const featured = findProduct(featuredSlug);
@@ -66,36 +56,42 @@ export default function HomePage() {
     <div className="home-shop">
       <HeroMotion className="hero" aria-labelledby="hero-title">
         <div className="container hero-grid">
-          <div className="hero-stage">
-            <HeroWordmark />
-            {cutout && <Image className="hero-cutout" data-hero-photo data-parallax="7" src={cutout} alt="Two models in layered streetwear and New Balance 9060 sneakers"
-              width={880} height={1100} unoptimized loading="eager" fetchPriority="high" />}
-          </div>
           <div className="hero-copy">
-            <p className="kicker hero-kicker" data-hero-fade>Curated finds</p>
+            <p className="hero-badge" data-hero-fade><Sparkle size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />Curated finds</p>
             <h1 id="hero-title">
               <span className="hero-line" data-hero-line><span>Wear less.</span></span>
-              <span className="hero-line hero-line-accent" data-hero-line><span>Mean more.</span></span>
+              <span className="hero-line hero-line-accent" data-hero-line><span>Mean <span className="hero-more">more.<svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 20C64 10 150 6 236 8" /></svg></span></span></span>
             </h1>
             <p className="hero-sub" data-hero-fade>Fashion, sneakers, watches, glasses and action figures from brands you know, each 30% under its listed US retail price.</p>
-            <ul className="hero-index" role="list" data-hero-fade>
-              <li><span className="num">{products.length}</span> finds</li>
-              <li><span className="num">{brands.length}</span> brands</li>
-              <li>30% under US brand retail</li>
-              <li>{aisleList}</li>
-            </ul>
             <div className="hero-actions" data-hero-fade>
-              <Link className="button button-primary" href="/shop">Shop the collection <ArrowRight size={16} aria-hidden="true" /></Link>
-              <Link className="text-link" href="/collections/new">Shop new in</Link>
+              <Link className="button button-primary" href="/shop">Shop collection <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link className="button button-outline" href="/about">Our story</Link>
             </div>
-            {featured && (
-              <Link className="hero-feature" href={productHref(featured.slug)} data-hero-fade>
-                <span className="kicker">Featured in this look</span>
-                <span className="hero-feature-name">{featured.name}</span>
-                <span className="hero-feature-price"><Price product={featured} /><span aria-hidden="true">·</span> View product <Plus size={13} aria-hidden="true" /></span>
-              </Link>
-            )}
           </div>
+          <div className="hero-visual" data-hero-photo>
+            <Image src="/art/hero-duo.webp" alt="Two models in POPDROPS streetwear and grey running sneakers, sitting on concrete blocks in front of an orange arc"
+              width={1172} height={1003} sizes="(max-width: 63.99rem) 100vw, 56vw" priority />
+          </div>
+          <p className="hero-dots" aria-hidden="true"><i /><i /><i /></p>
+        </div>
+        <div className="container hero-proof">
+          <ul className="hero-benefits" role="list">
+            {heroBenefits.map(([Icon, label]) => <li key={label}><Icon size={26} strokeWidth={1.6} aria-hidden="true" />{label}</li>)}
+          </ul>
+          {/* Two copies of the row scroll as one loop; the second is hidden from assistive tech and the tab order. */}
+          <nav className="hero-brands" aria-label="Brands we carry">
+            <div className="hero-brands-track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} role="list" aria-hidden={copy ? true : undefined}>
+                  {heroBrands.map(({ name, slug, width, height }) => (
+                    <li key={slug}><Link href={`/shop?brand=${slug}`} tabIndex={copy ? -1 : undefined}>
+                      <Image src={`/brands/${slug}.svg`} alt={name} width={width} height={height} unoptimized style={{ "--h": `${height}px` } as React.CSSProperties} />
+                    </Link></li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </nav>
         </div>
       </HeroMotion>
 

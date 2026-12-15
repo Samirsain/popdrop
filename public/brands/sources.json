@@ -1,0 +1,11 @@
+[
+  { "file": "nike.svg", "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nike.svg", "license": "Simple Icons (CC0-1.0 for the SVG); the mark is a Nike, Inc. trademark", "edit": "viewBox cropped to the mark" },
+  { "file": "adidas.svg", "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/adidas.svg", "license": "Simple Icons (CC0-1.0 for the SVG); the mark is an adidas AG trademark", "edit": "viewBox cropped to the mark" },
+  { "file": "new-balance.svg", "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/newbalance.svg", "license": "Simple Icons (CC0-1.0 for the SVG); the mark is a New Balance trademark", "edit": "viewBox cropped to the mark" },
+  { "file": "carhartt-wip.svg", "source": "https://commons.wikimedia.org/wiki/File:Carhartt_(logo).svg", "license": "Public domain on Wikimedia Commons; the wordmark is a Carhartt, Inc. trademark", "edit": "metadata removed" },
+  { "file": "casio.svg", "source": "https://commons.wikimedia.org/wiki/File:Casio_logo.svg", "license": "Public domain on Wikimedia Commons; the wordmark is a Casio Computer Co. trademark", "edit": "metadata removed" },
+  { "file": "fossil.svg", "source": "https://commons.wikimedia.org/wiki/File:Fossil_Group_logo.svg", "license": "Public domain on Wikimedia Commons; the wordmark is a Fossil Group trademark", "edit": "comments and metadata removed" },
+  { "file": "swatch.svg", "source": "https://commons.wikimedia.org/wiki/File:Swatch_Logo.svg", "license": "Public domain on Wikimedia Commons; the wordmark is a Swatch AG trademark", "edit": "metadata removed, viewBox added from its width and height" },
+  { "file": "bandai.svg", "source": "https://commons.wikimedia.org/wiki/File:Logo_Bandai.svg", "license": "Public domain on Wikimedia Commons; the mark is a Bandai trademark", "edit": "none" },
+  { "file": "carhartt-wip-mark.svg", "source": "https://commons.wikimedia.org/wiki/File:Carhartt_logo.svg", "license": "Public domain on Wikimedia Commons; the C mark is a Carhartt, Inc. trademark", "edit": "metadata removed" }
+]

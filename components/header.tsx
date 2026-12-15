@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Check, Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { ArrowRight, Check, Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
 import { productHref, productImage, shopCategories } from "@/lib/catalog";
@@ -45,8 +45,8 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
     <div className="bag-empty">
       {emptyArt ?? <ShoppingBag className="empty-icon" size={56} strokeWidth={1.6} aria-hidden="true" />}
       <p className="bag-empty-title">Your bag is empty.</p>
-      <p className="muted">Everything here is 30% under the brand&apos;s own US price.</p>
-      <Link className="button button-primary" href="/shop" onClick={close}>Shop all products</Link>
+      <p className="bag-empty-note">Everything here is 30% under the brand&apos;s own US price.</p>
+      <Link className="button button-primary" href="/shop" onClick={close}>Shop all products <ArrowRight size={18} aria-hidden="true" /></Link>
       <PickedForYou layout="list" onNavigate={close} />
     </div>
   );
@@ -144,7 +144,10 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
               initial={reduced ? false : panel === "search" ? { opacity: .6, y: -12 } : { opacity: .7, x: panel === "menu" ? -24 : 24 }}
               animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: .26, ease: [.16, 1, .3, 1] }}>
               <div className="panel-heading">
-                <Dialog.Title ref={title} tabIndex={-1}>{panel === "bag" ? "Your bag" : panel === "search" ? "Search" : "Menu"}{panel === "bag" && added.length > 0 && <span className="sr-only">, items added</span>}</Dialog.Title>
+                <div className="panel-title">
+                  <Dialog.Title ref={title} tabIndex={-1}>{panel === "bag" ? "Your bag" : panel === "search" ? "Search POPDROPS" : "Menu"}{panel === "bag" && added.length > 0 && <span className="sr-only">, items added</span>}</Dialog.Title>
+                  {panel === "search" && <p className="panel-sub">Find products, brands and more</p>}
+                </div>
                 <Dialog.Close className="icon-button" aria-label="Close"><X size={22} aria-hidden="true" /></Dialog.Close>
               </div>
               {panel === "search" && <SearchPanel close={close} inputRef={searchInput} />}

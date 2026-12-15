@@ -60,7 +60,7 @@ export const graphics = {
   "art-grain": { file: "art/grain.svg", width: 256, height: 256, alt: "" },
   "art-asterisk": { file: "art/pop-asterisk.svg", width: 96, height: 96, alt: "" },
   "art-orbit": { file: "art/orbit-grid.svg", width: 640, height: 640, alt: "" },
-  "art-empty-bag": { file: "art/empty-bag.svg", width: 128, height: 128, alt: "" },
+  "art-empty-bag": { file: "art/empty-bag.webp", width: 720, height: 582, alt: "" },
   "art-empty-saved": { file: "art/empty-saved.svg", width: 128, height: 128, alt: "" },
 } as const;
 

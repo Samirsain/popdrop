@@ -679,5 +679,355 @@
     "alt": "Shady Rays Classic Timber sunglasses in a woodgrain frame",
     "approved": false,
     "date": "2026-12-14"
+  },
+  {
+    "id": "H01",
+    "file": "hero-duo.webp",
+    "width": 1172,
+    "height": 1003,
+    "bytes": 167630,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
+    "prompt": "No generation by us. The owner supplied the PNG on 15 Dec 2026 as the homepage hero; its background is already transparent. Trimmed to the art, no other change.",
+    "sources": [
+      {
+        "what": "Homepage hero image supplied by the owner",
+        "source": "public/graphics/Urban Duo with Orange Arc.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "Two models in POPDROPS streetwear and grey running sneakers, sitting on concrete blocks in front of an orange arc",
+    "approved": true,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "F02",
+    "file": "festival-sleigh.webp",
+    "width": 1400,
+    "height": 662,
+    "bytes": 189638,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
+    "prompt": "No generation by us. The owner's PNG (15 Dec 2026) split in two: this is the Santa, sleigh, trees and snow; the hanging branch is F03.",
+    "sources": [
+      {
+        "what": "Christmas illustration supplied by the owner",
+        "source": "public/graphics/Santa’s Festive Sleigh Scene.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": false,
+    "alt": "Santa waving from a red sleigh piled with presents, between two snowy pine trees",
+    "approved": true,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "F03",
+    "file": "festival-branch.webp",
+    "width": 528,
+    "height": 409,
+    "bytes": 79486,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
+    "prompt": "No generation by us. The pine branch, lights and bauble from the top right of the owner's PNG (15 Dec 2026), placed at the band's top edge.",
+    "sources": [
+      {
+        "what": "Christmas illustration supplied by the owner",
+        "source": "public/graphics/Santa’s Festive Sleigh Scene.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": true,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "B01",
+    "file": "empty-bag.webp",
+    "width": 720,
+    "height": 582,
+    "bytes": 56844,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
+    "prompt": "No generation by us. The owner's PNG (15 Dec 2026) for the empty bag drawer, trimmed and resized to 720px wide.",
+    "sources": [
+      {
+        "what": "Empty-bag illustration supplied by the owner",
+        "source": "public/graphics/Premium Shopping Bag on Orange Backdrop.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": true,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C10",
+    "file": "fashion-model.webp",
+    "width": 345,
+    "height": 576,
+    "bytes": 28108,
+    "method": "cutout",
+    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The model from the Fashion campaign photo, cropped head to hip and cut out, for the Fashion page head.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/art/category-fashion.webp (G-series campaign photo)",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C11",
+    "file": "cat-women.webp",
+    "width": 719,
+    "height": 926,
+    "bytes": 112794,
+    "method": "cutout",
+    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The SKIMS Teddy Boxy Zip-Up flat shot, background removed, for the Women category card.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/skims-teddy-boxy-zip-up-jacket/4x5/4.webp",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C12",
+    "file": "cat-men.webp",
+    "width": 796,
+    "height": 880,
+    "bytes": 31270,
+    "method": "cutout",
+    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The adidas Arsenal SPZL track top flat shot, background removed, for the Men category card.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/adidas-arsenal-spzl-f-c-track-top/4x5/5.webp",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C13",
+    "file": "cat-fashion.webp",
+    "width": 755,
+    "height": 874,
+    "bytes": 20206,
+    "method": "cutout",
+    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The Kith Tilden Polo on its hanger, background removed, for the Fashion category card.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/kith-tilden-polo/4x5/1.webp",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C14",
+    "file": "cat-new.webp",
+    "width": 752,
+    "height": 914,
+    "bytes": 22844,
+    "method": "cutout",
+    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The Stüssy 8 Ball Hoodie, the newest arrival, background removed, for the New In category card.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "public/products/stussy-8-ball-hoodie/4x5/1.webp",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C15",
+    "file": "cat-footwear.webp",
+    "width": 920,
+    "height": 368,
+    "bytes": 82568,
+    "method": "cutout",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation. story-footwear.webp trimmed to the product's own outline so the category cards share one scale.",
+    "sources": [
+      {
+        "what": "Trimmed copy of an existing cutout",
+        "source": "public/art/story-footwear.webp",
+        "license": "As recorded for the source cutout"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C16",
+    "file": "cat-watches.webp",
+    "width": 499,
+    "height": 1149,
+    "bytes": 65944,
+    "method": "cutout",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation. story-watches.webp trimmed to the product's own outline so the category cards share one scale.",
+    "sources": [
+      {
+        "what": "Trimmed copy of an existing cutout",
+        "source": "public/art/story-watches.webp",
+        "license": "As recorded for the source cutout"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C17",
+    "file": "cat-figures.webp",
+    "width": 916,
+    "height": 1084,
+    "bytes": 92800,
+    "method": "cutout",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation. story-figures.webp trimmed to the product's own outline so the category cards share one scale.",
+    "sources": [
+      {
+        "what": "Trimmed copy of an existing cutout",
+        "source": "public/art/story-figures.webp",
+        "license": "As recorded for the source cutout"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "C18",
+    "file": "cat-glasses.webp",
+    "width": 920,
+    "height": 424,
+    "bytes": 46368,
+    "method": "cutout",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation. story-glasses.webp trimmed to the product's own outline so the category cards share one scale.",
+    "sources": [
+      {
+        "what": "Trimmed copy of an existing cutout",
+        "source": "public/art/story-glasses.webp",
+        "license": "As recorded for the source cutout"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-15"
+  },
+  {
+    "id": "F04",
+    "file": "festival-edit-branch.webp",
+    "width": 772,
+    "height": 312,
+    "bytes": 56944,
+    "method": "supplied",
+    "tool": "Pillow with libwebp (crop of the PNG, no other change)",
+    "prompt": "No generation by us. The pine branch, lights and red bauble from the top-right corner of the owner's asset sheet (15 Dec 2026), cropped for the Christmas edit's head. Its white ground is multiplied into the page in CSS.",
+    "sources": [
+      {
+        "what": "Christmas asset sheet supplied by the owner",
+        "source": "D:/Festive E-Commerce Christmas Asset Sheet-1.png",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 70,
+      "y": 40
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": true,
+    "date": "2026-12-15"
   }
 ]

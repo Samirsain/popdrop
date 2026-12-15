@@ -13,36 +13,35 @@ const standIns: Record<Category, string> = {
   figures: "/products/medicom-mafex-no-185-spider-man-classic-costume/4x5/1.webp",
   glasses: "/products/sunski-tango/4x5/1.webp",
 };
-// Transparent real-product cutouts (manifest C-series). Fashion uses the portrait model cutout, since the landscape one
-// leaves the figure small in a 4:5 card.
-const cutouts = { fashion: "art-edit-women", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures", glasses: "art-story-glasses" } as const satisfies Record<Category, GraphicId>;
+// The category cards, after the owner's reference (public/graphics/image copy 5.png, 15 Dec 2026): one real product per card,
+// cut out of its catalog photo or campaign cutout (public/art/cat-*.webp), each trimmed to the product so all sit at one scale.
+const categoryCards = [
+  { label: "Women", href: "/collections/women", art: "women", width: 719, height: 926 },
+  { label: "Men", href: "/collections/men", art: "men", width: 796, height: 880 },
+  { label: "Footwear", href: "/collections/sneakers", art: "footwear", width: 920, height: 368 },
+  { label: "Watches", href: "/collections/watches", art: "watches", width: 499, height: 1149 },
+  { label: "Glasses", href: "/collections/glasses", art: "glasses", width: 920, height: 424 },
+  { label: "Action Figures", href: "/collections/figures", art: "figures", width: 916, height: 1084 },
+  { label: "Fashion", href: "/collections/fashion", art: "fashion", width: 755, height: 874 },
+  { label: "New In", href: "/collections/new", art: "new", width: 752, height: 914 },
+] as const;
 
 /**
- * The category cards (home "The collection" and /categories): one muted tone per aisle, the product cutout large and
- * centred, its number top-left and a small diagonal arrow top-right, the name and count beneath. The whole card is the link.
+ * The category cards (home "The collection" and /categories): soft beige cards, the product centred, the name beneath.
+ * The whole card is the link.
  */
 export function CategoryTiles({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
     <ul className="category-tiles" role="list">
-      {shopCategories.map((category, index) => {
-        const count = shopProducts.filter((product) => product.category === category.slug).length;
-        return (
-          <li key={category.slug}>
-            <Link href={`/collections/${category.slug}`} className="category-tile" data-tone={category.slug}>
-              <span className="category-num num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <ArrowUpRight className="category-arrow" size={18} strokeWidth={1.5} aria-hidden="true" />
-              <Graphic id={cutouts[category.slug]} className="category-art" sizes="(max-width: 63.99rem) 45vw, 22vw">
-                <Image className="graphic-art" src={standIns[category.slug]} alt="" width={1000} height={1250} sizes="(max-width: 63.99rem) 45vw, 22vw" />
-              </Graphic>
-              <span className="category-caption">
-                <Heading className="category-name">{category.label}</Heading>
-                <span className="category-count"><span className="num">{count}</span> products</span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
+      {categoryCards.map(({ label, href, art, width, height }) => (
+        <li key={href}>
+          <Link href={href} className="category-tile">
+            <span className="category-art"><Image src={`/art/cat-${art}.webp`} alt="" width={width} height={height} sizes="(max-width: 63.99rem) 40vw, 20vw" /></span>
+            <Heading className="category-name">{label}</Heading>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }

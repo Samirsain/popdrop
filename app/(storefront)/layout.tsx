@@ -24,7 +24,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
       <StorefrontMotionProvider>
         <div className="storefront">
           <a href="#main" className="skip-link">Skip to content</a>
-          <Header showAccount={showAccount} emptyBagArt={emptyBag && <Graphic id={emptyBag} className="empty-art" sizes="140px" />} />
+          <Header showAccount={showAccount} emptyBagArt={emptyBag && <Graphic id={emptyBag} className="bag-art" sizes="(max-width: 30rem) 70vw, 18rem" />} />
           <main id="main"><PageMotion>{children}</PageMotion></main>
           <Footer showAccount={showAccount} />
           <ScrollMotion />
