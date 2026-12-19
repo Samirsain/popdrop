@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus, ShieldCheck, Sparkle, Tag, Truck } from "lucide-react";
 import { CategoryTiles } from "@/components/category-grid";
-import { HandbagBanner } from "@/components/handbag-banner";
+import { HandbagBanner } from "@/components/art-banner";
 import { FestivalBand } from "@/components/home/festival-band";
 import { NewArrivals, ShopByMood } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";

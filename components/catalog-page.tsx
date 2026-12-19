@@ -1,16 +1,14 @@
 import Form from "next/form";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Fragment } from "react";
+import { ChristmasBanner } from "./art-banner";
 import { FilterDrawer, SortSelect } from "./catalog-controls";
 import { EditMast } from "./edit-mast";
-import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
-import { aisleArt, brandOf, brandSlug, brands, categories, garmentTypes, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
+import { brandOf, brandSlug, brands, categories, garmentTypes, moodEdits, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
 import { festival, festivalOn } from "@/lib/festival";
-import { pickGraphic, type GraphicId } from "@/lib/graphics";
 
 export type CatalogFilters = { q?: string | string[]; category?: string | string[]; sort?: string | string[]; gender?: string | string[]; type?: string | string[]; brand?: string | string[] };
 
@@ -33,14 +31,13 @@ function FilterChips({ id, title, options }: { id: string; title: string; option
 }
 
 /** Shop, collections and search results: one product grid with every filter held in the URL. */
-export function CatalogPage({ title, catalog, base, filters, collectionCategory, fixedGender, banner }: {
+export function CatalogPage({ title, catalog, base, filters, collectionCategory, fixedGender }: {
   title: string;
   catalog: Product[];
   base: string;
   filters: CatalogFilters;
   collectionCategory?: Category;
   fixedGender?: boolean;
-  banner?: GraphicId;
 }) {
   const q = searchQuery(filters.q);
   const sort = pick(filters.sort, Object.keys(productSorts)) ?? "";
@@ -82,16 +79,11 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // The festival edit opens on its own head (EditMast): one card per aisle with picks, each filtering the edit in place.
   const edit = base === `/collections/${festival.slug}`;
   const heading = edit ? title : q && !collectionCategory && base === "/shop" ? "Search results" : aisle && !collectionCategory && !inPlace ? aisle.label : title;
-  // The winter edit breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
-  const promo = base === "/shop" && !q && !aisle && items.length > 8 ? pickGraphic("art-editorial-winter") : undefined;
-  // While the festival runs, the same slot sells its edit; the winter copy comes back when it ends.
-  const promoCopy = festivalOn()
-    ? { ghost: festival.name, kicker: "The Christmas edit", title: `Extra ${festival.extraOff}% on ${festival.picks.length} gift picks.`, body: "Sneakers, boots, watches and collector figures worth wrapping, on top of our 30% under retail.", href: `/collections/${festival.slug}`, cta: "Shop the edit" }
-    : { ghost: "Winter", kicker: "The winter edit", title: "Layers for cooler days.", body: "Down, quilted jackets and heavy hoodies from the latest drops.", href: "/collections/fashion", cta: "Shop fashion" };
+  // While the festival runs, its banner breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
+  const promo = festivalOn() && base === "/shop" && !q && !aisle && items.length > 8;
 
-  // The Fashion aisle opens on the model from its campaign shoot, cut out over a tilted panel (public/art/fashion-model.webp).
-  const figure = collectionCategory === "fashion" && !q;
-  const eyebrow = aisle?.label ?? (base === "/shop" ? "Shop" : "Collection");
+  // One quiet line beside the title: the aisle's, or the mood edit's.
+  const intro = collectionCategory ? aisle?.description : moodEdits.find(({ slug }) => base === `/collections/${slug}`)?.description;
   const result = `${items.length} ${items.length === 1 ? "product" : "products"}`;
   const filtersShown = (!fixedGender && gendered) || aisle?.slug === "fashion" || brandOptions.length > 1;
   // /shop and the festival edit open on the card head (EditMast); /shop's line names its aisles.
@@ -111,54 +103,23 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
               intro={edit ? `Festive picks at an extra ${festival.extraOff}% off, on top of our 30% under retail.` : `Explore every find across ${aisleNames}.`}
               all={{ count: catalog.length, current: !aisle, href: aisleHref() }} />
           ) : (
-          <div className="catalog-mast" data-art={figure ? "figure" : banner && !q ? "banner" : undefined}>
-            <div className="catalog-lead">
-              <div className="catalog-title">
-                <p className="catalog-eyebrow">{eyebrow}</p>
-                <h1>{heading}</h1>
-                {aisle && !inPlace && <p className="catalog-intro">{aisle.description}</p>}
-              </div>
-              {!collectionCategory && (
-                <nav className="aisle-tiles" aria-label="Categories">
-                  {tileAisles.map(({ slug, label, count, current, href: tileHref }) => (
-                    <Link key={slug} href={tileHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>
-                      <span className="aisle-art"><Image src={aisleArt[slug].src} alt="" width={aisleArt[slug].width} height={aisleArt[slug].height} sizes="(max-width: 47.99rem) 25vw, 7rem" /></span>
-                      <span className="aisle-label">{label} <span className="num">{count}</span></span>
-                    </Link>
-                  ))}
-                  <Link href={aisleHref()} scroll={!inPlace} aria-current={!aisle ? "page" : undefined} data-all>
-                    <span className="aisle-art">All <span className="num">{catalog.length}</span></span>
-                    <span className="aisle-label">Everything</span>
-                  </Link>
-                </nav>
-              )}
-            </div>
-            {figure ? (
-              <div className="catalog-figure">
-                <Image src="/art/fashion-model.webp" alt="A model in a black quilted jacket over a lime sweater" width={345} height={576} sizes="(max-width: 47.99rem) 48vw, 22rem" priority />
-              </div>
-            ) : banner && !q && <Graphic id={banner} className="collection-banner" sizes="(max-width: 47.99rem) 100vw, 44vw" preload />}
+          <div className="catalog-mast">
+            <h1>{heading}</h1>
+            {intro && <p className="catalog-intro">{intro}</p>}
           </div>
+          )}
+          {!cardHead && !collectionCategory && (
+            <nav className="aisle-tabs" aria-label="Categories">
+              {[{ slug: "all", label: "All", count: catalog.length, current: !aisle, href: aisleHref() }, ...tileAisles].map(({ slug, label, count, current, href: tabHref }) => (
+                <Link key={slug} href={tabHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>{label} <span className="num">{count}</span></Link>
+              ))}
+            </nav>
           )}
         </div>
       </header>
 
       <div className="container catalog-layout" id="catalog-products">
-        <Form action={base} className="catalog-form" role="search" aria-label={`Search ${aisle ? aisle.label.toLowerCase() : "all products"}`} prefetch={false} scroll={false}>
-          {state.category && <input name="category" type="hidden" value={state.category} />}
-          {gender && <input name="gender" type="hidden" value={gender} />}
-          {type && <input name="type" type="hidden" value={type} />}
-          {brand && <input name="brand" type="hidden" value={brand.slug} />}
-          {sort && <input name="sort" type="hidden" value={sort} />}
-          <div className="search-field">
-            <Search size={18} aria-hidden="true" />
-            <label htmlFor="catalog-search" className="sr-only">Search {aisle ? aisle.label.toLowerCase() : "all products"}</label>
-            <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength} enterKeyHint="search"
-              placeholder={aisle ? `Search in ${aisle.label}` : "Search products or brands"} />
-          </div>
-        </Form>
-
-        {/* One Filter button (the filters open in a drawer), the count beside it, and sort as one dropdown. */}
+        {/* One thin bar: Filter (opens a drawer), the count, search and sort. */}
         <div className="catalog-bar">
           {filtersShown && (
             <FilterDrawer active={active.length - (q ? 1 : 0)} result={result} clearHref={active.length > (q ? 1 : 0) ? catalogHref(base, { q, category: state.category, sort }) : undefined}>
@@ -183,6 +144,19 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
           <p className="catalog-count" aria-live="polite">{q
             ? <>{items.length} {found.approximate ? "close " : ""}{items.length === 1 ? "match" : "matches"} for “{q}”</>
             : result}</p>
+          <Form action={base} className="catalog-form" data-active={Boolean(q)} role="search" aria-label={`Search ${aisle ? aisle.label.toLowerCase() : "all products"}`} prefetch={false} scroll={false}>
+            {state.category && <input name="category" type="hidden" value={state.category} />}
+            {gender && <input name="gender" type="hidden" value={gender} />}
+            {type && <input name="type" type="hidden" value={type} />}
+            {brand && <input name="brand" type="hidden" value={brand.slug} />}
+            {sort && <input name="sort" type="hidden" value={sort} />}
+            <div className="search-field">
+              <Search size={18} aria-hidden="true" />
+              <label htmlFor="catalog-search" className="sr-only">Search {aisle ? aisle.label.toLowerCase() : "all products"}</label>
+              <input id="catalog-search" type="search" name="q" key={q} defaultValue={q} maxLength={maxSearchLength} enterKeyHint="search"
+                placeholder={aisle ? `Search in ${aisle.label}` : "Search products or brands"} />
+            </div>
+          </Form>
           <SortSelect value={sort} options={sorts} />
         </div>
 
@@ -190,18 +164,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
           {items.length ? (
             <div className="card-grid">{items.map((item, index) => (
               <Fragment key={item.slug}>
-                {promo && index === 8 && (
-                  <aside className="grid-promo" aria-labelledby="grid-promo-title">
-                    <p className="grid-promo-ghost" aria-hidden="true">{promoCopy.ghost}</p>
-                    <div className="grid-promo-copy">
-                      <p className="kicker">{promoCopy.kicker}</p>
-                      <h2 id="grid-promo-title">{promoCopy.title}</h2>
-                      <p>{promoCopy.body}</p>
-                      <Link className="button button-light" href={promoCopy.href}>{promoCopy.cta} <ArrowRight size={16} aria-hidden="true" /></Link>
-                    </div>
-                    <Graphic id={promo} className="grid-promo-art" sizes="(max-width: 47.99rem) 100vw, 40vw" />
-                  </aside>
-                )}
+                {promo && index === 8 && <ChristmasBanner />}
                 <ProductCard product={item} eager={index < 4} />
               </Fragment>
             ))}</div>

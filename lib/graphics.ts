@@ -14,9 +14,6 @@ export const graphics = {
   "icon-512": { file: "graphics/icon-512.png", width: 512, height: 512, alt: "POPDROPS app icon" },
   "icon-192": { file: "graphics/icon-192.png", width: 192, height: 192, alt: "POPDROPS app icon" },
   "apple-touch-icon": { file: "graphics/apple-touch-icon.png", width: 180, height: 180, alt: "POPDROPS home-screen icon" },
-  "banner-footwear": { file: "graphics/banner-footwear.webp", width: 2880, height: 960, alt: "Five sneakers arranged along a pale stone ledge" },
-  "banner-watches": { file: "graphics/banner-watches.webp", width: 2880, height: 960, alt: "Five watches laid out on light linen" },
-  "banner-savings": { file: "graphics/banner-savings.webp", width: 2880, height: 960, alt: "A jacket, sneaker and watch styled with blank tags" },
   "home-edit": { file: "graphics/home-edit.webp", width: 2880, height: 1200, alt: "A model wearing the Abercrombie faux suede jacket" },
   "home-edit-mobile": { file: "graphics/home-edit-mobile.webp", width: 1200, height: 1500, alt: "A model wearing the Abercrombie faux suede jacket" },
   "about-hero": { file: "graphics/about-hero.webp", width: 2400, height: 1350, alt: "Jackets, sneakers and watches arranged on a pale stone table" },
@@ -30,13 +27,8 @@ export const graphics = {
   "art-hero-cutout": { file: "art/hero-cutout.webp", width: 880, height: 1100, alt: "" },
   // Transparent cutouts of real catalog products (codex-cutouts.md). Pages draw them uncropped on the section colour.
   "art-edit-accessories": { file: "art/edit-accessories.webp", width: 1200, height: 1500, alt: "The Air Jordan 4 Retro \"Tour Yellow\" sneaker with the Fossil Neutra Chronograph watch" },
-  "art-category-fashion-wide": { file: "art/category-fashion-wide.webp", width: 1600, height: 650, alt: "" },
   "art-category-footwear": { file: "art/category-footwear.webp", width: 1600, height: 900, alt: "" },
-  "art-category-watches": { file: "art/category-watches.webp", width: 1600, height: 900, alt: "" },
-  "art-editorial-winter": { file: "art/editorial-winter.webp", width: 1600, height: 1200, alt: "A model in a layered winter jacket" },
   "art-savings-tag": { file: "art/savings-tag.svg", width: 640, height: 480, alt: "" },
-  "art-collection-men": { file: "art/collection-men.webp", width: 1600, height: 650, alt: "" },
-  "art-collection-women": { file: "art/collection-women.webp", width: 1600, height: 650, alt: "" },
   "art-about": { file: "art/about-curation.webp", width: 1600, height: 1000, alt: "Streetwear, sneakers and a watch laid out on pale stone" },
   // /about's two photo slots for the owner's art (15 Dec 2026); until the files land, /about shows art-about and art-category-footwear.
   "art-about-hero": { file: "art/about-hero.webp", width: 1600, height: 1000, alt: "A sweatshirt, a watch and sneakers laid out on pale stone" },

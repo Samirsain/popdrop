@@ -1034,5 +1034,55 @@
     "alt": "Cream, brown monogram and black quilted handbags on stone plinths",
     "approved": true,
     "date": "2026-12-19"
+  },
+  {
+    "id": "F05",
+    "file": "banner-christmas.webp",
+    "width": 2033,
+    "height": 773,
+    "bytes": 173874,
+    "method": "supplied",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation by us. The owner's banner, converted to WebP.",
+    "sources": [
+      {
+        "what": "Christmas banner supplied by the owner",
+        "source": "image copy.png (repo root, 19 Dec 2026)",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 65,
+      "y": 55
+    },
+    "decorative": false,
+    "alt": "Christmas gifts on snow: white sneakers, sunglasses, a cream handbag, folded knits and two coats beside red gift boxes",
+    "approved": true,
+    "date": "2026-12-19"
+  },
+  {
+    "id": "F06",
+    "file": "banner-christmas-mobile.webp",
+    "width": 1593,
+    "height": 1103,
+    "bytes": 122476,
+    "method": "supplied",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation by us. The owner's banner cropped to its products, with its snow continued downwards for the button.",
+    "sources": [
+      {
+        "what": "Christmas banner supplied by the owner",
+        "source": "image copy.png (repo root, 19 Dec 2026)",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 65,
+      "y": 55
+    },
+    "decorative": false,
+    "alt": "Christmas gifts on snow: white sneakers, sunglasses, a cream handbag, folded knits and two coats beside red gift boxes",
+    "approved": true,
+    "date": "2026-12-19"
   }
 ]

@@ -124,7 +124,7 @@ const figureExtras: Record<string, Partial<Product>> = Object.fromEntries(([
   ["medicom-mafex-no-321-superman-hush-renewal", 3, "Medicom Toy", "MAFEX No.321 (renewal)", "DC Comics, Batman: Hush", "6.3 in (16 cm)", "Out now"],
   ["storm-collectibles-street-fighter-6-ryu", 8, "Storm Collectibles", "1/12 scale", "Street Fighter 6", "1/12", "Out now"],
   ["mcfarlane-dc-multiverse-superman-vs-mongul-2-pack", 1, "McFarlane Toys", "DC Multiverse", "DC Comics, The Return of Superman", "7-inch scale; Mongul megafig 9.75 in", "Out now"],
-  ["medicom-mafex-no-118-carnage-comic-ver", 4, "Medicom Toy", "MAFEX No.118", "Marvel Comics", "6.3 in (16 cm)", "Out now"],
+  ["medicom-mafex-no-118-carnage-comic-ver", 3, "Medicom Toy", "MAFEX No.118", "Marvel Comics", "6.3 in (16 cm)", "Out now"],
   ["bandai-s-h-figuarts-sukuna", 10, "Bandai", "S.H.Figuarts (reissue)", "Jujutsu Kaisen", "5.9 in (15 cm)", "Pre-order, est. Feb 2027"],
   ["neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", 7, "NECA", "Ultimate 2-pack", "Beetlejuice Beetlejuice", "7-inch scale; Sandworm over 12 in", "Out now"],
   ["mcfarlane-dc-multiverse-batman-who-laughs-the-merciless-2-pack", 8, "McFarlane Toys", "DC Multiverse Collector Edition", "DC Comics, Dark Nights: Metal", "7-inch scale", "Out now"],
