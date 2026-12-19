@@ -20,6 +20,11 @@ export const festival = {
     "casio-g-shock-ga2100-1a1",
     "timex-waterbury-classic-moon-phase",
     "fossil-carlie-mini-28mm",
+    // The owner added a bag and sunglasses on 19 Dec, so the edit holds what its banner shows.
+    "coach-brooklyn-26-shoulder-bag",
+    "shady-rays-classic-timber-deep-timber",
+    "le-specs-outta-love",
+    "blenders-romeo-blackjacket",
     // Action figures. Terrifier 2, TMNT Shredder and the Xenomorph stay out: their sourcing is too tight for the extra 20%.
     "medicom-mafex-no-185-spider-man-classic-costume",
     "bandai-s-h-figuarts-satoru-gojo",

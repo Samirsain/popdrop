@@ -61,7 +61,7 @@ export function FestivalBand({ now }: { now: number }) {
               on <em>{festival.picks.length}<svg className="xmas-swoosh" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 24 C 70 18 150 12 236 6" /></svg></em> Gift Picks
             </span>
           </h2>
-          <p className="xmas-sub">On top of our 30% under retail. Sneakers, boots, watches and collector figures worth wrapping.</p>
+          <p className="xmas-sub">On top of our 30% under retail. Sneakers, sunglasses, watches and collector figures worth wrapping.</p>
           <Countdown ends={festival.ends} now={now} label={festival.endsLabel} />
           <Link className="xmas-cta" href={`/collections/${festival.slug}`}>Shop the edit <ArrowRight size={20} aria-hidden="true" /></Link>
         </div>

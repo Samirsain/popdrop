@@ -1417,3 +1417,5 @@
 }
 /* Tablets show three across, so eight cards leave a hole above the banner: the next card moves up into it. */
 @media (min-width: 48rem) and (max-width: 63.99rem) { .catalog .card-grid { grid-auto-flow: dense; } }
+/* Small laptops: six festival cards share a narrow column, so their labels step down a size. */
+@media (min-width: 64rem) and (max-width: 79.99rem) { .edit-aisle { padding-inline: 0.25rem; } .edit-aisle strong { font-size: 0.875rem; } .edit-aisle-all strong { font-size: 1.5rem; } }

@@ -46,7 +46,7 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
   return (
     <p className="price" data-size={size}>
       <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(productPrice(product, pricing), pricing)}</strong>
-      {off > 0 && <del className="price-retail"><span className="sr-only">Brand retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
+      {off > 0 && <del className="price-retail"><span className="sr-only">Listed retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
       {off > 0 && badge && <span className="price-off"><span className="price-off-sign" aria-hidden="true">-</span>{off}%<span className="price-off-word"> off</span></span>}
       {festive && <span className="price-festive">{festival.tag}</span>}
     </p>
