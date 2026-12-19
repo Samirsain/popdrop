@@ -10,6 +10,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { productHref, productImage, shopCategories } from "@/lib/catalog";
 import { bagKey, describeLine } from "@/lib/bag";
 import { formatPrice } from "@/lib/markets";
+import { sheetDrag } from "./motion/sheet-drag";
 import { PickedForYou } from "./picked-for-you";
 import { QuantityStepper } from "./product-card";
 import { SearchPanel } from "./search-panel";
@@ -140,10 +141,11 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
             const previous = trigger.current;
             (previous?.isConnected && previous !== document.body ? previous : bagButton.current)?.focus({ preventScroll: true });
           }}>
+            {/* Only search enters here; the menu and the bag (a side drawer or a bottom sheet) use editorial.css. */}
             <m.div className="panel" data-panel={panel ?? undefined}
-              initial={reduced ? false : panel === "search" ? { opacity: .6, y: -12 } : { opacity: .7, x: panel === "menu" ? -24 : 24 }}
+              initial={reduced || panel !== "search" ? false : { opacity: .6, y: -12 }}
               animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: .26, ease: [.16, 1, .3, 1] }}>
-              <div className="panel-heading">
+              <div className="panel-heading" {...(panel === "bag" && sheetDrag(close))}>
                 <div className="panel-title">
                   <Dialog.Title ref={title} tabIndex={-1}>{panel === "bag" ? "Your bag" : panel === "search" ? "Search POPDROPS" : "Menu"}{panel === "bag" && added.length > 0 && <span className="sr-only">, items added</span>}</Dialog.Title>
                   {panel === "search" && <p className="panel-sub">Find products, brands and more</p>}
@@ -154,8 +156,10 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
               {panel === "bag" && <BagPanel close={close} emptyArt={emptyBagArt} />}
               {panel === "menu" && <>
                 <nav className="menu-nav" aria-label="Menu">
-                  {shopCategories.map(({ slug, label }) => (
-                    <Link key={slug} href={`/collections/${slug}`} aria-current={current(`/collections/${slug}`)} onClick={close}>{label}</Link>
+                  {shopCategories.map(({ slug, label }, index) => (
+                    <Link key={slug} href={`/collections/${slug}`} aria-current={current(`/collections/${slug}`)} onClick={close}>
+                      <span style={{ animationDelay: `${0.2 + index * 0.06}s` }}>{label}<small className="mono" aria-hidden="true">Aisle {index + 1}</small></span>
+                    </Link>
                   ))}
                 </nav>
                 <nav className="menu-links" aria-label="More">

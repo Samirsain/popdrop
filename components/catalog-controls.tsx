@@ -4,7 +4,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { sheetDrag } from "./motion/sheet-drag";
 import { StorefrontPortal } from "./ui/storefront-portal";
 
 /**
@@ -12,8 +13,9 @@ import { StorefrontPortal } from "./ui/storefront-portal";
  * server and passed in as children), so each choice updates the grid behind the drawer and the drawer stays open.
  */
 export function FilterDrawer({ active, result, clearHref, children }: { active: number; result: string; clearHref?: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className="filter-button">
         <SlidersHorizontal size={18} strokeWidth={1.75} aria-hidden="true" />Filter
         {active > 0 && <span className="filter-button-count num">{active}<span className="sr-only"> active</span></span>}
@@ -21,7 +23,7 @@ export function FilterDrawer({ active, result, clearHref, children }: { active: 
       <StorefrontPortal>
         <Dialog.Overlay className="panel-overlay" />
         <Dialog.Content className="panel filter-drawer" aria-describedby={undefined}>
-          <div className="panel-heading">
+          <div className="panel-heading" {...sheetDrag(() => setOpen(false))}>
             <Dialog.Title>Filter</Dialog.Title>
             <Dialog.Close className="icon-button" aria-label="Close"><X size={22} aria-hidden="true" /></Dialog.Close>
           </div>

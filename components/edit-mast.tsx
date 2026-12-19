@@ -6,10 +6,9 @@ import { aisleArt, type Category } from "@/lib/catalog";
 export type EditAisle = { slug: Category; label: string; count: number; href: string; current: boolean };
 
 /**
- * The card head of /shop and the festival edit, after the owner's previews (public/graphics/image copy 8.png for the edit,
- * image copy 9.png for /shop, 15 Dec 2026): eyebrow, title and one line on the left; one card per aisle with products
- * (counted from the page's own catalog) and an All card on the right. On the edit the cards filter in place (keeping the
- * sort), the owner's branch hangs in the corner and Explore jumps to the grid; on /shop each card opens its aisle.
+ * The card head of the festival edit, after the owner's preview (public/graphics/image copy 8.png, 15 Dec 2026): eyebrow,
+ * title and one line on the left; one card per aisle with products (counted from the page's own catalog) and an All card on
+ * the right. The cards filter in place (keeping the sort), the owner's branch hangs in the corner and Explore jumps to the grid.
  */
 export function EditMast({ eyebrow, title, intro, aisles, all, festive = false, explore = false, inPlace = false }: {
   eyebrow: string;

@@ -82,10 +82,10 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   const second = product.category === "fashion" ? productPhotos(product)[1] : undefined;
   const colour = product.colourways?.[0]?.label;
   return (
-    <article className="card" data-in-bag={inBag} data-category={product.category}>
+    <article className="card" data-in-bag={inBag} data-category={product.category} data-flip-id={product.slug}>
       <p className="card-top" aria-hidden="true"><span className="card-index num" /></p>
       <div className="card-photo">
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="card-photo-link" data-cursor="View">
           <ProductThumbnail src={productImage(product.slug)} width={600} height={750} sizes="(max-width: 47.99rem) 46vw, (max-width: 63.99rem) 31vw, 23vw" loading={eager ? "eager" : "lazy"} />
           {second && <Image className="card-photo-alt" src={second} alt="" width={600} height={750} sizes="(max-width: 63.99rem) 31vw, 23vw" loading="lazy" />}
         </Link>

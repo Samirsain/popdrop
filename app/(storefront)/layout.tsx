@@ -11,6 +11,9 @@ import { getRates } from "@/lib/rates";
 import { festivalOn, msToEnd } from "@/lib/festival";
 import { PageMotion, StorefrontMotionProvider } from "@/components/animation/storefront-motion";
 import { ScrollMotion } from "@/components/motion/scroll-motion";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { Cursor } from "@/components/motion/cursor";
+import "./editorial.css";
 
 /** Prices render in the visitor's currency on the server, so the storefront is rendered per request. */
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
@@ -27,7 +30,9 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
           <Header showAccount={showAccount} emptyBagArt={emptyBag && <Graphic id={emptyBag} className="bag-art" sizes="(max-width: 30rem) 70vw, 18rem" />} />
           <main id="main"><PageMotion>{children}</PageMotion></main>
           <Footer showAccount={showAccount} />
+          <SmoothScroll />
           <ScrollMotion />
+          <Cursor />
         </div>
       </StorefrontMotionProvider>
     </StoreProvider>

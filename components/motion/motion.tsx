@@ -33,21 +33,3 @@ export function HeroMotion({ children, ...props }: ComponentProps<"section">) {
   }, { scope });
   return <section ref={scope} {...props}>{children}</section>;
 }
-
-/** M05/M06: section copy rises in once; the first four looks or gallery tiles stagger in. */
-export function Reveal({ children, ...props }: ComponentProps<"div">) {
-  const scope = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    const root = scope.current;
-    if (!root) return;
-    gsap.matchMedia().add(`(min-width: 48rem) and ${calm}`, () => {
-      // Display headings and product cards are animated by ScrollMotion.
-      for (const element of gsap.utils.toArray<HTMLElement>("[data-reveal]:not(.display-head)", root)) {
-        gsap.from(element, { y: 12, opacity: 0.85, duration: 0.45, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
-      }
-      const tiles = gsap.utils.toArray<HTMLElement>(".look-card, .category-tiles li", root).slice(0, 4);
-      if (tiles.length) gsap.from(tiles, { y: 10, opacity: 0.85, duration: 0.35, stagger: 0.045, ease: "power2.out", scrollTrigger: { trigger: tiles[0], start: "top 90%", once: true } });
-    });
-  }, { scope });
-  return <div ref={scope} {...props}>{children}</div>;
-}

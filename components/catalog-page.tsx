@@ -4,9 +4,10 @@ import { Search } from "lucide-react";
 import { Fragment } from "react";
 import { ChristmasBanner } from "./art-banner";
 import { FilterDrawer, SortSelect } from "./catalog-controls";
+import { FlipGrid, GridDensity } from "./catalog-motion";
 import { EditMast } from "./edit-mast";
 import { ProductCard } from "./product-card";
-import { brandOf, brandSlug, brands, categories, garmentTypes, moodEdits, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
+import { brandOf, brandSlug, brands, categories, garmentTypes, moodEdits, productSorts, shopCategories, shopProducts, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
 import { festival, festivalOn } from "@/lib/festival";
 
@@ -65,9 +66,10 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
     : slug
       ? catalogHref(`/collections/${slug}`, { ...state, category: undefined, type: slug === "fashion" ? type : undefined })
       : catalogHref("/shop", { ...state, category: undefined, type: undefined });
-  // Aisle tiles and cards: only aisles with products here, each counted from this page's own catalog.
+  // Aisle tabs and cards: only aisles with products here. An aisle's own page links to the others, so it counts the whole store.
+  const tabbed = collectionCategory ? shopProducts : catalog;
   const tileAisles = shopCategories.flatMap((category) => {
-    const count = catalog.filter((item) => item.category === category.slug).length;
+    const count = tabbed.filter((item) => item.category === category.slug).length;
     return count ? [{ ...category, count, current: aisle?.slug === category.slug, href: aisleHref(category.slug) }] : [];
   });
   const active = [
@@ -82,13 +84,11 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // While the festival runs, its banner breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
   const promo = festivalOn() && base === "/shop" && !q && !aisle && items.length > 8;
 
+  const aisleNames = shopCategories.map(({ label }) => label.toLowerCase()).join(", ").replace(/, (?=[^,]+$)/, " and ");
   // One quiet line beside the title: the aisle's, or the mood edit's.
-  const intro = collectionCategory ? aisle?.description : moodEdits.find(({ slug }) => base === `/collections/${slug}`)?.description;
+  const intro = collectionCategory ? aisle?.description : base === "/shop" ? `Explore every find across ${aisleNames}.` : moodEdits.find(({ slug }) => base === `/collections/${slug}`)?.description;
   const result = `${items.length} ${items.length === 1 ? "product" : "products"}`;
   const filtersShown = (!fixedGender && gendered) || aisle?.slug === "fashion" || brandOptions.length > 1;
-  // /shop and the festival edit open on the card head (EditMast); /shop's line names its aisles.
-  const cardHead = edit || base === "/shop";
-  const aisleNames = shopCategories.map(({ label }) => label.toLowerCase()).join(", ").replace(/, (?=[^,]+$)/, " and ");
   const sorts = Object.entries(productSorts).map(([value, label]) => ({ value, label, href: href({ sort: value || undefined }) }));
 
   return (
@@ -98,19 +98,19 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <ol role="list"><li><Link href="/">Home</Link></li>{base !== "/shop" && <li><Link href="/shop">All products</Link></li>}<li aria-current="page">{heading}</li></ol>
           </nav>
-          {cardHead ? (
-            <EditMast eyebrow={edit ? "Collection" : "Shop"} title={heading} festive={edit} explore={edit} inPlace={inPlace} aisles={tileAisles}
-              intro={edit ? `Festive picks at an extra ${festival.extraOff}% off, on top of our 30% under retail.` : `Explore every find across ${aisleNames}.`}
+          {edit ? (
+            <EditMast eyebrow="Collection" title={heading} festive explore inPlace aisles={tileAisles}
+              intro={`Festive picks at an extra ${festival.extraOff}% off, on top of our 30% under retail.`}
               all={{ count: catalog.length, current: !aisle, href: aisleHref() }} />
           ) : (
           <div className="catalog-mast">
-            <h1>{heading}</h1>
+            <div className="catalog-title"><h1><span>{heading}</span></h1><span className="num" aria-hidden="true">{items.length}</span></div>
             {intro && <p className="catalog-intro">{intro}</p>}
           </div>
           )}
-          {!cardHead && !collectionCategory && (
+          {!edit && (
             <nav className="aisle-tabs" aria-label="Categories">
-              {[{ slug: "all", label: "All", count: catalog.length, current: !aisle, href: aisleHref() }, ...tileAisles].map(({ slug, label, count, current, href: tabHref }) => (
+              {[{ slug: "all", label: "All", count: tabbed.length, current: !aisle, href: aisleHref() }, ...tileAisles].map(({ slug, label, count, current, href: tabHref }) => (
                 <Link key={slug} href={tabHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>{label} <span className="num">{count}</span></Link>
               ))}
             </nav>
@@ -158,16 +158,17 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
             </div>
           </Form>
           <SortSelect value={sort} options={sorts} />
+          <GridDensity />
         </div>
 
         <div className="catalog-results">
           {items.length ? (
-            <div className="card-grid">{items.map((item, index) => (
+            <FlipGrid order={items.map(({ slug }) => slug).join()}>{items.map((item, index) => (
               <Fragment key={item.slug}>
                 {promo && index === 8 && <ChristmasBanner />}
                 <ProductCard product={item} eager={index < 4} />
               </Fragment>
-            ))}</div>
+            ))}</FlipGrid>
           ) : (
             <div className="empty-state">
               <h2>{q ? "No products match." : "Nothing here yet."}</h2>

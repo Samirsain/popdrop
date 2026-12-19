@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PriceBars } from "@/components/price-bars";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetails } from "@/components/product-details";
 import { ProductReviews } from "@/components/reviews";
@@ -43,11 +44,12 @@ export default async function ProductPage({ params, searchParams }: Properties) 
         <ProductDetails key={JSON.stringify([slug, initialColour, initialSize])} product={product} initialColour={initialColour} initialSize={initialSize}
           rating={reviews ? { average: summary.average, count: summary.count } : undefined} />
       </div>
+      <PriceBars product={product} />
       <ProductReviews slug={slug} name={product.name} reviews={reviews} summary={summary} open={reviewsOpen} />
       {related.length > 0 && (
         <section className="section" aria-labelledby="related-title">
           <div className="container">
-            <div className="section-head"><h2 id="related-title">{sameBrand.length ? `More from ${brand}.` : `More in ${aisle?.label ?? "this aisle"}.`}</h2></div>
+            <div className="section-top"><h2 id="related-title" className="display-head">More {sameBrand.length ? "from" : "in"} <em>{sameBrand.length ? brand : aisle?.label ?? "this aisle"}.</em></h2></div>
             <div className="card-grid">{related.map((item) => <ProductCard key={item.slug} product={item} />)}</div>
           </div>
         </section>
