@@ -12,11 +12,11 @@ import { ProductThumbnail } from "./product-thumbnail";
 import { useStore } from "./store-context";
 
 const previewLimit = 5;
-// The six brands with the most finds, each with its logo from public/brands (sources.json): the viewBox aspect and a height
+// Six brands with many finds, each with its logo from public/brands (sources.json): the viewBox aspect and a height
 // that evens out marks and wordmarks.
 const brandLogos = [
   ["adidas", "adidas", 24 / 15.07, 20], ["Fossil", "fossil", 132.393 / 25.507, 12], ["Swatch", "swatch", 744.094 / 162.283, 14],
-  ["Carhartt WIP", "carhartt-wip-mark", 37.367 / 39.523, 24], ["Bandai", "bandai", 13.7 / 13.3, 22], ["Casio", "casio", 298 / 56.4, 13],
+  ["Nike", "nike", 24 / 8.401, 16], ["Bandai", "bandai", 13.7 / 13.3, 22], ["Casio", "casio", 298 / 56.4, 13],
 ] as const;
 const featuredBrands = brandLogos.flatMap(([name, logo, aspect, height]) => {
   const brand = brands.find((entry) => entry.name === name);

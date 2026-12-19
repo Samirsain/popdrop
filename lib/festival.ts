@@ -13,11 +13,6 @@ export const festival = {
   endsLabel: "25 December, 11:59 pm IST",
   extraOff: 20,
   picks: [
-    "stussy-8-ball-hoodie",
-    "fear-of-god-essentials-90s-hoodie",
-    "carhartt-wip-hooded-sweatshirt-jacket",
-    "skims-teddy-boxy-zip-up-jacket",
-    "bardot-petro-cropped-faux-fur-jacket",
     "new-balance-9060",
     "adidas-samba-og",
     "ugg-tasman-ii-men",

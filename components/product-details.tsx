@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, X, ZoomIn } from "lucide-react";
 import { useState } from "react";
-import { brandOf, brandSlug, productPhotos, type Product } from "@/lib/catalog";
+import { brandOf, brandSlug, listedBy, productPhotos, type Product } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
 import { useRecordView } from "./picked-for-you";
 import { Price, ProductPurchase, Savings } from "./product-card";
@@ -91,7 +91,7 @@ export function ProductDetails({ product, initialColour, initialSize, rating }: 
         </div>}
         <ProductPurchase product={product} colour={colour?.id} initialSize={initialSize} sticky />
         <ul className="pdp-promises" role="list">
-          <li><strong>Brand retail shown</strong> Retail price from the brand&apos;s US store, December 2026.</li>
+          <li><strong>{listedBy(product) ? "Listed price shown" : "Brand retail shown"}</strong> {listedBy(product) ? `Reference price from ${listedBy(product)}, December 2026.` : "Retail price from the brand's US store, December 2026."}</li>
           <li><strong>Preview checkout</strong> Checkout runs in test mode and no order ships.</li>
         </ul>
         <div className="pdp-copy">

@@ -7,21 +7,15 @@ import { FilterDrawer, SortSelect } from "./catalog-controls";
 import { EditMast } from "./edit-mast";
 import { Graphic } from "./graphic";
 import { ProductCard } from "./product-card";
-import { brandOf, brandSlug, brands, categories, productImage, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
+import { aisleArt, brandOf, brandSlug, brands, categories, garmentTypes, productSorts, shopCategories, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
 import { festival, festivalOn } from "@/lib/festival";
-import { graphicSrc, pickGraphic, type GraphicId } from "@/lib/graphics";
+import { pickGraphic, type GraphicId } from "@/lib/graphics";
 
 export type CatalogFilters = { q?: string | string[]; category?: string | string[]; sort?: string | string[]; gender?: string | string[]; type?: string | string[]; brand?: string | string[] };
 
 const pick = <T extends string>(value: unknown, allowed: readonly T[]) => (typeof value === "string" && (allowed as readonly string[]).includes(value) ? value as T : undefined);
 const genders = [["", "Everyone"], ["men", "Men"], ["women", "Women"]] as const;
-const types = [["", "Everything"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as const;
-// Category tiles use the real-product cutouts from public/art, so every tile shows a whole product on one ground.
-const aisleArt: Record<Category, GraphicId> = { fashion: "art-story-fashion", sneakers: "art-story-footwear", watches: "art-story-watches", figures: "art-story-figures", glasses: "art-story-glasses" };
-// On a men's or women's page the fashion tile shows a model of that gender.
-const fashionArt = { men: "art-edit-men", women: "art-edit-women" } as const;
-
 /** One filter as links held in the URL, so each choice works without script and keeps the page where it is. */
 function FilterChips({ id, title, options }: { id: string; title: string; options: { label: string; href: string; current: boolean; count?: number }[] }) {
   return (
@@ -55,9 +49,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // Action figures are for everyone: an aisle with no men's or women's pieces shows no gender filter and ignores one in the URL.
   const gendered = scoped.some((item) => item.tags.includes("men") || item.tags.includes("women"));
   const gender = fixedGender || !gendered ? undefined : pick(filters.gender, ["men", "women"]);
-  const type = aisle?.slug === "fashion" ? pick(filters.type, ["tops", "bottoms"]) : undefined;
-  const who = gender ?? (fixedGender ? pick(base.split("/").pop(), ["men", "women"]) : undefined);
-  const tileArt = (slug: Category) => graphicSrc(slug === "fashion" && who ? fashionArt[who] : aisleArt[slug]);
+  const type = aisle?.slug === "fashion" ? pick(filters.type, garmentTypes.map(([tag]) => tag)) : undefined;
   const narrowed = scoped.filter((item) => (!gender || item.tags.includes(gender)) && (!type || item.tags.includes(type)));
   const brandOptions = brands
     .map((brand) => ({ ...brand, count: narrowed.filter((item) => brandOf(item) === brand.name).length }))
@@ -84,7 +76,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const active = [
     q && { label: `“${q}”`, clear: href({ q: undefined }) },
     gender && { label: gender === "men" ? "Men" : "Women", clear: href({ gender: undefined }) },
-    type && { label: type === "tops" ? "Tops" : "Bottoms", clear: href({ type: undefined }) },
+    type && { label: garmentTypes.find(([tag]) => tag === type)?.[1] ?? type, clear: href({ type: undefined }) },
     brand && { label: brand.name, clear: href({ brand: undefined }) },
   ].filter((entry): entry is { label: string; clear: string } => Boolean(entry));
   // The festival edit opens on its own head (EditMast): one card per aisle with picks, each filtering the edit in place.
@@ -94,8 +86,8 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const promo = base === "/shop" && !q && !aisle && items.length > 8 ? pickGraphic("art-editorial-winter") : undefined;
   // While the festival runs, the same slot sells its edit; the winter copy comes back when it ends.
   const promoCopy = festivalOn()
-    ? { ghost: festival.name, kicker: "The Christmas edit", title: `Extra ${festival.extraOff}% on ${festival.picks.length} gift picks.`, body: "Hoodies, boots, watches and collector figures worth wrapping, on top of our 30% under retail.", href: `/collections/${festival.slug}`, cta: "Shop the edit" }
-    : { ghost: "Winter", kicker: "The winter edit", title: "Layers for cooler days.", body: "Faux suede jackets, polar fleece and cable knits from the latest drops.", href: "/collections/fashion", cta: "Shop fashion" };
+    ? { ghost: festival.name, kicker: "The Christmas edit", title: `Extra ${festival.extraOff}% on ${festival.picks.length} gift picks.`, body: "Sneakers, boots, watches and collector figures worth wrapping, on top of our 30% under retail.", href: `/collections/${festival.slug}`, cta: "Shop the edit" }
+    : { ghost: "Winter", kicker: "The winter edit", title: "Layers for cooler days.", body: "Down, quilted jackets and heavy hoodies from the latest drops.", href: "/collections/fashion", cta: "Shop fashion" };
 
   // The Fashion aisle opens on the model from its campaign shoot, cut out over a tilted panel (public/art/fashion-model.webp).
   const figure = collectionCategory === "fashion" && !q;
@@ -128,9 +120,9 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
               </div>
               {!collectionCategory && (
                 <nav className="aisle-tiles" aria-label="Categories">
-                  {tileAisles.map(({ slug, label, image, count, current, href: tileHref }) => (
+                  {tileAisles.map(({ slug, label, count, current, href: tileHref }) => (
                     <Link key={slug} href={tileHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>
-                      <span className="aisle-art"><Image src={tileArt(slug) ?? productImage(image)} alt="" width={400} height={500} sizes="(max-width: 47.99rem) 25vw, 7rem" /></span>
+                      <span className="aisle-art"><Image src={aisleArt[slug].src} alt="" width={aisleArt[slug].width} height={aisleArt[slug].height} sizes="(max-width: 47.99rem) 25vw, 7rem" /></span>
                       <span className="aisle-label">{label} <span className="num">{count}</span></span>
                     </Link>
                   ))}
@@ -176,7 +168,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
                 }))} />
               )}
               {aisle?.slug === "fashion" && (
-                <FilterChips id="filter-type" title="Type" options={types.map(([value, label]) => ({
+                <FilterChips id="filter-type" title="Type" options={[["", "Everything"] as const, ...garmentTypes.filter(([tag]) => scoped.some((item) => item.tags.includes(tag) && (!gender || item.tags.includes(gender))))].map(([value, label]) => ({
                   label, href: href({ type: value || undefined, brand: undefined }), current: (type ?? "") === value,
                 }))} />
               )}

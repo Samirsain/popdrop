@@ -38,12 +38,12 @@ const day = 86_400_000;
 const sampleRates = { USD: 1, CAD: 1.38, NZD: 1.68 };
 const sampleOrders: [number, Market, OrderStatus, string, number][] = [
   [0, "US", "paid", "air-jordan-4-retro-tour-yellow", 2], [1, "CA", "paid", "casio-g-shock-ga2100-1a1", 1],
-  [1, "US", "pending", "fossil-raquel-mini-18mm", 1], [2, "US", "paid", "carhartt-wip-og-cargo-pant", 3],
-  [3, "NZ", "paid", "adidas-samba-og", 2], [5, "US", "paid", "stussy-8-ball-hoodie", 1],
+  [1, "US", "pending", "fossil-raquel-mini-18mm", 1], [2, "US", "paid", "coach-brooklyn-26-shoulder-bag", 3],
+  [3, "NZ", "paid", "adidas-samba-og", 2], [5, "US", "paid", "off-white-logo-detailed-drawstring-hoodie", 1],
   [5, "US", "paid", "air-jordan-4-retro-tour-yellow", 1], [8, "CA", "paid", "fossil-raquel-mini-18mm", 1],
   [11, "NZ", "pending", "casio-g-shock-ga2100-1a1", 1], [12, "US", "paid", "air-jordan-4-retro-tour-yellow", 1],
-  [15, "US", "paid", "adidas-samba-og", 2], [15, "CA", "paid", "carhartt-wip-og-cargo-pant", 1],
-  [19, "US", "paid", "stussy-8-ball-hoodie", 2], [24, "US", "paid", "fossil-raquel-mini-18mm", 1],
+  [15, "US", "paid", "adidas-samba-og", 2], [15, "CA", "paid", "coach-brooklyn-26-shoulder-bag", 1],
+  [19, "US", "paid", "off-white-logo-detailed-drawstring-hoodie", 2], [24, "US", "paid", "fossil-raquel-mini-18mm", 1],
   [32, "CA", "paid", "air-jordan-4-retro-tour-yellow", 1], [54, "NZ", "paid", "adidas-samba-og", 1],
   [71, "US", "paid", "casio-g-shock-ga2100-1a1", 2],
 ];

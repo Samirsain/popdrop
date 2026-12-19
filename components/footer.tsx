@@ -10,7 +10,7 @@ const groups = [
   { title: "Help", pages: [["Contact us", "/contact"], ["Shipping", "/shipping"], ["Returns", "/returns"], ["Questions", "/faq"]] },
   { title: "POPDROPS", pages: [["About", "/about"], ["Saved finds", "/saved"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
 ];
-const benefits = [[Tag, "30% under US retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"], [RefreshCw, "Easy returns"]] as const;
+const benefits = [[Tag, "30% under listed retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"], [RefreshCw, "Easy returns"]] as const;
 
 /**
  * The footer, after the owner's reference (public/graphics/image copy 4.png, 15 Dec 2026): warm ivory, the logo and one line
@@ -23,7 +23,7 @@ export function Footer({ showAccount }: { showAccount: boolean }) {
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" className="footer-logo" aria-label="POPDROPS home"><Image src="/brand/popdrops-primary-light.svg" alt="" width={628} height={112} /></Link>
-            <p>Curated fashion, sneakers, watches, glasses and more at 30% under US retail.</p>
+            <p>Curated fashion, bags, sneakers, watches, glasses and more at 30% under listed retail.</p>
           </div>
           {groups.map((group) => (
             <nav key={group.title} className="footer-group" data-group={group.title.toLowerCase()} aria-labelledby={`footer-${group.title}`}>

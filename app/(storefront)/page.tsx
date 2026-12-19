@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus, ShieldCheck, Sparkle, Tag, Truck } from "lucide-react";
 import { CategoryTiles } from "@/components/category-grid";
+import { HandbagBanner } from "@/components/handbag-banner";
 import { FestivalBand } from "@/components/home/festival-band";
 import { NewArrivals, ShopByMood } from "@/components/home-sections";
 import { HeroMotion, Reveal } from "@/components/motion/motion";
@@ -11,13 +12,13 @@ import { festivalOn } from "@/lib/festival";
 import { graphicSrc } from "@/lib/graphics";
 
 const featuredSlug = "new-balance-9060";
-const styledSlugs = ["stussy-8-ball-hoodie", "new-balance-9060", "timex-t80"];
-const heroPieceSlug = "aritzia-claudette-unreal-leather-jacket";
+const styledSlugs = ["jacquemus-denim-collared-button-up-jacket", "new-balance-9060", "timex-t80"];
+const heroPieceSlug = "prada-aimee-medium-shoulder-bag";
 const aisleList = shopCategories.map(({ label }, index) => index ? label.toLowerCase() : label).join(", ").replace(/, (?=[^,]+$)/, " and ");
 // Why POPDROPS: a real price card for one product shows how every price reads.
 const proofSlug = "new-balance-9060";
 const questions = [
-  ["How are POPDROPS prices set?", "Each product shows its brand’s listed US retail price beside the POPDROPS price. We price it 30% below that retail reference."],
+  ["How are POPDROPS prices set?", "Each product shows a listed retail price beside the POPDROPS price, and ours is 30% below it. The listed price comes from the brand’s US store or, where the product page says so, from a retailer."],
   ["Can I place a real order?", "This storefront is a preview. Checkout runs in test mode and no order ships."],
   ["Where can I see the available sizes?", "Choose from the sizes shown on each product page. Watches and other items sold without a size choice can be added directly."],
 ];
@@ -25,7 +26,7 @@ const questions = [
 /** Trending pieces, alternating aisles so the rail shows the whole store. */
 function justDropped(count: number) {
   const trending = collectionProducts("trending");
-  const lanes = ["fashion", "sneakers", "watches", "figures", "glasses"].map((category) => trending.filter((product) => product.category === category && product.slug !== featuredSlug));
+  const lanes = shopCategories.map(({ slug }) => trending.filter((product) => product.category === slug && product.slug !== featuredSlug));
   const mixed = [];
   for (let i = 0; mixed.length < count && i < trending.length; i++) for (const lane of lanes) if (lane[i] && mixed.length < count) mixed.push(lane[i]);
   return mixed;
@@ -33,12 +34,12 @@ function justDropped(count: number) {
 
 // The hero's logo marquee: carried brands only, so every logo leads to real products. Each SVG in public/brands is named
 // after the brand's slug (sources.json); the aspect is its viewBox and the height evens out the marks' visual weight.
-const heroLogos = [["Nike", 24 / 8.401, 26], ["adidas", 24 / 15.07, 34], ["New Balance", 24 / 11.542, 30], ["Carhartt WIP", 148.744 / 22.68, 19], ["Casio", 298 / 56.4, 18]] as const;
+const heroLogos = [["Nike", 24 / 8.401, 26], ["adidas", 24 / 15.07, 34], ["New Balance", 24 / 11.542, 30], ["Casio", 298 / 56.4, 18]] as const;
 const heroBrands = heroLogos.flatMap(([name, aspect, height]) => {
   const brand = brands.find((entry) => entry.name === name);
   return brand ? [{ name, slug: brand.slug, height, width: Math.round(aspect * height) }] : [];
 });
-const heroBenefits = [[Tag, "30% under US retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"]] as const;
+const heroBenefits = [[Tag, "30% under listed retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"]] as const;
 
 export default function HomePage() {
   const featured = findProduct(featuredSlug);
@@ -62,7 +63,7 @@ export default function HomePage() {
               <span className="hero-line" data-hero-line><span>Wear less.</span></span>
               <span className="hero-line hero-line-accent" data-hero-line><span>Mean <span className="hero-more">more.<svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 20C64 10 150 6 236 8" /></svg></span></span></span>
             </h1>
-            <p className="hero-sub" data-hero-fade>Fashion, sneakers, watches, glasses and action figures from brands you know, each 30% under its listed US retail price.</p>
+            <p className="hero-sub" data-hero-fade>Fashion, bags, sneakers, watches, glasses and action figures from brands you know, each 30% under its listed retail price.</p>
             <div className="hero-actions" data-hero-fade>
               <Link className="button button-primary" href="/shop">Shop collection <ArrowRight size={18} aria-hidden="true" /></Link>
               <Link className="button button-outline" href="/about">Our story</Link>
@@ -105,6 +106,8 @@ export default function HomePage() {
         </Reveal>
       </section>
 
+      <HandbagBanner />
+
       <ShopByMood moods={moods} />
 
       <section className="editorial-story" aria-labelledby="story-title">
@@ -113,7 +116,7 @@ export default function HomePage() {
             <div className="why-copy">
               <p className="kicker"><span className="num">03</span> — The standard</p>
               <h2 id="story-title" className="display-head" data-reveal>Why<br />POPDROPS</h2>
-              <p className="why-statement" data-reveal>Fashion, sneakers, watches, glasses and collector figures from brands you know, with the brand&apos;s own US retail price right beside ours.</p>
+              <p className="why-statement" data-reveal>Fashion, bags, sneakers, watches, glasses and collector figures from brands you know, with the listed retail price right beside ours.</p>
             </div>
             {proof && (
               <figure className="why-proof">
@@ -132,7 +135,7 @@ export default function HomePage() {
           <dl className="why-stats">
             <div><dt>Real products, photographed as sold</dt><dd className="num">{products.length}</dd></div>
             <div><dt>Brands you already know</dt><dd className="num">{brands.length}</dd></div>
-            <div><dt>Under the brand&apos;s US retail</dt><dd className="num">30%</dd></div>
+            <div><dt>Under listed retail</dt><dd className="num">30%</dd></div>
             <div><dt>Aisles: {aisleList}</dt><dd className="num">{shopCategories.length}</dd></div>
           </dl>
         </Reveal>

@@ -1,12 +1,13 @@
 import { festival, festivalOn, salePrice } from "./festival.ts";
 
-/** The store's aisles. `aisle` is the number on the aisle sign; `image` is the fallback photo for its graphic slot. */
+/** The store's aisles. `aisle` is the number on the aisle sign. */
 export const categories = [
-  { slug: "fashion", aisle: "01", label: "Fashion", image: "carhartt-wip-og-cargo-pant", detail: "Tops and bottoms, men and women", description: "Hoodies, jackets, pants and skirts from Carhartt WIP, adidas, Free People, SKIMS and more." },
-  { slug: "sneakers", aisle: "02", label: "Footwear", image: "air-jordan-4-retro-tour-yellow", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
-  { slug: "watches", aisle: "03", label: "Watches", image: "casio-g-shock-ga2100-1a1", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
-  { slug: "figures", aisle: "04", label: "Action Figures", image: "medicom-mafex-no-185-spider-man-classic-costume", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
-  { slug: "glasses", aisle: "05", label: "Glasses", image: "sunski-tango", detail: "Ray-Ban, Oakley, QUAY, Sunski, Le Specs", description: "Sunglasses and readers from Ray-Ban, Oakley, QUAY, Sunski, Le Specs, Blenders, Shady Rays and eyebobs." },
+  { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, hoodies, knits and dresses from Burberry, Balenciaga, Zimmermann, Jacquemus, Moncler Grenoble and more." },
+  { slug: "sneakers", aisle: "02", label: "Footwear", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
+  { slug: "watches", aisle: "03", label: "Watches", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
+  { slug: "figures", aisle: "04", label: "Action Figures", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
+  { slug: "glasses", aisle: "05", label: "Glasses", detail: "Ray-Ban, Oakley, QUAY, Sunski, Le Specs", description: "Sunglasses and readers from Ray-Ban, Oakley, QUAY, Sunski, Le Specs, Blenders, Shady Rays and eyebobs." },
+  { slug: "bags", aisle: "06", label: "Bags", detail: "Gucci, Prada, Miu Miu, Burberry, Coach", description: "Shoulder bags and totes from Gucci, Prada, Miu Miu, Burberry and Coach." },
 ] as const;
 
 export type Category = (typeof categories)[number]["slug"];
@@ -39,7 +40,6 @@ export type Product = {
 };
 
 // Values are integer US cents.
-const apparelSizes = ["XS", "S", "M", "L", "XL"];
 const sneakerSizes = ["US 5", "US 6", "US 7", "US 8", "US 9", "US 10", "US 11"];
 
 const slugify = (name: string) =>
@@ -68,52 +68,51 @@ const colourGallery = (slug: string, id: string, label: string, count: number): 
 };
 
 type Spec = [label: string, value: string];
-const skimsSizes = ["XXS", "XS", "S", "M", "L", "XL", "2X", "3X", "4X"];
 const gs = (brand: string, ...rest: Spec[]): Spec[] => [["Brand", brand], ...rest];
 
-/** Fashion drop (Dec 2026 upper/bottom wear sheets): [slug, photo count, spec rows, confirmed sizes]. */
+/**
+ * Fashion (Cettire_Fashion_Products.md, collected 19 Dec 2026): [slug, photo count, spec rows, sizes in stock at that check].
+ * Sizes use each brand's own system, so a size row names it when it isn't plain XS to XXL.
+ */
 const fashionExtras: Record<string, Partial<Product>> = Object.fromEntries(([
-  ["stussy-8-ball-hoodie", 2, gs("Stüssy", ["Colour", "Black"])],
-  ["adidas-chinese-new-year-jacket", 7, gs("adidas", ["Style", "KR0295"], ["Colour", "Grey"])],
-  ["fear-of-god-essentials-90s-hoodie", 4, gs("Fear of God ESSENTIALS", ["Style", "FALF-MK123"], ["Colour", "Washed Iron Grey"], ["Sizes", "XS–XXXL"]), ["XS", "S", "M", "L", "XL", "XXL", "XXXL"]],
-  ["kith-tilden-polo", 5, gs("Kith", ["Style", "KHM033366-001"], ["Colour", "Black"])],
-  ["polo-ralph-lauren-striped-logo-rugby", 4, gs("Polo Ralph Lauren", ["Fit", "Classic"])],
-  ["carhartt-wip-jace-shirt-jacket", 6, gs("Carhartt WIP", ["Product code", "I037871_01_17"], ["Colour", "Blue (Destroy Wash)"])],
-  ["adidas-dill-aop-polar-fleece-jacket", 3, gs("adidas", ["Style", "LI6967"], ["Colour", "Multicolor"])],
-  ["adidas-arsenal-spzl-f-c-track-top", 8, gs("adidas", ["Style", "KV4427"], ["Colour", "Blue"])],
-  ["carhartt-wip-hooded-sweatshirt-jacket", 6, gs("Carhartt WIP", ["Colour", "Dark Navy (Stone Washed)"])],
-  ["adidas-animal-print-essentials-bomber", 7, gs("adidas", ["Style", "LJ4586"], ["Colour", "Aurora Black"])],
-  ["free-people-fitted-velvet-military-jacket", 4, gs("Free People", ["Fabric", "Velvet"])],
-  ["i-am-gia-vrai-jacket", 5, gs("I.AM.GIA", ["Style", "IAMR-WO35"], ["Colour", "Plum"], ["Sizes", "XXS–XL"]), ["XXS", ...apparelSizes]],
-  ["aritzia-claudette-unreal-leather-jacket", 7, gs("Aritzia", ["Style", "128029009"], ["Fabric", "UnReal faux leather"])],
-  ["adidas-originals-zebra-faux-fur-jacket", 7, gs("adidas Originals", ["Style", "LI8348"], ["Colour", "Black"])],
-  ["abercrombie-slim-zip-faux-suede-jacket", 5, gs("Abercrombie & Fitch", ["Style", "63260837"])],
-  ["free-people-blair-faux-suede-sierra-jacket", 5, gs("Free People", ["Style", "FREE-WO970"], ["Colour", "Chocolate Torte"], ["Sizes", "XS–XL"])],
-  ["skims-teddy-boxy-zip-up-jacket", 8, gs("SKIMS", ["Colour", "Fog"], ["Sizes", "XXS–4X"]), skimsSizes],
-  ["lauren-ralph-lauren-cable-knit-cardigan", 5, gs("Lauren Ralph Lauren", ["Colour", "Lauren Navy"])],
-  ["bardot-petro-cropped-faux-fur-jacket", 5, gs("Bardot", ["Style", "BARD-WO168"], ["Colour", "Black"], ["Sizes", "XS–XL"])],
-  ["abercrombie-wool-blend-barn-jacket", 5, gs("Abercrombie & Fitch", ["Style", "63616565"])],
-  ["carhartt-wip-single-knee-pant", 6, gs("Carhartt WIP", ["Product code", "I032024_89_06"], ["Colour", "Black (Stone Washed)"])],
-  ["essentials-textured-nylon-drawstring-pant", 3, gs("Fear of God ESSENTIALS", ["Colour", "Vintage Black"])],
-  ["fear-of-god-essentials-classic-fleece-sweatpant", 2, gs("Fear of God ESSENTIALS", ["Style", "RW00357"], ["Colour", "Washed Iron Grey"], ["Sizes", "XS–XXL, 1X–3X"]), ["XS", "S", "M", "L", "XL", "XXL", "1X", "2X", "3X"]],
-  ["carhartt-wip-landon-pant", 2, gs("Carhartt WIP", ["Product code", "I032297_3TG_02"], ["Colour", "Hamilton Brown (Rinsed)"])],
-  ["polo-ralph-lauren-relaxed-fit-pleated-chino", 4, gs("Polo Ralph Lauren", ["Style", "0040960148"], ["Colour", "Café Tan"], ["Fit", "Relaxed"])],
-  ["carhartt-wip-brandon-pant", 6, gs("Carhartt WIP", ["Product code", "I035893_01_01"], ["Colour", "Blue (Rigid)"])],
-  ["carhartt-wip-og-cargo-pant", 6, gs("Carhartt WIP", ["Product code", "I037585_89_06"], ["Colour", "Black (Stone Washed)"])],
-  ["adidas-arsenal-spzl-f-c-track-pant", 8, gs("adidas", ["Style", "KV4428"], ["Colour", "Blue"])],
-  ["carhartt-wip-chase-sweat-pant", 4, gs("Carhartt WIP", ["Product code", "I037458_00M_XX"], ["Colour", "Grey Heather / Gold"])],
-  ["adidas-x-song-for-the-mute-adi008-track-pants", 3, gs("adidas x Song for the Mute", ["Style", "LD1953"], ["Colour", "Black"])],
-  ["free-people-midnight-mirage-maxi-slip-skirt", 4, gs("Free People", ["Style", "114091192"], ["Colour", "Silver Mist Combo"])],
-  ["i-am-gia-mazzie-pant", 6, gs("I.AM.GIA", ["Style", "IAMR-WP78"], ["Colour", "Black"], ["Sizes", "XXS–XXL"]), ["XXS", ...apparelSizes, "XXL"]],
-  ["adidas-adilenium-season-6-baggy-denim-pants", 6, gs("adidas", ["Style", "LH1953"], ["Colour", "Black"])],
-  ["abercrombie-no-fade-high-rise-wide-leg-trouser-jean", 7, gs("Abercrombie & Fitch", ["Style", "63328437"], ["Colour", "Black"], ["Lengths", "Extra Short–Extra Long"])],
-  ["kith-women-crosley-cupro-pant", 5, gs("Kith", ["Style", "KHWA060081-001"], ["Colour", "Black"])],
-  ["skims-sweater-knit-cable-straight-leg-pant", 4, gs("SKIMS", ["Style", "BT-PNT-13392W-FOG"], ["Colour", "Fog"], ["Sizes", "XXS–4X"]), skimsSizes],
-  ["lauren-ralph-lauren-pleated-jersey-wide-leg-pant", 9, gs("Lauren Ralph Lauren", ["Style", "0079519351"], ["Colour", "Black"])],
-  ["bardot-azzura-satin-skirt", 4, gs("Bardot", ["Style", "BARD-WQ87"], ["Colour", "Ivory"], ["Sizes", "US 2–12"]), ["US 2", "US 4", "US 6", "US 8", "US 10", "US 12"]],
-  ["abercrombie-sloane-wool-blend-wide-leg-pant", 6, gs("Abercrombie & Fitch", ["Style", "63504017"], ["Colour", "Heathered Gray"])],
-] as [string, number, Spec[], string[]?][]).map(([slug, count, details, variants]) =>
-  [slug, { images: gallery(slug, count), details, ...(variants && { variants }) }]));
+  ["zimmermann-crochet-long-sleeve-midi-dress", 4, gs("Zimmermann", ["Style", "1579DRS2710"], ["Colour", "Cream"], ["Sizing", "Zimmermann 0–4"]), ["1", "2"]],
+  ["zimmermann-echo-floral-maxi-dress", 3, gs("Zimmermann", ["Style", "0375DRS272"], ["Colour", "Blue Jacobean"], ["Sizing", "Zimmermann 00–4"]), ["00", "0", "1", "2", "3"]],
+  ["zimmermann-wrap-ruffled-midi-dress", 2, gs("Zimmermann", ["Style", "8066DC27R0"], ["Colour", "Pink"], ["Fabric", "Silk"], ["Sizing", "Zimmermann 0–4"]), ["0", "1", "2", "3"]],
+  ["jacquemus-denim-collared-button-up-jacket", 5, gs("Jacquemus", ["Style", "JAW00027AD00038"], ["Colour", "Light blue"], ["Sizing", "French"]), ["FR 34", "FR 36", "FR 38", "FR 40", "FR 42"]],
+  ["jacquemus-paloma-pleated-midi-skirt", 2, gs("Jacquemus", ["Style", "26HSKW00691BW00369990"], ["Colour", "Black"], ["Fabric", "Velvet"], ["Sizing", "French"]), ["FR 34", "FR 36", "FR 38", "FR 40"]],
+  ["self-portrait-guipure-lace-maxi-dress", 5, gs("Self-Portrait", ["Style", "PF26-107M"], ["Colour", "Burgundy"], ["Fabric", "Guipure lace"], ["Sizing", "UK"]), ["UK 12", "UK 14"]],
+  ["self-portrait-feather-trim-halterneck-mini-dress", 4, gs("Self-Portrait", ["Style", "AW26-002S-Y"], ["Colour", "Yellow"], ["Fabric", "Taffeta, feather trim"], ["Sizing", "UK"]), ["UK 10", "UK 12"]],
+  ["acne-studios-layered-hem-knitted-sweater", 4, gs("Acne Studios", ["Style", "A60707-AAX"], ["Colour", "Dark green, burgundy layer"]), ["XS", "S", "M", "L"]],
+  ["max-mara-studio-mstassenzi-single-breasted-blazer", 3, gs("Max Mara Studio", ["Style", "2626046021600"], ["Colour", "Black"], ["Fabric", "Virgin wool"], ["Sizing", "Italian"]), ["IT 36", "IT 38", "IT 40", "IT 42", "IT 44", "IT 46", "IT 48", "IT 50"]],
+  ["valentino-floral-embroidered-tassel-detailed-blouse", 2, gs("Valentino", ["Style", "8B3AEBB69W2"], ["Colour", "Green"], ["Sizing", "Italian"]), ["IT 44"]],
+  ["balenciaga-logo-embroidered-medium-fit-hoodie", 4, gs("Balenciaga", ["Style", "851238TTVJ2"], ["Colour", "Cream"], ["Fit", "Medium"]), ["XS", "S", "M"]],
+  ["stone-island-logo-embroidered-short-sleeved-polo-shirt", 3, gs("Stone Island", ["Style", "L2S152200002S0039"], ["Colour", "Black"]), ["S", "L", "XL"]],
+  ["off-white-logo-detailed-drawstring-hoodie", 3, gs("Off-White", ["Style", "44OWOS26K074"], ["Colour", "Black"]), ["XS", "S", "M", "L", "XL", "XXL"]],
+  ["palm-angels-logo-printed-hoodie", 3, gs("Palm Angels", ["Style", "PAMBB003FL007"], ["Colour", "Off-white"]), ["S", "M", "L", "XL"]],
+  ["moncler-grenoble-fellberg-hooded-down-jacket", 4, gs("Moncler Grenoble", ["Style", "L20971A00027597S5"], ["Colour", "Beige brown"], ["Fill", "Down"], ["Sizing", "Moncler 1–6"]), ["1", "2", "3", "4", "5", "6"]],
+  ["burberry-check-trim-zipped-track-jacket", 4, gs("Burberry", ["Style", "8110563"], ["Colour", "Black"]), ["S"]],
+  ["polo-ralph-lauren-beaton-quilted-jacket", 5, gs("Polo Ralph Lauren", ["Style", "710847071002"], ["Colour", "Black"]), ["S", "M", "L", "XL"]],
+  ["amiri-western-track-jacket", 3, gs("Amiri", ["Style", "AM426JA073"], ["Colour", "Black"]), ["S", "M", "L", "XL", "XXL"]],
+  ["kenzo-tiger-back-zip-hoodie", 5, gs("Kenzo", ["Style", "FG65HO2764MX"], ["Colour", "Light grey"], ["Fabric", "Herringbone cotton"]), ["S", "M", "L", "XL"]],
+  ["giorgio-armani-textured-mandarin-collar-jacket", 1, gs("Giorgio Armani", ["Style", "GM004024TE10045"], ["Colour", "Navy"], ["Sizing", "Italian"]), ["IT 48", "IT 50", "IT 52"]],
+] as [string, number, Spec[], string[]][]).map(([slug, count, details, variants]) => [slug, { images: gallery(slug, count), details, variants }]));
+
+/**
+ * Bags (same file): [slug, photo count, spec rows]. Photo 1 is the bag cut out of its studio shot onto white (rembg), so every card
+ * reads the same. Pack photos of a different model or from replica sellers are left out.
+ */
+const bagExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["gucci-gg-marmont-medium-shoulder-bag", 2, gs("Gucci", ["Style", "837267AAE38"], ["Colour", "Pink"], ["Size", "26 × 15 × 7cm"], ["Strap", "56cm"])],
+  ["gucci-1955-horsebit-gg-supreme-shoulder-bag", 2, gs("Gucci", ["Style", "602204 92TCG 8563"], ["Colour", "Beige and brown GG Supreme"], ["Size", "25 × 18 × 8cm"], ["Strap", "25–45cm, adjustable"])],
+  ["prada-aimee-medium-shoulder-bag", 3, gs("Prada", ["Style", "1BC229"], ["Colour", "Brown"], ["Size", "31.5 × 18.5 × 10.5cm"])],
+  ["prada-arque-small-shoulder-bag", 3, gs("Prada", ["Style", "1BC274"], ["Colour", "White"], ["Size", "25 × 20.5 × 7.5cm"])],
+  ["miu-miu-wander-matelasse-shoulder-bag", 2, gs("Miu Miu", ["Style", "5BC125"], ["Colour", "White"], ["Quilting", "Matelassé"])],
+  ["miu-miu-ivy-logo-tote-bag", 2, gs("Miu Miu", ["Style", "5BA352"], ["Colour", "Brown"], ["Size", "21.5 × 24cm"])],
+  ["burberry-medium-checked-tote-bag", 2, gs("Burberry", ["Style", "8105768"], ["Colour", "Lichen"], ["Size", "39 × 32 × 19cm"], ["Handle drop", "21cm"])],
+  ["burberry-checked-small-pocket-bag", 3, gs("Burberry", ["Style", "8128432"], ["Colour", "Check and brown"], ["Size", "32 × 39 × 12cm"], ["Strap", "32–48cm, adjustable"])],
+  ["coach-tabby-quilted-chained-shoulder-bag", 1, gs("Coach", ["Style", "CAF55"], ["Colour", "Black"], ["Size", "26 × 17 × 9cm"])],
+  ["coach-brooklyn-26-shoulder-bag", 2, gs("Coach", ["Style", "CFT34"], ["Colour", "Black"])],
+] as [string, number, Spec[]][]).map(([slug, count, details]) => [slug, { images: gallery(slug, count), details }]));
 
 /**
  * Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack.
@@ -176,6 +175,7 @@ const productExtras: Record<string, Partial<Product>> = {
   ...fashionExtras,
   ...figureExtras,
   ...glassesExtras,
+  ...bagExtras,
   "fossil-carraway-30mm": {
     description: "Carraway takes its cues from mid-century dress watches. The rectangular gold-tone stainless steel case curves to sit close to the wrist, and the two-layered dial with Roman numerals reads at a glance. The brown croco-embossed leather strap has a soft nubuck lining and softens with wear. Quartz movement means no winding. Fine in the rain and while washing hands; not made for diving.",
     images: gallery("fossil-carraway-30mm", 4),
@@ -415,53 +415,51 @@ const productExtras: Record<string, Partial<Product>> = {
 };
 
 const realProducts: Product[] = [
-  ...drop("fashion", ["men", "tops"], apparelSizes, [
-    ["Stüssy 8 Ball Hoodie", "Relaxed black fleece hoodie with screen-printed 8 Ball graphics on the front and back.", 130, "https://www.stussy.com/products/1925103-8-ball-hoodie-black?variant=67803038285920", 1],
-    ["adidas Chinese New Year Jacket", "Grey heritage sportswear jacket with traditional knot closures.", 150, "https://www.adidas.com/us/chinese-new-year-jacket/KR0295.html", 1],
-    ["Fear of God ESSENTIALS 90s Hoodie", "Washed Iron Grey hoodie with a vintage-style graphic.", 170, "https://www.revolve.com/fear-of-god-essentials-90s-hoodie-in-washed-iron-grey/dp/FALF-MK123/?d=Mens"],
-    ["Kith Tilden Polo", "Black cotton-knit polo with a Kith Crest embroidered at the chest.", 165, "https://kith.com/products/khm033366-001", 1],
-    ["Polo Ralph Lauren Striped Logo Rugby", "Classic-fit striped rugby shirt with heritage Polo branding.", 148, "https://www.ralphlauren.com/men-clothing-rugby-shirts/classic-fit-striped-logo-rugby-shirt/609713.html"],
-    ["Carhartt WIP Jace Shirt Jacket", "Unlined 13.5 oz cotton denim shirt jacket in Blue Destroy Wash, with a flap chest pocket.", 198, "https://us.carhartt-wip.com/en-us/products/jace-shirt-jac-blue-destroy-wash-100"],
-    ["adidas Dill AOP Polar Fleece Jacket", "Multicolor all-over-print polar fleece jacket.", 140, "https://www.adidas.com/us/dill-aop-polar-fleece-jacket/LI6967.html"],
-    ["adidas Arsenal SPZL F.C. Track Top", "Blue Arsenal track top from the adidas Spezial line.", 200, "https://www.adidas.com/us/arsenal-spzl-f.c.-track-top/KV4427.html"],
-    ["Carhartt WIP Hooded Sweatshirt Jacket", "Loose-fit zip hoodie in heavyweight 450 g/m² cotton-blend fleece, stone-washed Dark Navy, with graphic patches.", 198, "https://us.carhartt-wip.com/en-us/products/hooded-wip-sweat-jacket-dark-navy-stone-washed-283"],
-    ["adidas Animal Print Essentials Bomber", "Purple bomber jacket with an animal print.", 150, "https://www.adidas.com/us/animal-print-essentials-bomber-jacket/LJ4586.html"],
+  // Fashion and bags (Cettire_Fashion_Products.md, collected 19 Dec 2026): the reference price is the one Cettire showed, in US dollars.
+  ...drop("fashion", ["women", "dresses"], undefined, [
+    ["Zimmermann Crochet Long Sleeve Midi Dress", "Cream pointelle-knit midi dress with sheer long sleeves, fluted cuffs and a scalloped hem.", 1022.78, "https://www.cettire.com/products/zimmermann-fairlight-pointelle-midi-dress-971470562", 1],
+    ["Self-Portrait Guipure Lace Maxi Dress", "Burgundy guipure lace maxi dress with short sleeves, a fitted waist and a fluted hem.", 562.27, "https://www.cettire.com/products/self-portrait-guipure-lace-maxi-dress-971607248/", 1],
+    ["Zimmermann Echo Floral Maxi Dress", "Button-front maxi dress in a blue Jacobean floral, with a band collar and full sleeves.", 1000.81, "https://www.cettire.com/products/zimmermann-echo-floral-maxi-dress-971615111/"],
+    ["Zimmermann Wrap Ruffled Midi Dress", "Pink silk wrap dress with blouson sleeves and a ruffle down the skirt.", 613.07, "https://www.cettire.com/products/zimmermann-wrap-ruffled-midi-dress-971249635/"],
+    ["Self-Portrait Feather-Trim Halterneck Mini Dress", "Pale yellow taffeta mini dress with a halter neck, an open back and a feather hem.", 605.79, "https://www.cettire.com/products/self-portrait-feather-trim-halterneck-mini-dress-968033849/"],
   ]),
-  ...drop("fashion", ["women", "tops"], apparelSizes, [
-    ["Free People Fitted Velvet Military Jacket", "Fitted velvet jacket with military-inspired details.", 198, "https://www.freepeople.com/shop/fitted-velvet-military-jacket2/?color=020", 1],
-    ["I.AM.GIA Vrai Jacket", "Statement jacket in plum.", 155, "https://www.revolve.com/iamgia-vrai-jacket-in-plum/dp/IAMR-WO35/?d=Womens", 1],
-    ["Aritzia Claudette UnReal Leather Jacket", "Collarless jacket in Aritzia's UnReal faux leather.", 58.99, "https://www.aritzia.com/us/en/product/claudette-jacket/128029009.html", 1],
-    ["adidas Originals Zebra Faux Fur Jacket", "Black faux fur jacket with a bold zebra pattern.", 150, "https://www.adidas.com/us/zebra-faux-fur-jacket/LI8348.html"],
-    ["Abercrombie Slim Zip Faux Suede Jacket", "Short, slim faux suede jacket with a zip front, fold-down collar and side pockets.", 130, "https://www.abercrombie.com/shop/us/p/slim-zip-vegan-suede-jacket-63260837?seq=03"],
-    ["Free People Blair Faux Suede Sierra Jacket", "Retro faux suede jacket in Chocolate Torte.", 168, "https://www.revolve.com/free-people-x-we-the-free-blair-faux-suede-sierra-jacket-in-chocolate-torte/dp/FREE-WO970/?d=Womens"],
-    ["SKIMS Teddy Boxy Zip-Up Jacket", "Boxy zip-up in soft Fog teddy fabric with a mock neck and adjustable bungee hem.", 168, "https://skims.com/products/teddy-boxy-zip-up-jacket-fog"],
-    ["Lauren Ralph Lauren Cable-Knit Cardigan", "Cable-knit cotton-blend cardigan in Lauren Navy.", 165, "https://www.ralphlauren.com/women-clothing-sweaters/cable-knit-cotton-blend-cardigan/0081142564.html"],
-    ["Bardot Petro Cropped Faux Fur Jacket", "Cropped black faux fur jacket.", 169, "https://www.revolve.com/bardot-petro-cropped-faux-fur-jacket-in-black/dp/BARD-WO168/?d=Womens"],
-    ["Abercrombie Wool-Blend Barn Jacket", "Relaxed wool-blend barn jacket with a corduroy collar and front pockets.", 180, "https://www.abercrombie.com/shop/us/p/wool-blend-barn-jacket-63616565?seq=01"],
+  ...drop("fashion", ["women", "jackets"], undefined, [
+    ["Jacquemus Denim Collared Button-Up Jacket", "Light blue denim jacket with rounded sleeves, flap chest pockets and a cropped, boxy cut.", 487.96, "https://www.cettire.com/products/jacquemus-denim-jacket-953272697/", 1],
+    ["Max Mara Studio Mstassenzi Single-Breasted Blazer", "Two-button black blazer in virgin wool, with notch lapels and flap pockets.", 329.9, "https://www.cettire.com/products/max-mara-studio-mstassenzi-single-breasted-blazer-966518743/"],
   ]),
-  ...drop("fashion", ["men", "bottoms"], apparelSizes, [
-    ["Carhartt WIP Single Knee Pant", "Relaxed straight-fit work pant in 13.5 oz black stone-washed denim. Pairs with the Stüssy 8 Ball Hoodie.", 165, "https://us.carhartt-wip.com/en-us/products/single-knee-pant-black-stone-washed-142"],
-    ["ESSENTIALS Textured Nylon Drawstring Pant", "Relaxed textured-nylon pant in Vintage Black with a drawstring waist and side pockets. Pairs with the adidas Chinese New Year Jacket.", 185, "https://kith.com/collections/mens-apparel/products/ess130sp268671f-103"],
-    ["Fear of God ESSENTIALS Classic Fleece Sweatpant", "Classic fleece sweatpant in Washed Iron Grey with a drawstring waist and cuffed hems. Pairs with the ESSENTIALS 90s Hoodie.", 150, "https://fearofgod.com/products/essentials-classic-fleece-sweatpant-rw00357-washed-iron-grey"],
-    ["Carhartt WIP Landon Pant", "Loose tapered pant in Hamilton Brown cotton corduroy. Pairs with the Kith Tilden Polo.", 165, "https://us.carhartt-wip.com/en-us/products/landon-pant-wip-h-brown-rinsed-1335"],
-    ["Polo Ralph Lauren Relaxed Fit Pleated Chino", "Relaxed-fit pleated chino in Cafe Tan. Pairs with the Striped Logo Rugby.", 148, "https://www.ralphlauren.com/men-clothing-pants/relaxed-fit-pleated-chino/0040960148.html"],
-    ["Carhartt WIP Brandon Pant", "Loose straight-fit pant in rigid blue 13.5 oz cotton denim. Pairs with the Jace Shirt Jacket.", 118, "https://us.carhartt-wip.com/en-us/products/brandon-pant-blue-rigid-60"],
-    ["Carhartt WIP OG Cargo Pant", "Relaxed cargo pant in black stone-washed cotton ripstop with double-layer knees. Pairs with the Dill AOP Polar Fleece Jacket.", 138, "https://us.carhartt-wip.com/en-us/products/og-cargo-pant-black-stone-washed-45"],
-    ["adidas Arsenal SPZL F.C. Track Pant", "Blue Arsenal track pant that matches the Spezial track top.", 150, "https://www.adidas.com/us/arsenal-spzl-f.c.-track-pant/KV4428.html", 1],
-    ["Carhartt WIP Chase Sweat Pant", "Cuffed sweat pant in Grey Heather with gold detailing. Pairs with the Hooded Sweatshirt Jacket.", 115, "https://us.carhartt-wip.com/en-us/products/chase-sweat-pant-grey-heather-gold-44"],
-    ["adidas x Song for the Mute ADI008 Track Pants", "Black track pants with white side stripes from the adidas x Song for the Mute collaboration. Pairs with the Animal Print Essentials Bomber.", 130, "https://www.adidas.com/us/song-for-the-mute-adi008-track-pants/LD1953.html"],
+  ...drop("fashion", ["women", "tops"], undefined, [
+    ["Acne Studios Layered Hem Knitted Sweater", "Dark green sweater with a burgundy ruffled layer at the neck, cuffs and hem.", 481.11, "https://www.cettire.com/products/acne-studios-layered-hem-knitted-sweater-969614303/", 1],
+    ["Valentino Floral Embroidered Tassel Detailed Blouse", "Green striped peasant blouse with floral embroidery, full sleeves and tasselled ties.", 3110.23, "https://www.cettire.com/products/valentino-floral-embroidered-peasant-top-962927829/"],
   ]),
-  ...drop("fashion", ["women", "bottoms"], apparelSizes, [
-    ["Free People Midnight Mirage Maxi Slip Skirt", "Lace maxi slip skirt in Silver Mist Combo, cut from a sheer fabric. Pairs with the Fitted Velvet Military Jacket.", 128, "https://www.freepeople.com/shop/midnight-mirage-maxi-slip-skirt/?color=001&type=REGULAR", 1],
-    ["I.AM.GIA Mazzie Pant", "Black faux leather pant with floral embroidery. Pairs with the Vrai Jacket.", 120, "https://www.revolve.com/iamgia-mazzie-pant-in-black/dp/IAMR-WP78/?d=Womens", 1],
-    ["Aritzia Effortless Pant", "Black wide-leg trouser in Aritzia's Eversential fabric. Pairs with the Claudette UnReal Leather Jacket.", 148, "https://www.aritzia.com/us/en/product/the-effortless-pant%E2%84%A2/104141038.html", 1],
-    ["adidas Adilenium Season 6 Baggy Denim Pants", "Black baggy denim pants. Pairs with the Zebra Faux Fur Jacket.", 100, "https://www.adidas.com/us/adilenium-season-6-baggy-denim-pants/LH1953.html"],
-    ["Abercrombie No Fade High Rise Wide Leg Trouser Jean", "High-rise wide-leg jean in a no-fade black wash with trouser pockets. Pairs with the Slim Zip Faux Suede Jacket.", 75, "https://www.abercrombie.com/shop/us/p/high-rise-wide-leg-jean-63328437?seq=42"],
-    ["Kith Women Crosley Cupro Pant", "Black cupro-jersey pant with a flat waistband and seam pockets. Pairs with the Blair Faux Suede Sierra Jacket.", 175, "https://kith.com/products/khwa060081-001"],
-    ["SKIMS Sweater Knit Cable Straight Leg Pant", "Straight-leg cable-knit pant in Fog with a ribbed drawcord waist. Pairs with the Teddy Boxy Zip-Up Jacket.", 118, "https://skims.com/products/sweater-knit-cable-straight-leg-pant-fog"],
-    ["Lauren Ralph Lauren Pleated Jersey Wide-Leg Pant", "Black pleated jersey wide-leg pant. Pairs with the Cable-Knit Cardigan.", 198, "https://www.ralphlauren.com/women-clothing-pants/pleated-stretch-jersey-wide-leg-pant/0079519351.html"],
-    ["Bardot Azzura Satin Skirt", "Ivory satin skirt. Pairs with the Petro Cropped Faux Fur Jacket.", 119, "https://www.revolve.com/bardot-azzura-satin-skirt-in-ivory/dp/BARD-WQ87/?d=Womens"],
-    ["Abercrombie Sloane Wool-Blend Wide Leg Pant", "Ultra-high-rise tailored wide-leg pant in heather grey wool blend. Pairs with the Wool-Blend Barn Jacket.", 110, "https://www.abercrombie.com/shop/us/p/a-and-f-sloane-wool-blend-tailored-wide-leg-pant-63504017?seq=02"],
+  ...drop("fashion", ["women", "bottoms"], undefined, [
+    // Cettire showed this one only in Australian dollars: A$1,282.00 at 1.5477 to the US dollar (open.er-api.com, 19 Dec 2026).
+    ["Jacquemus Paloma Pleated Midi Skirt", "Black velvet skirt with a sculpted hip and pleated panels at the hem.", 828.32, "https://www.cettire.com/au/products/jacquemus-paloma-pleated-midi-skirt-971656860"],
+  ]),
+  ...drop("fashion", ["men", "jackets"], undefined, [
+    ["Moncler Grenoble Fellberg Hooded Down Jacket", "Quilted down ski jacket in beige brown, with a high hood, zip pockets and inner cuffs.", 1282.89, "https://www.cettire.com/products/moncler-grenoble-fellberg-hooded-down-jacket-970601031/", 1],
+    ["Polo Ralph Lauren Beaton Quilted Jacket", "Black diamond-quilted field jacket with a corduroy collar and flap pockets.", 503.36, "https://www.cettire.com/products/polo-ralph-lauren-beaton-quilted-jacket-971121565/", 1],
+    ["Amiri Western Track Jacket", "Black track jacket with white Western piping and script logo embroidery.", 584.25, "https://www.cettire.com/products/amiri-western-track-jacket-968656236/"],
+    ["Burberry Check Trim Zipped Track Jacket", "Black zip track jacket with Burberry check tape down each sleeve.", 957.15, "https://www.cettire.com/products/burberry-check-trim-zipped-track-jacket-952635840/"],
+    ["Giorgio Armani Textured Mandarin Collar Jacket", "Navy textured jacket with a Mandarin collar, four buttons and patch pockets.", 1241.68, "https://www.cettire.com/products/giorgio-armani-textured-mandarin-collar-jacket-969504328/"],
+  ]),
+  ...drop("fashion", ["men", "tops"], undefined, [
+    ["Kenzo Tiger Back Zip Hoodie", "Light grey herringbone cotton zip hoodie with a jumping tiger across the back.", 395.95, "https://www.cettire.com/products/kenzo-tiger-back-zip-hoodie-968358794/", 1],
+    ["Off-White Logo Detailed Drawstring Hoodie", "Black hoodie with a small chest logo and a lightning-bolt Arrow print on the back.", 329.8, "https://www.cettire.com/products/off-white-logo-detailed-drawstring-hoodie-969465863/"],
+    ["Palm Angels Logo Printed Hoodie", "Off-white hoodie with the Palm Angels logo printed across the chest.", 251.61, "https://www.cettire.com/products/palm-angels-logo-print-hoodie-969336140/"],
+    ["Balenciaga Logo Embroidered Medium Fit Hoodie", "Cream medium-fit hoodie with the logo embroidered at the chest and across the back.", 619.99, "https://www.cettire.com/products/balenciaga-logo-embroidered-medium-fit-hoodie-963573209/"],
+    ["Stone Island Logo Embroidered Short Sleeved Polo Shirt", "Black short-sleeved polo with the Stone Island star and script embroidered at the chest.", 191.75, "https://www.cettire.com/products/stone-island-logo-embroidered-short-sleeved-polo-shirt-969386140/"],
+  ]),
+  ...drop("bags", ["women"], undefined, [
+    ["Gucci 1955 Horsebit GG Supreme Shoulder Bag", "GG Supreme canvas shoulder bag with brown leather trim and the gold-tone Horsebit on the flap.", 2302.13, "https://www.cettire.com/products/gucci-1955-horsebit-gg-supreme-shoulder-bag-93032517/", 1],
+    ["Coach Tabby Quilted Chained Shoulder Bag", "Black quilted leather Tabby with a gold-tone C clasp, a chain and a leather strap.", 642.14, "https://www.cettire.com/products/coach-tabby-quilted-chained-shoulder-bag-951358490/", 1],
+    ["Prada Aimée Medium Shoulder Bag", "Curved shoulder bag in burnished brown leather, with a slim handle and a key holder.", 2548.51, "https://www.cettire.com/products/prada-aime-medium-shoulder-bag-971591410/", 1],
+    ["Miu Miu Wander Matelassé Shoulder Bag", "Half-moon bag in gathered white matelassé leather, with gold-tone lettering.", 2432.05, "https://www.cettire.com/products/miu-miu-wander-matelass-shoulder-bag-971591364/", 1],
+    ["Gucci GG Marmont Medium Shoulder Bag", "Pink chevron-quilted leather shoulder bag with the Double G and a chain strap.", 1998.37, "https://www.cettire.com/products/gucci-gg-marmont-medium-shoulder-bag-959585134/"],
+    ["Prada Arqué Small Shoulder Bag", "White leather crescent bag with the enamel triangle logo and a buckled strap.", 2253.93, "https://www.cettire.com/products/prada-arqu-small-shoulder-bag-970505874"],
+    ["Miu Miu Ivy Logo Tote Bag", "Soft brown leather tote with an embossed logo and shoulder handles.", 1505.02, "https://www.cettire.com/products/miu-miu-ivy-logo-tote-bag-971180508/"],
+    ["Burberry Medium Checked Tote Bag", "Structured tote woven in Burberry check, in the Lichen colourway.", 1067.65, "https://www.cettire.com/products/burberry-medium-checked-tote-bag-950255470/"],
+    ["Burberry Checked Small Pocket Bag", "Burberry check bag with a brown leather top, cut-out handles and a shoulder strap.", 1165.25, "https://www.cettire.com/products/burberry-checked-small-pocket-bag-967521600/"],
+    ["Coach Brooklyn 26 Shoulder Bag", "Minimal black leather shoulder bag with one wide, curved strap.", 238.04, "https://www.cettire.com/products/coach-brooklyn-26-shoulder-bag-966865840/"],
   ]),
   ...drop("sneakers", ["men"], sneakerSizes, [
     ["Air Jordan 4 Retro \"Tour Yellow\"", "Men's AJ4 in white leather with a speckled Tour Yellow midsole.", 220, "https://www.nike.com/t/air-jordan-4-retro-tour-yellow-mens-shoes-XcyMqswH", 1],
@@ -569,13 +567,14 @@ const realProducts: Product[] = [
 export const shopProducts: Product[] = realProducts.flatMap((product) => productExtras[product.slug] ? [{ ...product, ...productExtras[product.slug] }] : []);
 export const products = shopProducts;
 export const shopCategories = categories.filter(({ slug }) => shopProducts.some((product) => product.category === slug));
-/** Each aisle's card art: one real product cut out (public/art/cat-*.webp, manifest C11–C18), with its pixel size. */
+/** Each aisle's card art: one real product cut out (public/art/cat-*.webp, manifest C11 on), with its pixel size. */
 export const aisleArt: Record<Category, { src: string; width: number; height: number }> = {
-  fashion: { src: "/art/cat-fashion.webp", width: 755, height: 874 },
+  fashion: { src: "/art/cat-fashion.webp", width: 760, height: 920 },
   sneakers: { src: "/art/cat-footwear.webp", width: 920, height: 368 },
   watches: { src: "/art/cat-watches.webp", width: 499, height: 1149 },
   figures: { src: "/art/cat-figures.webp", width: 916, height: 1084 },
   glasses: { src: "/art/cat-glasses.webp", width: 920, height: 424 },
+  bags: { src: "/art/cat-bags.webp", width: 844, height: 517 },
 };
 
 /** Whole-number percent off the compare-at price, or 0. */
@@ -583,17 +582,18 @@ export const discountPercent = (product: Product, festive = false) => {
   const price = salePrice(product, festive), { compareAt } = product;
   return compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
 };
+/** The retailer whose listing set the reference price, when it wasn't the brand's own US store. */
+export const listedBy = (product: Product) => product.source?.startsWith("https://www.cettire.com/") ? "Cettire" : undefined;
 /** Cents saved against the brand's retail price. */
 export const savings = (product: Product, festive = false) => Math.max(0, (product.compareAt ?? product.price) - salePrice(product, festive));
 
 // The brand a product name starts with; collaborations file under the house that makes the piece.
 const brandPrefixes: [prefix: string, brand: string][] = [
-  ["Air Jordan", "Jordan"], ["Bob's Burgers x Fossil", "Fossil"], ["Peanuts x Timex", "Timex"], ["ESSENTIALS", "Fear of God ESSENTIALS"],
-  ["Fear of God", "Fear of God ESSENTIALS"], ["Abercrombie", "Abercrombie & Fitch"], ["On ", "On"],
-  ...["adidas", "ASICS", "Aritzia", "Bardot", "Carhartt WIP", "Casio", "Fossil", "Free People", "HOKA", "I.AM.GIA", "Kith", "Lauren Ralph Lauren",
-    "New Balance", "Nike", "Polo Ralph Lauren", "SKIMS", "Stüssy", "Swatch", "Timberland", "Timex", "UGG",
+  ["Air Jordan", "Jordan"], ["Bob's Burgers x Fossil", "Fossil"], ["Peanuts x Timex", "Timex"], ["On ", "On"],
+  ...["adidas", "ASICS", "Casio", "Fossil", "HOKA", "New Balance", "Nike", "Swatch", "Timberland", "Timex", "UGG",
     "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7",
-    "Blenders", "eyebobs", "Le Specs", "Oakley", "QUAY", "Ray-Ban", "Shady Rays", "Sunski"].map((brand): [string, string] => [brand, brand]),
+    "Blenders", "eyebobs", "Le Specs", "Oakley", "QUAY", "Ray-Ban", "Shady Rays", "Sunski",
+    "Acne Studios", "Giorgio Armani", "Max Mara Studio", "Miu Miu", "Moncler Grenoble", "Off-White", "Palm Angels", "Polo Ralph Lauren", "Self-Portrait", "Stone Island"].map((brand): [string, string] => [brand, brand]),
   ["Medicom", "Medicom Toy"], ["McFarlane", "McFarlane Toys"], ["Mezco", "Mezco Toyz"],
 ];
 export const brandOf = (product: Product) => brandPrefixes.find(([prefix]) => product.name.startsWith(prefix))?.[1] ?? product.name.split(" ")[0];
@@ -604,35 +604,8 @@ for (const product of shopProducts) byBrand.set(brandOf(product), [...(byBrand.g
 export const brands = [...byBrand].map(([name, items]) => ({ name, slug: brandSlug(name), count: items.length, categories: [...new Set(items.map(({ category }) => category))] }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
-/** Outfit pairs from the Dec 2026 upper and bottom wear sheets: [top, bottom], matched by their list number. */
-const pairSlugs: [top: string, bottom: string][] = [
-  ["stussy-8-ball-hoodie", "carhartt-wip-single-knee-pant"],
-  ["adidas-chinese-new-year-jacket", "essentials-textured-nylon-drawstring-pant"],
-  ["fear-of-god-essentials-90s-hoodie", "fear-of-god-essentials-classic-fleece-sweatpant"],
-  ["kith-tilden-polo", "carhartt-wip-landon-pant"],
-  ["polo-ralph-lauren-striped-logo-rugby", "polo-ralph-lauren-relaxed-fit-pleated-chino"],
-  ["carhartt-wip-jace-shirt-jacket", "carhartt-wip-brandon-pant"],
-  ["adidas-dill-aop-polar-fleece-jacket", "carhartt-wip-og-cargo-pant"],
-  ["adidas-arsenal-spzl-f-c-track-top", "adidas-arsenal-spzl-f-c-track-pant"],
-  ["carhartt-wip-hooded-sweatshirt-jacket", "carhartt-wip-chase-sweat-pant"],
-  ["adidas-animal-print-essentials-bomber", "adidas-x-song-for-the-mute-adi008-track-pants"],
-  ["free-people-fitted-velvet-military-jacket", "free-people-midnight-mirage-maxi-slip-skirt"],
-  ["i-am-gia-vrai-jacket", "i-am-gia-mazzie-pant"],
-  ["adidas-originals-zebra-faux-fur-jacket", "adidas-adilenium-season-6-baggy-denim-pants"],
-  ["abercrombie-slim-zip-faux-suede-jacket", "abercrombie-no-fade-high-rise-wide-leg-trouser-jean"],
-  ["free-people-blair-faux-suede-sierra-jacket", "kith-women-crosley-cupro-pant"],
-  ["skims-teddy-boxy-zip-up-jacket", "skims-sweater-knit-cable-straight-leg-pant"],
-  ["lauren-ralph-lauren-cable-knit-cardigan", "lauren-ralph-lauren-pleated-jersey-wide-leg-pant"],
-  ["bardot-petro-cropped-faux-fur-jacket", "bardot-azzura-satin-skirt"],
-  ["abercrombie-wool-blend-barn-jacket", "abercrombie-sloane-wool-blend-wide-leg-pant"],
-];
 const bySlug = new Map(shopProducts.map((product) => [product.slug, product]));
 export const findProduct = (slug: string) => bySlug.get(slug);
-export const outfitPairs = pairSlugs.flatMap(([top, bottom]) => {
-  const pair = [bySlug.get(top), bySlug.get(bottom)];
-  return pair[0] && pair[1] ? [{ top: pair[0], bottom: pair[1], gender: pair[0].tags.includes("women") ? "women" as const : "men" as const }] : [];
-});
-export const pairFor = (slug: string) => outfitPairs.find(({ top, bottom }) => top.slug === slug || bottom.slug === slug);
 
 export function productImage(slug: string) {
   const product = bySlug.get(slug);
@@ -655,16 +628,16 @@ type MoodEdit = { slug: string; title: string; description: string; picks?: read
 
 /** The home "Shop by mood" rail: three hand-picked edits and one price rule, each also a collection page. */
 export const moodEdits: readonly MoodEdit[] = [
-  { slug: "winter-layers", title: "Winter Layers", description: "Fleece, faux fur and cable knit, with boots that handle the cold.",
-    picks: ["stussy-8-ball-hoodie", "skims-teddy-boxy-zip-up-jacket", "carhartt-wip-hooded-sweatshirt-jacket", "abercrombie-wool-blend-barn-jacket",
-      "lauren-ralph-lauren-cable-knit-cardigan", "timberland-premium-6-inch-waterproof-boot", "ugg-tasman-ii-men", "sunski-treeline"] },
-  { slug: "off-duty-weekend", title: "Off-Duty Weekend", description: "Easy polos, cargos and Sambas, with shades and a G-SHOCK for the weekend.",
-    picks: ["adidas-samba-og", "kith-tilden-polo", "carhartt-wip-og-cargo-pant", "new-balance-9060",
-      "polo-ralph-lauren-relaxed-fit-pleated-chino", "casio-g-shock-ga2100-1a1", "le-specs-outta-love", "sunski-tango"] },
+  { slug: "winter-layers", title: "Winter Layers", description: "Down, quilting and heavy hoodies, with boots that handle the cold.",
+    picks: ["moncler-grenoble-fellberg-hooded-down-jacket", "acne-studios-layered-hem-knitted-sweater", "polo-ralph-lauren-beaton-quilted-jacket", "timberland-premium-6-inch-waterproof-boot",
+      "kenzo-tiger-back-zip-hoodie", "off-white-logo-detailed-drawstring-hoodie", "ugg-tasman-ii-men", "sunski-treeline"] },
+  { slug: "off-duty-weekend", title: "Off-Duty Weekend", description: "Easy polos, denim and Sambas, with shades and a G-SHOCK for the weekend.",
+    picks: ["adidas-samba-og", "jacquemus-denim-collared-button-up-jacket", "coach-brooklyn-26-shoulder-bag", "new-balance-9060",
+      "stone-island-logo-embroidered-short-sleeved-polo-shirt", "casio-g-shock-ga2100-1a1", "le-specs-outta-love", "palm-angels-logo-printed-hoodie"] },
   { slug: "gifts-under-75", title: "Gifts under $75", description: "Figures, shades and small finds that wrap well, all under $75." },
-  { slug: "statement-pieces", title: "Statement Pieces", description: "The loud ones: Tour Yellow Jordans, zebra faux fur and neon on the wrist.",
-    picks: ["air-jordan-4-retro-tour-yellow", "adidas-originals-zebra-faux-fur-jacket", "swatch-neon-to-the-max", "blenders-millenia-dx-orchid-cloud",
-      "free-people-fitted-velvet-military-jacket", "neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", "adidas-dill-aop-polar-fleece-jacket", "quay-nightfall-medium"] },
+  { slug: "statement-pieces", title: "Statement Pieces", description: "The loud ones: Tour Yellow Jordans, a feather hem and neon on the wrist.",
+    picks: ["air-jordan-4-retro-tour-yellow", "self-portrait-feather-trim-halterneck-mini-dress", "swatch-neon-to-the-max", "gucci-gg-marmont-medium-shoulder-bag",
+      "blenders-millenia-dx-orchid-cloud", "amiri-western-track-jacket", "neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", "quay-nightfall-medium"] },
 ];
 
 /** Round-robin through the aisles in store order, so the first few of a mixed list show different kinds of product. */
@@ -723,11 +696,13 @@ export function sortProducts(items: Product[], sort?: string, festive = festival
   }
 }
 
-const interestTags = ["men", "women", "tops", "bottoms"];
+/** The fashion aisle's Type filter: the tag each garment carries, and its label. */
+export const garmentTypes = [["dresses", "Dresses"], ["jackets", "Jackets"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as const;
+const interestTags = ["men", "women", ...garmentTypes.map(([tag]) => tag)];
 
 /**
  * Suggestions for an empty bag. Each catalog product scores against what the shopper viewed (newest counts most)
- * and saved: same brand 3, same aisle 2, each shared men/women/tops/bottoms tag 1. Viewed and saved products are
+ * and saved: same brand 3, same aisle 2, each shared men/women/garment-type tag 1. Viewed and saved products are
  * left out, since the shopper already knows them. With no history, trending products come first.
  */
 export function pickForYou(seen: string[], saved: string[], limit = 4) {

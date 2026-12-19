@@ -10,8 +10,8 @@ const nb = products.find((p) => p.slug === "new-balance-9060");
 const other = products.find((p) => p.slug === "nike-air-force-1-07");
 const rates = { USD: 1, INR: 92.67, JPY: 150 };
 
-test("every pick is a real product: 12 from the first edit and 17 action figures", () => {
-  assert.equal(festival.picks.length, 29);
+test("every pick is a real product: 7 from the first edit and 17 action figures", () => {
+  assert.equal(festival.picks.length, 24);
   assert.equal(festival.picks.filter((slug) => products.find((p) => p.slug === slug)?.category === "figures").length, 17);
   for (const slug of festival.picks) assert.ok(products.some((p) => p.slug === slug), slug);
 });
@@ -82,6 +82,20 @@ test("each figure lists exactly the photos on disk, white card first", () => {
     assert.equal(figure.images.length, onDisk, figure.slug);
     assert.equal(figure.images[0], `/products/${figure.slug}/4x5/1.webp`, figure.slug);
   }
+});
+
+test("fashion and bags hold the 19 Dec pack at 30% under its listed price, photos matching the files on disk", () => {
+  const drop = products.filter((p) => p.category === "fashion" || p.category === "bags");
+  assert.equal(drop.filter((p) => p.category === "fashion").length, 20);
+  assert.equal(drop.filter((p) => p.category === "bags").length, 10);
+  for (const item of drop) {
+    assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
+    assert.equal(Boolean(item.variants?.length), item.category === "fashion", `${item.slug}: clothes have sizes, bags don't`);
+    assert.equal(salePrice(item, true), item.price, `${item.slug} stays out of the Christmas extra`);
+    const onDisk = readdirSync(`public/products/${item.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
+    assert.equal(item.images.length, onDisk, item.slug);
+  }
+  assert.equal(products.find((p) => p.slug === "gucci-gg-marmont-medium-shoulder-bag").price, 139886);
 });
 
 test("glasses are a full aisle at 30% under retail, photos matching the files on disk", () => {

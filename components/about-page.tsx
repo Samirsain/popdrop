@@ -29,8 +29,8 @@ export function AboutPage() {
         <div className="container about-hero-grid">
           <div className="about-hero-copy">
             <p className="about-eyebrow">Authentic brands, lower prices</p>
-            <h1 id="about-title">Real brands, 30% under US retail.</h1>
-            <p>Fashion, sneakers, watches, glasses and action figures from {brands.length} brands you know, each priced 30% under its US retail.</p>
+            <h1 id="about-title">Real brands, 30% under listed retail.</h1>
+            <p>Fashion, bags, sneakers, watches, glasses and action figures from {brands.length} brands you know, each priced 30% under its listed retail.</p>
             <div className="about-actions">
               <Link className="button button-primary" href="/shop">Shop all products <ArrowRight size={18} aria-hidden="true" /></Link>
               <a className="button button-outline" href="#how-it-works">How it works</a>
@@ -38,7 +38,7 @@ export function AboutPage() {
           </div>
         </div>
         {hero && <Graphic id={hero} className="about-hero-art" sizes="(max-width: 63.99rem) 100vw, 58vw" preload />}
-        <p className="about-badge" aria-hidden="true"><span>Save</span><strong>30%</strong><span>vs US retail</span></p>
+        <p className="about-badge" aria-hidden="true"><span>Save</span><strong>30%</strong><span>vs retail</span></p>
       </section>
 
       <div className="container">
@@ -63,7 +63,7 @@ export function AboutPage() {
           <div>
             <p className="about-eyebrow">Top brands on POPDROPS</p>
             <h2 id="about-brands">Real brands, curated for you</h2>
-            <p>Shop {brands.length} brands at prices under their own US retail.</p>
+            <p>Shop {brands.length} brands at prices under listed retail.</p>
           </div>
           <ul className="about-logo-grid" role="list">
             {logos.map(({ name, file, width, height }) => (
@@ -80,7 +80,7 @@ export function AboutPage() {
           </div>
           <ul role="list">
             <li><Layers size={26} strokeWidth={1.5} aria-hidden="true" /><strong>Curated selection</strong>{shopProducts.length} real products across {shopCategories.length} aisles.</li>
-            <li><Tag size={26} strokeWidth={1.5} aria-hidden="true" /><strong>Clear savings</strong>The brand&apos;s US retail sits beside our price on every product.</li>
+            <li><Tag size={26} strokeWidth={1.5} aria-hidden="true" /><strong>Clear savings</strong>The listed retail price sits beside our price on every product.</li>
             <li><BadgeCheck size={26} strokeWidth={1.5} aria-hidden="true" /><strong>Trusted quality</strong>Genuine brand products only, from brands you know.</li>
             <li><Zap size={26} strokeWidth={1.5} aria-hidden="true" /><strong>Smooth experience</strong>Prices in your currency, saved finds and a quick checkout.</li>
           </ul>
@@ -101,7 +101,7 @@ export function AboutPage() {
           <div className="about-drops-copy">
             <p className="about-eyebrow">New arrivals</p>
             <h2 id="about-drops">New drops, first.</h2>
-            <p>The latest styles, sneakers and collectables, all at 30% under US retail.</p>
+            <p>The latest styles, sneakers and collectables, all at 30% under listed retail.</p>
             <Link className="button button-light" href="/collections/new">Explore new arrivals <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>

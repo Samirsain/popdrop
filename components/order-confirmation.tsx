@@ -200,7 +200,7 @@ export function OrderConfirmation({ receipt, stripe }: { receipt: ReceiptView; s
           </dl>
           <footer className="receipt-foot">
             <p className="receipt-thanks">Thank you for shopping POPDROPS.</p>
-            <p>Every price is 30% under the brand’s own US retail. {demo ? "This is a test order: no payment was taken and nothing ships." : "Paid through Stripe in test mode."}</p>
+            <p>Every price is 30% under listed retail. {demo ? "This is a test order: no payment was taken and nothing ships." : "Paid through Stripe in test mode."}</p>
           </footer>
         </article>
         </div>

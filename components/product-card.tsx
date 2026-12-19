@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Bookmark, Check, Heart, Minus, Plus, Share2, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { brandOf, categoryLabel, discountPercent, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
+import { brandOf, categoryLabel, discountPercent, listedBy, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
 import { festival, inFestival } from "@/lib/festival";
 import { formatPrice, localPrice, productPrice } from "@/lib/markets";
 import { bagKey, maxBagQuantity } from "@/lib/bag";
@@ -57,7 +57,7 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
 export function Savings({ product }: { product: Product }) {
   const { pricing } = useStore();
   const saved = savings(product, pricing.festive);
-  return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, pricing), pricing)} on the brand&apos;s own price.</p> : null;
+  return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, pricing), pricing)} on {listedBy(product) ? `${listedBy(product)}'s listed price` : "the brand's own price"}.</p> : null;
 }
 
 export function Favorite({ product, labelled = false }: { product: Product; labelled?: boolean }) {
@@ -105,7 +105,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
 // Brand logos for the saved card's chip (public/brands, sources.json): file and viewBox aspect. Other brands show their name.
 const brandLogos: Record<string, [file: string, aspect: number]> = {
   adidas: ["adidas", 24 / 15.07], Nike: ["nike", 24 / 8.401], "New Balance": ["new-balance", 24 / 11.542], Casio: ["casio", 298 / 56.4],
-  Fossil: ["fossil", 132.393 / 25.507], Swatch: ["swatch", 744.094 / 162.283], Bandai: ["bandai", 13.7 / 13.3], "Carhartt WIP": ["carhartt-wip-mark", 37.367 / 39.523],
+  Fossil: ["fossil", 132.393 / 25.507], Swatch: ["swatch", 744.094 / 162.283], Bandai: ["bandai", 13.7 / 13.3],
 };
 
 /**

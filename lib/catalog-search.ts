@@ -13,7 +13,8 @@ const words = (value: string) => normalize(value).split(" ").filter(Boolean);
 const aliases: Record<Category, string> = {
   sneakers: "sneaker sneakers shoes shoe trainers footwear kicks boots runners",
   watches: "watch timepiece timepieces",
-  fashion: "clothes clothing apparel streetwear outfits tops bottoms jackets pants",
+  fashion: "clothes clothing apparel streetwear outfits tops bottoms jackets hoodies dresses dress skirt blazer knitwear",
+  bags: "bag bags handbag handbags purse purses tote totes crossbody shoulder luxury",
   figures: "figure figures action toy toys collectible collectibles anime marvel dc kaiju",
   glasses: "glasses sunglasses shades sunnies eyewear readers reading polarized aviator wayfarer",
 };

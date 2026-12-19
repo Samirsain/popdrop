@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetails } from "@/components/product-details";
 import { ProductReviews } from "@/components/reviews";
-import { brandOf, categories, pairFor, products, shopProducts } from "@/lib/catalog";
+import { brandOf, categories, products, shopProducts } from "@/lib/catalog";
 import { summarize } from "@/lib/reviews";
 import { getReviews, reviewsEnabled } from "@/lib/supabase/reviews";
 
@@ -24,11 +24,9 @@ export default async function ProductPage({ params, searchParams }: Properties) 
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
   const aisle = categories.find(({ slug: category }) => category === product.category);
-  const pair = pairFor(slug);
-  const partner = pair && (pair.top.slug === slug ? pair.bottom : pair.top);
   const brand = brandOf(product);
-  const sameBrand = shopProducts.filter((item) => item.slug !== slug && item.slug !== partner?.slug && brandOf(item) === brand);
-  const sameAisle = shopProducts.filter((item) => item.slug !== slug && item.slug !== partner?.slug && item.category === product.category && brandOf(item) !== brand);
+  const sameBrand = shopProducts.filter((item) => item.slug !== slug && brandOf(item) === brand);
+  const sameAisle = shopProducts.filter((item) => item.slug !== slug && item.category === product.category && brandOf(item) !== brand);
   const related = [...sameBrand, ...sameAisle].slice(0, 4);
   const initialColour = typeof colour === "string" ? colour : undefined;
   const initialSize = typeof size === "string" && product.variants?.includes(size) ? size : undefined;
@@ -46,17 +44,6 @@ export default async function ProductPage({ params, searchParams }: Properties) 
           rating={reviews ? { average: summary.average, count: summary.count } : undefined} />
       </div>
       <ProductReviews slug={slug} name={product.name} reviews={reviews} summary={summary} open={reviewsOpen} />
-      {partner && (
-        <section className="section section-soft" aria-labelledby="pair-title">
-          <div className="container pair-feature">
-            <div>
-              <h2 id="pair-title">Wear it with this.</h2>
-              <p className="lead">Picked as the other half of the outfit.</p>
-            </div>
-            <div className="pair-feature-card"><ProductCard product={partner} /></div>
-          </div>
-        </section>
-      )}
       {related.length > 0 && (
         <section className="section" aria-labelledby="related-title">
           <div className="container">

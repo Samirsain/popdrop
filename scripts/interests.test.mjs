@@ -28,7 +28,7 @@ test("without history the picks are trending products", () => {
 
 test("picks follow what was viewed and leave out viewed and saved products", () => {
   const viewed = products.find((item) => item.category === "watches" && item.tags.includes("women"));
-  const saved = products.find((item) => item.category === "fashion");
+  const saved = products.find((item) => item.category === "fashion" && item.tags.includes("men"));
   const { items, personal } = pickForYou([viewed.slug], [saved.slug]);
   assert.equal(personal, true);
   assert.ok(!items.some((item) => item.slug === viewed.slug || item.slug === saved.slug));

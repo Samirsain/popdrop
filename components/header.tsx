@@ -45,7 +45,7 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
     <div className="bag-empty">
       {emptyArt ?? <ShoppingBag className="empty-icon" size={56} strokeWidth={1.6} aria-hidden="true" />}
       <p className="bag-empty-title">Your bag is empty.</p>
-      <p className="bag-empty-note">Everything here is 30% under the brand&apos;s own US price.</p>
+      <p className="bag-empty-note">Everything here is 30% under listed retail.</p>
       <Link className="button button-primary" href="/shop" onClick={close}>Shop all products <ArrowRight size={18} aria-hidden="true" /></Link>
       <PickedForYou layout="list" onNavigate={close} />
     </div>
@@ -109,7 +109,7 @@ export function Header({ showAccount, emptyBagArt }: { showAccount: boolean; emp
 
   return (
     <>
-      <p className="price-banner"><Link href="/collections/deals">Every price is 30% under the brand&apos;s own US retail.</Link></p>
+      <p className="price-banner"><Link href="/collections/deals">Every price is 30% under listed retail.</Link></p>
       <header className="site-header">
         <div className="container header-bar">
           <button type="button" className="icon-button header-menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setBrowsePanel("menu")}><Menu size={22} aria-hidden="true" /></button>

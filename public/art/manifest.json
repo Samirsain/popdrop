@@ -738,16 +738,16 @@
   {
     "id": "C11",
     "file": "cat-women.webp",
-    "width": 719,
-    "height": 926,
-    "bytes": 112794,
+    "width": 703,
+    "height": 920,
+    "bytes": 169110,
     "method": "cutout",
-    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
-    "prompt": "No generation. The SKIMS Teddy Boxy Zip-Up flat shot, background removed, for the Women category card.",
+    "tool": "rembg 2.0 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The Jacquemus denim jacket flat shot, background removed, for the Women category card.",
     "sources": [
       {
         "what": "Product photo, background removed",
-        "source": "public/products/skims-teddy-boxy-zip-up-jacket/4x5/4.webp",
+        "source": "D:/Cettire_Fashion_Images.zip, 02-female-clothing/04-.../02.jpg",
         "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
       }
     ],
@@ -758,21 +758,21 @@
     "decorative": true,
     "alt": "",
     "approved": false,
-    "date": "2026-12-15"
+    "date": "2026-12-19"
   },
   {
     "id": "C12",
     "file": "cat-men.webp",
-    "width": 796,
-    "height": 880,
-    "bytes": 31270,
+    "width": 697,
+    "height": 920,
+    "bytes": 33906,
     "method": "cutout",
-    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
-    "prompt": "No generation. The adidas Arsenal SPZL track top flat shot, background removed, for the Men category card.",
+    "tool": "rembg 2.0 (isnet-general-use) mask, Pillow with libwebp",
+    "prompt": "No generation. The Amiri Western Track Jacket flat shot, background removed, for the Men category card.",
     "sources": [
       {
         "what": "Product photo, background removed",
-        "source": "public/products/adidas-arsenal-spzl-f-c-track-top/4x5/5.webp",
+        "source": "D:/Cettire_Fashion_Images.zip, 03-male-clothing/08-.../05.jpg",
         "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
       }
     ],
@@ -783,21 +783,21 @@
     "decorative": true,
     "alt": "",
     "approved": false,
-    "date": "2026-12-15"
+    "date": "2026-12-19"
   },
   {
     "id": "C13",
     "file": "cat-fashion.webp",
-    "width": 755,
-    "height": 874,
-    "bytes": 20206,
+    "width": 760,
+    "height": 920,
+    "bytes": 162000,
     "method": "cutout",
-    "tool": "rembg 2.0.92 (isnet-general-use) mask, Pillow with libwebp",
-    "prompt": "No generation. The Kith Tilden Polo on its hanger, background removed, for the Fashion category card.",
+    "tool": "Pillow with libwebp (backdrop flood fill)",
+    "prompt": "No generation. The Valentino embroidered blouse flat shot, background removed, for the Fashion category card.",
     "sources": [
       {
         "what": "Product photo, background removed",
-        "source": "public/products/kith-tilden-polo/4x5/1.webp",
+        "source": "D:/Cettire_Fashion_Images.zip, 02-female-clothing/10-.../01.jpg",
         "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
       }
     ],
@@ -808,7 +808,7 @@
     "decorative": true,
     "alt": "",
     "approved": false,
-    "date": "2026-12-15"
+    "date": "2026-12-19"
   },
   {
     "id": "C14",
@@ -959,5 +959,80 @@
     "alt": "",
     "approved": true,
     "date": "2026-12-15"
+  },
+  {
+    "id": "C19",
+    "file": "cat-bags.webp",
+    "width": 844,
+    "height": 517,
+    "bytes": 122876,
+    "method": "cutout",
+    "tool": "Pillow with libwebp (backdrop flood fill)",
+    "prompt": "No generation. The Gucci 1955 Horsebit flat shot, background removed, for the Bags category card.",
+    "sources": [
+      {
+        "what": "Product photo, background removed",
+        "source": "D:/Cettire_Fashion_Images.zip, 01-bags/02-.../01.jpg",
+        "license": "Brand/retailer product photograph; image rights pending clearance before public launch"
+      }
+    ],
+    "focal": {
+      "x": 50,
+      "y": 50
+    },
+    "decorative": true,
+    "alt": "",
+    "approved": false,
+    "date": "2026-12-19"
+  },
+  {
+    "id": "B02",
+    "file": "banner-bags.webp",
+    "width": 1774,
+    "height": 887,
+    "bytes": 104346,
+    "method": "supplied",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation by us. The owner's banner, converted to WebP.",
+    "sources": [
+      {
+        "what": "Handbag banner supplied by the owner",
+        "source": "image.png (repo root, 19 Dec 2026)",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 75,
+      "y": 55
+    },
+    "decorative": false,
+    "alt": "Cream, brown monogram and black quilted handbags on stone plinths",
+    "approved": true,
+    "date": "2026-12-19"
+  },
+  {
+    "id": "B03",
+    "file": "banner-bags-mobile.webp",
+    "width": 1011,
+    "height": 1157,
+    "bytes": 75168,
+    "method": "supplied",
+    "tool": "Pillow with libwebp",
+    "prompt": "No generation by us. The owner's banner cropped to the three bags, with its plain wall continued upwards for the button.",
+    "sources": [
+      {
+        "what": "Handbag banner supplied by the owner",
+        "source": "image.png (repo root, 19 Dec 2026)",
+        "license": "Supplied by the store owner; provenance with the owner"
+      }
+    ],
+    "focal": {
+      "x": 75,
+      "y": 55
+    },
+    "decorative": false,
+    "alt": "Cream, brown monogram and black quilted handbags on stone plinths",
+    "approved": true,
+    "date": "2026-12-19"
   }
 ]
