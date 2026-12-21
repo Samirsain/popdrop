@@ -747,9 +747,9 @@ type MoodEdit = { slug: string; title: string; description: string; picks?: read
 
 /** The home "Shop by mood" rail: three hand-picked edits and one price rule, each also a collection page. */
 export const moodEdits: readonly MoodEdit[] = [
-  { slug: "winter-layers", title: "Winter Layers", description: "Down, quilting and heavy hoodies, with boots that handle the cold.",
-    picks: ["moncler-grenoble-fellberg-hooded-down-jacket", "acne-studios-layered-hem-knitted-sweater", "polo-ralph-lauren-beaton-quilted-jacket", "timberland-premium-6-inch-waterproof-boot",
-      "kenzo-tiger-back-zip-hoodie", "off-white-logo-detailed-drawstring-hoodie", "ugg-tasman-ii-men", "sunski-treeline"] },
+  { slug: "winter-layers", title: "Winter Layers", description: "Canada Goose parkas, down and fleece, with knits and boots that handle the cold.",
+    picks: ["canada-goose-langford-parka", "moncler-grenoble-fellberg-hooded-down-jacket", "canada-goose-chilliwack-puffer", "timberland-premium-6-inch-waterproof-boot",
+      "acne-studios-layered-hem-knitted-sweater", "polo-ralph-lauren-beaton-quilted-jacket", "canada-goose-chilliwack-fleece-bomber-white-disc-women", "ugg-tasman-ii-men"] },
   { slug: "off-duty-weekend", title: "Off-Duty Weekend", description: "Easy polos, denim and Sambas, with shades and a G-SHOCK for the weekend.",
     picks: ["adidas-samba-og", "jacquemus-denim-collared-button-up-jacket", "coach-brooklyn-26-shoulder-bag", "new-balance-9060",
       "stone-island-logo-embroidered-short-sleeved-polo-shirt", "casio-g-shock-ga2100-1a1", "le-specs-outta-love", "palm-angels-logo-printed-hoodie"] },
