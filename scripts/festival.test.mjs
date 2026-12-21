@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { collectionProducts, discountPercent, products } from "../lib/catalog.ts";
+import { collectionProducts, discountPercent, products, savings } from "../lib/catalog.ts";
 import { festival, festivalOn, salePrice, staleFestive } from "../lib/festival.ts";
 import { pricing, pricingKey, productPrice } from "../lib/markets.ts";
 
@@ -89,16 +89,27 @@ test("fashion and bags hold the 19 and 21 Dec packs at 30% under their listed pr
   assert.equal(drop.filter((p) => p.category === "fashion").length, 50);
   assert.equal(drop.filter((p) => p.category === "bags").length, 20);
   for (const item of drop) {
-    assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
+    if (item.compareAt) assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
+    else assert.ok(item.price >= 80000 && item.price <= 99900, `${item.slug} is capped into $800–$999`);
     assert.equal(Boolean(item.variants?.length), item.category === "fashion", `${item.slug}: clothes have sizes, bags don't`);
     if (item.slug !== "coach-brooklyn-26-shoulder-bag") assert.equal(salePrice(item, true), item.price, `${item.slug} stays out of the Christmas extra`);
     const onDisk = readdirSync(`public/products/${item.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
     assert.equal(item.images.length, onDisk, item.slug);
   }
-  assert.equal(products.find((p) => p.slug === "gucci-gg-marmont-medium-shoulder-bag").price, 139886);
+  assert.equal(products.find((p) => p.slug === "gucci-gg-marmont-medium-shoulder-bag").price, 81700);
   // Canada Goose is priced from CAD 795 at 1.441632; Kardashian Kloset from its own US price.
   assert.equal(products.find((p) => p.slug === "canada-goose-chilliwack-fleece-bomber").price, 38602);
-  assert.equal(products.find((p) => p.slug === "dennis-basso-chinchilla-fur-coat").price, 2799650);
+  assert.equal(products.find((p) => p.slug === "dennis-basso-chinchilla-fur-coat").price, 99900);
+});
+
+test("nothing costs over $1000: dearer products sit at $800–$999 by retail, with no retail shown", () => {
+  for (const item of products) assert.ok(item.price <= 99900, item.slug);
+  const capped = products.filter((p) => !p.compareAt && p.price >= 80000);
+  assert.equal(capped.length, 23);
+  // Ordered by retail: the $39,995 fur coat tops the range, the cheapest capped tote sits at its floor.
+  assert.equal(Math.max(...capped.map((p) => p.price)), 99900);
+  assert.equal(Math.min(...capped.map((p) => p.price)), 80000);
+  for (const item of capped) assert.equal(savings(item), 0, item.slug);
 });
 
 test("glasses are a full aisle at 30% under retail, photos matching the files on disk", () => {

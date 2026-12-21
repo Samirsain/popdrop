@@ -679,7 +679,21 @@ const realProducts: Product[] = [
 ];
 
 /** Every product in the store: real products whose photos and copy are in productExtras. There is no demo catalog. */
-export const shopProducts: Product[] = realProducts.flatMap((product) => productExtras[product.slug] ? [{ ...product, ...productExtras[product.slug] }] : []);
+const listed: Product[] = realProducts.flatMap((product) => productExtras[product.slug] ? [{ ...product, ...productExtras[product.slug] }] : []);
+
+/**
+ * Owner's call (21 Dec 2026): anything that would cost over $1000 is priced from $800 to $999 instead, spread by its retail price on a
+ * log scale (the dearest retail gets $999), in whole dollars. These show no retail price, since ours is no longer 30% under it.
+ */
+const capOver = 100000, capLow = 80000, capHigh = 99900;
+const dear = listed.filter((product) => product.price > capOver).map((product) => Math.log(product.compareAt ?? product.price));
+const [dearLow, dearHigh] = [Math.min(...dear), Math.max(...dear)];
+const capped = (product: Product): Product => {
+  if (product.price <= capOver) return product;
+  const t = dearHigh > dearLow ? (Math.log(product.compareAt ?? product.price) - dearLow) / (dearHigh - dearLow) : 1;
+  return { ...product, price: Math.round((capLow + t * (capHigh - capLow)) / 100) * 100, compareAt: undefined };
+};
+export const shopProducts: Product[] = listed.map(capped);
 export const products = shopProducts;
 export const shopCategories = categories.filter(({ slug }) => shopProducts.some((product) => product.category === slug));
 /** Each aisle's card art: one real product cut out (public/art/cat-*.webp, manifest C11 on), with its pixel size. */

@@ -91,7 +91,7 @@ export function ProductDetails({ product, initialColour, initialSize, rating }: 
         </div>}
         <ProductPurchase product={product} colour={colour?.id} initialSize={initialSize} sticky />
         <ul className="pdp-promises" role="list">
-          <li><strong>{listedBy(product) ? "Listed price shown" : "Brand retail shown"}</strong> {listedBy(product) ? `Reference price from ${listedBy(product)}, December 2026.` : "Retail price from the brand's US store, December 2026."}</li>
+          {product.compareAt && <li><strong>{listedBy(product) ? "Listed price shown" : "Brand retail shown"}</strong> {listedBy(product) ? `Reference price from ${listedBy(product)}, December 2026.` : "Retail price from the brand's US store, December 2026."}</li>}
           <li><strong>Preview checkout</strong> Checkout runs in test mode and no order ships.</li>
         </ul>
         <div className="pdp-copy">
