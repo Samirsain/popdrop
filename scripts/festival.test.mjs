@@ -84,10 +84,10 @@ test("each figure lists exactly the photos on disk, white card first", () => {
   }
 });
 
-test("fashion and bags hold the 19 Dec pack at 30% under its listed price, photos matching the files on disk", () => {
+test("fashion and bags hold the 19 and 21 Dec packs at 30% under their listed price, photos matching the files on disk", () => {
   const drop = products.filter((p) => p.category === "fashion" || p.category === "bags");
-  assert.equal(drop.filter((p) => p.category === "fashion").length, 20);
-  assert.equal(drop.filter((p) => p.category === "bags").length, 10);
+  assert.equal(drop.filter((p) => p.category === "fashion").length, 50);
+  assert.equal(drop.filter((p) => p.category === "bags").length, 20);
   for (const item of drop) {
     assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
     assert.equal(Boolean(item.variants?.length), item.category === "fashion", `${item.slug}: clothes have sizes, bags don't`);
@@ -96,6 +96,9 @@ test("fashion and bags hold the 19 Dec pack at 30% under its listed price, photo
     assert.equal(item.images.length, onDisk, item.slug);
   }
   assert.equal(products.find((p) => p.slug === "gucci-gg-marmont-medium-shoulder-bag").price, 139886);
+  // Canada Goose is priced from CAD 795 at 1.441632; Kardashian Kloset from its own US price.
+  assert.equal(products.find((p) => p.slug === "canada-goose-chilliwack-fleece-bomber").price, 38602);
+  assert.equal(products.find((p) => p.slug === "dennis-basso-chinchilla-fur-coat").price, 2799650);
 });
 
 test("glasses are a full aisle at 30% under retail, photos matching the files on disk", () => {

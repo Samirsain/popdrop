@@ -2,12 +2,12 @@ import { festival, festivalOn, salePrice } from "./festival.ts";
 
 /** The store's aisles. `aisle` is the number on the aisle sign. */
 export const categories = [
-  { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, hoodies, knits and dresses from Burberry, Balenciaga, Zimmermann, Jacquemus, Moncler Grenoble and more." },
+  { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, parkas, knits and dresses from Canada Goose, Chanel, Burberry, Balenciaga, Zimmermann, Moncler Grenoble and more." },
   { slug: "sneakers", aisle: "02", label: "Footwear", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
   { slug: "watches", aisle: "03", label: "Watches", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
   { slug: "figures", aisle: "04", label: "Action Figures", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
   { slug: "glasses", aisle: "05", label: "Glasses", detail: "Ray-Ban, Oakley, QUAY, Sunski, Le Specs", description: "Sunglasses and readers from Ray-Ban, Oakley, QUAY, Sunski, Le Specs, Blenders, Shady Rays and eyebobs." },
-  { slug: "bags", aisle: "06", label: "Bags", detail: "Gucci, Prada, Miu Miu, Burberry, Coach", description: "Shoulder bags and totes from Gucci, Prada, Miu Miu, Burberry and Coach." },
+  { slug: "bags", aisle: "06", label: "Bags", detail: "Hermès, Goyard, Dior, Gucci, Prada", description: "Shoulder bags, clutches and totes from Hermès, Goyard, Dior, Bottega Veneta, Gucci, Prada and more." },
 ] as const;
 
 export type Category = (typeof categories)[number]["slug"];
@@ -115,6 +115,65 @@ const bagExtras: Record<string, Partial<Product>> = Object.fromEntries(([
 ] as [string, number, Spec[]][]).map(([slug, count, details]) => [slug, { images: gallery(slug, count), details }]));
 
 /**
+ * Kardashian Kloset (Kardashian_CanadaGoose_Products.md, checked 21 Dec 2026): pre-owned pieces from the Kris Jenner collection, one of each,
+ * so the only size is the one on the piece. [slug, photo count, spec rows, size]. Photos of Kris wearing them are left out.
+ */
+const kloset = (brand: string, ...rest: Spec[]) => gs(brand, ...rest, ["Provenance", "Kris Jenner collection, Kardashian Kloset"], ["Stock", "One piece"]);
+const klosetExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["christopher-king-ladys-alligator-bag-26", 6, kloset("Christopher King", ["Colour", "Purple"], ["Material", "Patent alligator leather, nappa lining"], ["Size", "10.125 × 4 × 7.75 in"], ["Handle drop", "3 in"])],
+  ["goyard-alpin-mm-backpack", 3, kloset("Goyard", ["Colour", "Black, white, tan and eggplant print"], ["Material", "Coated canvas, leather trim"], ["Size", "12.375 × 6 × 14 in"], ["Handle drop", "2.5 in"])],
+  ["hermes-cityslide-cross-pm-belt-bag", 8, kloset("Hermès", ["Colour", "Vert de Gris"], ["Material", "Taurillon Cristobal leather"], ["Size", "12 × 2.5 × 7.5 in"], ["Belt", "19.5–35.5 in"], ["Condition", "Very good, minor scratches on leather and metal"])],
+  ["valentino-garavani-crystal-embroidered-pink-clutch", 5, kloset("Valentino Garavani", ["Colour", "Hot pink"], ["Material", "Leather, crystal embroidery"], ["Size", "7.625 × 2 × 4 in"], ["Handle drop", "4 in"], ["Condition", "New"])],
+  ["christian-dior-d-journey-large-hobo-bag", 4, kloset("Christian Dior", ["Colour", "Black"], ["Material", "Crushed leather"], ["Size", "18 × 8.5 × 9 in"], ["Handle drop", "15 in"], ["Condition", "New with tags"])],
+  ["valentino-garavani-lace-crystal-black-clutch", 5, kloset("Valentino Garavani", ["Colour", "Black"], ["Material", "Silk-wrapped leather, lace, crystals"], ["Size", "7.375 × 1.625 × 4 in"], ["Strap drop", "15.25 in"], ["Condition", "Very good"])],
+  ["bottega-veneta-intrecciato-jodie-bag", 4, kloset("Bottega Veneta", ["Colour", "Beige"], ["Material", "Intrecciato woven leather"], ["Size", "21 × 5.5 × 9.5 in"], ["Handle drop", "4.25 in"], ["Condition", "Excellent, with authenticity card"])],
+  ["balenciaga-hourglass-medium-shoulder-bag", 3, kloset("Balenciaga", ["Colour", "Black"], ["Material", "Crushed leather"], ["Size", "12.25 × 3.825 × 7.25 in"], ["Strap drop", "9.25 in"], ["Condition", "Very good"])],
+  ["gucci-ophidia-large-suede-clutch", 4, kloset("Gucci", ["Colour", "Red, navy and red stripe"], ["Material", "Suede, patent leather trim"], ["Size", "12.75 × 3.825 × 7.75 in"], ["Chain drop", "17 in"], ["Condition", "New with tags"])],
+  ["balenciaga-hourglass-small-shoulder-bag", 3, kloset("Balenciaga", ["Colour", "Black"], ["Material", "Crushed leather"], ["Size", "10 × 2.625 × 5.375 in"], ["Strap drop", "7.75 in"], ["Condition", "Very good, with dust bag"])],
+  ["dennis-basso-chinchilla-fur-coat", 5, kloset("Dennis Basso", ["Colour", "Black, grey, cream and white"], ["Material", "Chinchilla fur"], ["Fit", "No size tag, fits like M"], ["Condition", "Excellent"]), "M"],
+  ["alaia-vintage-leopard-knit-dress-and-coat-set", 6, kloset("Alaïa", ["Season", "Fall/Winter 1991–92"], ["Colour", "Tan, brown and black leopard"], ["Set", "Knit mini dress and coat"]), "One size"],
+  ["alexandre-vauthier-crystal-pinstripe-3-piece-suit", 8, kloset("Alexandre Vauthier", ["Colour", "Black, crystal pinstripe"], ["Set", "Jacket, silk chiffon blouse, trousers"]), "US 8–10"],
+  ["chanel-red-tweed-jumpsuit", 7, kloset("Chanel", ["Colour", "Red and white check"], ["Material", "Tweed"]), "US 6–8"],
+  ["the-row-oversized-cashmere-wrap-coat", 4, kloset("The Row", ["Colour", "Mustard"], ["Material", "Brushed cashmere"], ["Fit", "Marked US 6, fits one size"], ["Condition", "Excellent"]), "One size"],
+  ["la-roxx-shearling-fringe-mermaid-gown", 4, kloset("La Roxx", ["Colour", "Black metallic"], ["Hem", "Fringed shearling"]), "S/M"],
+  ["zuhair-murad-embroidered-mesh-gown", 5, kloset("Zuhair Murad", ["Colour", "Raspberry red"], ["Material", "Mesh, beading and sequins"]), "US 10"],
+  ["prada-embellished-chiffon-midi-dress", 5, kloset("Prada", ["Colour", "Burgundy"], ["Material", "Silk chiffon, beads and crystals"], ["Includes", "Detachable slip dress"]), "S/M"],
+] as [string, number, Spec[], string?][]).map(([slug, count, details, size]) => [slug, { images: gallery(slug, count), details, variants: size ? [size] : undefined }]));
+
+/**
+ * Canada Goose (same file): [slug, photo count, style, colour, sizes in stock in that colour on 21 Dec 2026]. Photo 1 is the brand's
+ * product cutout on white, then the model shots. Only the first colour on each page was photographed, so it is the only one sold.
+ */
+const gooseSizes = ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"];
+const gooseExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["canada-goose-chilliwack-fleece-bomber-white-disc-women", 7, "7102WW", "Greige 9099", "XS S M L"],
+  ["canada-goose-chilliwack-puffer", 8, "2088WT", "Black 9061", "S M L XL 2XL 3XL"],
+  ["canada-goose-chilliwack-fleece-bomber-black-disc-women", 7, "7102WB", "Terra 9842", "XS M"],
+  ["canada-goose-chilliwack-bomber-women", 8, "2050W", "Black 9061", "S M XL"],
+  ["canada-goose-chilliwack-fleece-bomber-tonal-disc", 7, "7102WT1", "Lucent Rose 9856", "2XS XS S M L"],
+  ["canada-goose-chilliwack-wool-bomber", 7, "4808W", "Tan 9007", "L XL"],
+  ["canada-goose-chilliwack-fleece-bomber", 7, "7102W", "Black 9061", "XS S M L"],
+  ["canada-goose-chilliwack-bomber-men", 8, "2050M", "Black 9061", "XS S M XL 2XL 3XL"],
+  ["canada-goose-chilliwack-fleece-bomber-black-disc-men", 7, "7220MB", "Terra 9842", "XS S M L XL 2XL"],
+  ["canada-goose-chilliwack-fleece-bomber-white-disc-men", 7, "7220MW", "Silverbirch Heather 9309", "S M L"],
+  ["canada-goose-chilliwack-aviator-bomber", 8, "2087MT", "Black 9061", "XS S M L XL"],
+  ["canada-goose-chilliwack-bomber-pine-green", 7, "2050MCD", "Pine Green 9010", "XS S"],
+  ["canada-goose-wyndham-parka-black-disc", 8, "2048MB", "Black 9061", "XS S M L XL 2XL 3XL"],
+  ["canada-goose-wyndham-parka", 8, "2048M", "Black 9061", "S M L 2XL 3XL"],
+  ["canada-goose-macmillan-parka-black-disc", 8, "2080MB", "Black 9061", "S M L XL 3XL"],
+  ["canada-goose-langford-parka-black-disc", 8, "2052MB", "Black 9061", "XS S M L XL"],
+  ["canada-goose-langford-parka", 8, "2052M", "Black 9061", "XS S M L XL 2XL 3XL"],
+  ["canada-goose-macmillan-parka", 8, "2080M", "Black 9061", "S M L XL 2XL"],
+  ["canada-goose-lodge-hoodie-black-disc", 9, "5078MB", "Black 9061", "XS S M L XL"],
+  ["canada-goose-garson-vest-black-disc", 7, "2081MB", "Black 9061", "XS S M L XL"],
+  ["canada-goose-hybridge-base", 7, "2749M", "Black 9061", "XS S M L XL 2XL"],
+  ["canada-goose-lodge-hoodie", 8, "5078M", "Black 9061", "XS S M L XL 2XL 3XL"],
+] as [string, number, string, string, string][]).map(([slug, count, style, colour, sizes]) => [slug, {
+  images: gallery(slug, count), details: gs("Canada Goose", ["Style", style], ["Colour", colour]),
+  variants: gooseSizes.filter((size) => sizes.split(" ").includes(size)),
+}]));
+
+/**
  * Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack.
  * Where the pack had no clean white shot, photo 1 is the figure cut out of one of them onto white (rembg), so every card reads the same.
  */
@@ -176,6 +235,8 @@ const productExtras: Record<string, Partial<Product>> = {
   ...figureExtras,
   ...glassesExtras,
   ...bagExtras,
+  ...klosetExtras,
+  ...gooseExtras,
   "fossil-carraway-30mm": {
     description: "Carraway takes its cues from mid-century dress watches. The rectangular gold-tone stainless steel case curves to sit close to the wrist, and the two-layered dial with Roman numerals reads at a glance. The brown croco-embossed leather strap has a soft nubuck lining and softens with wear. Quartz movement means no winding. Fine in the rain and while washing hands; not made for diving.",
     images: gallery("fossil-carraway-30mm", 4),
@@ -461,6 +522,60 @@ const realProducts: Product[] = [
     ["Burberry Checked Small Pocket Bag", "Burberry check bag with a brown leather top, cut-out handles and a shoulder strap.", 1165.25, "https://www.cettire.com/products/burberry-checked-small-pocket-bag-967521600/"],
     ["Coach Brooklyn 26 Shoulder Bag", "Minimal black leather shoulder bag with one wide, curved strap.", 238.04, "https://www.cettire.com/products/coach-brooklyn-26-shoulder-bag-966865840/"],
   ]),
+  // Kardashian Kloset (Kardashian_CanadaGoose_Products.md, checked 21 Dec 2026): the reference price is Kardashian Kloset's own sale price in US dollars.
+  ...drop("bags", ["women"], undefined, [
+    ["Christopher King Lady's Alligator Bag 26", "Rare purple patent alligator top-handle bag made for Kris, with gilded logo hardware, metal feet and her K.J. initials inside.", 6745, "https://kardashiankloset.com/products/christopher-king-rare-handbag-size-10-125-x-4-x-7-75-3-drop-handle", 1],
+    ["Goyard Alpin MM Backpack", "Rare black Goyardine canvas backpack with a leather flap, a drawstring top and adjustable straps.", 4295, "https://kardashiankloset.com/products/goyard-rare-backpack-size-12-375-x-6-x-14-2-5-drop-handle-1", 1],
+    ["Hermès Cityslide Cross PM Belt Bag", "Rare dark olive leather belt bag with palladium hardware, zip pockets and an adjustable belt.", 3995, "https://kardashiankloset.com/products/hermes-rare-handbag-size-12-x-2-5-x-7-5-19-5-35-5-belt", 1],
+    ["Valentino Garavani Crystal Embroidered Pink Clutch", "New hot pink leather clutch covered in pink and red crystals, with a top handle and a chain strap.", 3520, "https://kardashiankloset.com/products/valentino-garavani-rare-new-handbag-size-7-625-x-2-x-4-4-drop-handle"],
+    ["Christian Dior D-Journey Large Hobo Bag", "New with tags: a large black crushed leather hobo with gold-tone hardware and a belted strap.", 3520, "https://kardashiankloset.com/products/christian-dior-rare-new-with-tags-handbag-size-18-x-8-5-x-9-15-drop-handle"],
+    ["Valentino Garavani Lace Crystal Black Clutch", "Black silk-wrapped clutch with embroidered lace, black crystals and a gold-tone chain strap.", 2995, "https://kardashiankloset.com/products/valentino-garavani-rare-handbag-size-7-375-x-1-625-x-4-15-25-drop-handle"],
+    ["Bottega Veneta Intrecciato Jodie Bag", "Beige woven leather Jodie with the knotted top handle, in a limited colour.", 2470, "https://kardashiankloset.com/products/bottega-veneta-rare-handbag-size-21-x-5-5-x-9-5-4-25-drop-handle", 1],
+    ["Balenciaga Hourglass Medium Shoulder Bag", "Black crushed leather Hourglass with the B clasp and an adjustable shoulder strap.", 1570, "https://kardashiankloset.com/products/balenciaga-handbag-size-12-25-x-3-825-x-7-25-9-25-drop-handle"],
+    ["Gucci Ophidia Large Suede Clutch", "New with tags: red suede Ophidia with the navy and red web stripe, the GG and a chain strap.", 1420, "https://kardashiankloset.com/products/gucci-rare-new-with-tags-handbag-size-12-75-x-3-825-x-7-75-17-chain-strap"],
+    ["Balenciaga Hourglass Small Shoulder Bag", "Small black crushed leather Hourglass with the B clasp, with its dust bag.", 1420, "https://kardashiankloset.com/products/balenciaga-rare-handbag-size-10-x-2-625-x-5-375-7-75-drop-handle"],
+  ]),
+  ...drop("fashion", ["women", "jackets"], undefined, [
+    ["Dennis Basso Chinchilla Fur Coat", "Extremely rare striped chinchilla fur coat in black, grey, cream and white, with a collar and hook closure.", 39995, "https://kardashiankloset.com/products/dennis-basso-rare-coat-size-m"],
+    ["The Row Oversized Cashmere Wrap Coat", "Mustard brushed cashmere wrap coat, very oversized, worn by Kris in The Kardashians season 7.", 9995, "https://kardashiankloset.com/products/the-row-rare-new-with-tags-coat-size-osfm", 1],
+  ]),
+  ...drop("fashion", ["women", "dresses"], undefined, [
+    ["Alaïa Vintage Leopard Knit Dress and Coat Set", "Fall/Winter 1991–92 Alaïa: a leopard jacquard knit mini dress and matching coat, worn by Kris in 2019.", 13495, "https://kardashiankloset.com/products/vintage-alaia-rare-dress-coat-set-size-osfm"],
+    ["La Roxx Shearling Fringe Mermaid Gown", "Black metallic bodycon gown with a mock neck, long sleeves and a fringed shearling mermaid hem.", 7495, "https://kardashiankloset.com/products/la-roxx-rare-dress-size-s-m"],
+    ["Zuhair Murad Embroidered Mesh Gown", "Raspberry mesh gown with beading and sequins, long sleeves and a train, worn by Kris on Christmas Eve 2016.", 6745, "https://kardashiankloset.com/products/zuhair-murad-rare-dress-size-us-10", 1],
+    ["Prada Embellished Chiffon Midi Dress", "Burgundy sheer chiffon midi with beaded and crystal embroidery and a detachable slip dress.", 6495, "https://kardashiankloset.com/products/prada-dress-size-s-m"],
+  ]),
+  ...drop("fashion", ["women", "suits"], undefined, [
+    ["Alexandre Vauthier Crystal Pinstripe 3-Piece Suit", "Black suit with crystal pinstripes: a sharp jacket, a silk chiffon blouse and high-waisted trousers.", 12995, "https://kardashiankloset.com/products/alexandre-vauthier-rare-3-piece-suit-size-us-8-10"],
+    ["Chanel Red Tweed Jumpsuit", "Red and white check tweed jumpsuit with braided trim, utility pockets and crystal CC buttons.", 10495, "https://kardashiankloset.com/products/chanel-rare-jumpsuit-size-us-6-8", 1],
+  ]),
+  // Canada Goose: the reference price is the brand's Canadian store, converted from CAD at 1.441632 to the US dollar (open.er-api.com, 21 Dec 2026).
+  ...drop("fashion", ["women", "jackets"], undefined, [
+    ["Canada Goose Chilliwack Puffer", "Cropped black puffer with a high, hooded collar and the black disc on the sleeve.", 936.44, "https://www.canadagoose.com/en-ca/products/chilliwack-puffer-2088wt", 1],
+    ["Canada Goose Chilliwack Bomber (Women)", "Black hooded down bomber with chest pockets, ribbed trims and the red disc on the sleeve.", 1005.8, "https://www.canadagoose.com/en-ca/products/chilliwack-bomber-2050w", 1],
+    ["Canada Goose Chilliwack Wool Bomber", "Tan wool bomber with a high hood, a gathered hem and a cream zip.", 690.19, "https://www.canadagoose.com/en-ca/products/chilliwack-wool-bomber-4808w"],
+    ["Canada Goose Chilliwack Fleece Bomber", "Black fleece hooded bomber with ribbed cuffs and hem and the red disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-7102w"],
+    ["Canada Goose Chilliwack Fleece Bomber White Disc (Women)", "Greige fleece hooded bomber with a contrast white zip and a white disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-white-disc-7102ww"],
+    ["Canada Goose Chilliwack Fleece Bomber Black Disc (Women)", "Brown Terra fleece hooded bomber with the black disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-black-disc-7102wb"],
+    ["Canada Goose Chilliwack Fleece Bomber Tonal Disc", "Soft pink fleece hooded bomber with a tonal disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-tonal-disc-7102wt1"],
+  ]),
+  ...drop("fashion", ["men", "jackets"], undefined, [
+    ["Canada Goose Chilliwack Bomber (Men)", "Black hooded down bomber with chest pockets, ribbed trims and the red disc on the sleeve.", 1005.8, "https://www.canadagoose.com/en-ca/products/chilliwack-bomber-2050m", 1],
+    ["Canada Goose Chilliwack Bomber Pine Green", "Pine green hooded down bomber with black ribbed trims and the red disc on the sleeve.", 1005.8, "https://www.canadagoose.com/en-ca/products/chilliwack-bomber-2050mcd"],
+    ["Canada Goose Chilliwack Aviator Bomber", "Black bomber with a fleece collar, flap pockets and ribbed cuffs and hem.", 1092.51, "https://www.canadagoose.com/en-ca/products/chilliwack-aviator-bomber-2087mt"],
+    ["Canada Goose Chilliwack Fleece Bomber Black Disc (Men)", "Brown Terra fleece hooded bomber with the black disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-black-disc-7220mb"],
+    ["Canada Goose Chilliwack Fleece Bomber White Disc (Men)", "Light grey fleece hooded bomber with a white zip and a white disc on the sleeve.", 551.46, "https://www.canadagoose.com/en-ca/products/chilliwack-fleece-bomber-white-disc-7220mw"],
+    ["Canada Goose Wyndham Parka", "Black quilted hooded parka with the red disc on the sleeve.", 1106.38, "https://www.canadagoose.com/en-ca/products/wyndham-parka-2048m", 1],
+    ["Canada Goose Wyndham Parka Black Disc", "Black quilted hooded parka with the black disc on the sleeve.", 1106.38, "https://www.canadagoose.com/en-ca/products/wyndham-parka-black-disc-2048mb"],
+    ["Canada Goose MacMillan Parka", "Black quilted hooded parka with a clean front and the red disc on the sleeve.", 1005.8, "https://www.canadagoose.com/en-ca/products/macmillan-parka-2080m"],
+    ["Canada Goose MacMillan Parka Black Disc", "Black quilted hooded parka with a clean front and the black disc on the sleeve.", 1005.8, "https://www.canadagoose.com/en-ca/products/macmillan-parka-black-disc-2080mb"],
+    ["Canada Goose Langford Parka", "Thigh-length black hooded parka with flap pockets and the red disc on the sleeve.", 1175.75, "https://www.canadagoose.com/en-ca/products/langford-parka-2052m", 1],
+    ["Canada Goose Langford Parka Black Disc", "Thigh-length black hooded parka with flap pockets and the black disc on the sleeve.", 1175.75, "https://www.canadagoose.com/en-ca/products/langford-parka-black-disc-2052mb"],
+    ["Canada Goose Lodge Hoodie", "Light black quilted hooded jacket that packs into its own pouch, with the red disc on the sleeve.", 690.19, "https://www.canadagoose.com/en-ca/products/lodge-hoodie-5078m"],
+    ["Canada Goose Lodge Hoodie Black Disc", "Light black quilted hooded jacket with the black disc on the sleeve.", 690.19, "https://www.canadagoose.com/en-ca/products/lodge-hoodie-black-disc-5078mb"],
+    ["Canada Goose HyBridge Base", "Black quilted jacket with a stand collar and the red disc on the sleeve.", 690.19, "https://www.canadagoose.com/en-ca/products/hybridge-base-2749m"],
+    ["Canada Goose Garson Vest Black Disc", "Black quilted vest with a stand collar and the black disc on the chest.", 450.88, "https://www.canadagoose.com/en-ca/products/garson-vest-black-disc-2081mb"],
+  ]),
   ...drop("sneakers", ["men"], sneakerSizes, [
     ["Air Jordan 4 Retro \"Tour Yellow\"", "Men's AJ4 in white leather with a speckled Tour Yellow midsole.", 220, "https://www.nike.com/t/air-jordan-4-retro-tour-yellow-mens-shoes-XcyMqswH", 1],
     ["New Balance 9060", "Unisex chunky lifestyle sneaker in Black with Castlerock and Rain Cloud.", 159.99, "https://www.newbalance.com/pd/9060/U9060BLK-D-125.html", 1],
@@ -583,7 +698,10 @@ export const discountPercent = (product: Product, festive = false) => {
   return compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
 };
 /** The retailer whose listing set the reference price, when it wasn't the brand's own US store. */
-export const listedBy = (product: Product) => product.source?.startsWith("https://www.cettire.com/") ? "Cettire" : undefined;
+export const listedBy = (product: Product) =>
+  product.source?.startsWith("https://www.cettire.com/") ? "Cettire"
+  : product.source?.startsWith("https://kardashiankloset.com/") ? "Kardashian Kloset"
+  : product.source?.startsWith("https://www.canadagoose.com/en-ca/") ? "Canada Goose Canada" : undefined;
 /** Cents saved against the brand's retail price. */
 export const savings = (product: Product, festive = false) => Math.max(0, (product.compareAt ?? product.price) - salePrice(product, festive));
 
@@ -593,7 +711,8 @@ const brandPrefixes: [prefix: string, brand: string][] = [
   ...["adidas", "ASICS", "Casio", "Fossil", "HOKA", "New Balance", "Nike", "Swatch", "Timberland", "Timex", "UGG",
     "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7",
     "Blenders", "eyebobs", "Le Specs", "Oakley", "QUAY", "Ray-Ban", "Shady Rays", "Sunski",
-    "Acne Studios", "Giorgio Armani", "Max Mara Studio", "Miu Miu", "Moncler Grenoble", "Off-White", "Palm Angels", "Polo Ralph Lauren", "Self-Portrait", "Stone Island"].map((brand): [string, string] => [brand, brand]),
+    "Acne Studios", "Giorgio Armani", "Max Mara Studio", "Miu Miu", "Moncler Grenoble", "Off-White", "Palm Angels", "Polo Ralph Lauren", "Self-Portrait", "Stone Island",
+    "Alexandre Vauthier", "Bottega Veneta", "Canada Goose", "Christian Dior", "Christopher King", "Dennis Basso", "La Roxx", "The Row", "Zuhair Murad"].map((brand): [string, string] => [brand, brand]),
   ["Medicom", "Medicom Toy"], ["McFarlane", "McFarlane Toys"], ["Mezco", "Mezco Toyz"],
 ];
 export const brandOf = (product: Product) => brandPrefixes.find(([prefix]) => product.name.startsWith(prefix))?.[1] ?? product.name.split(" ")[0];
@@ -697,7 +816,7 @@ export function sortProducts(items: Product[], sort?: string, festive = festival
 }
 
 /** The fashion aisle's Type filter: the tag each garment carries, and its label. */
-export const garmentTypes = [["dresses", "Dresses"], ["jackets", "Jackets"], ["tops", "Tops"], ["bottoms", "Bottoms"]] as const;
+export const garmentTypes = [["dresses", "Dresses"], ["jackets", "Jackets"], ["tops", "Tops"], ["bottoms", "Bottoms"], ["suits", "Suits & jumpsuits"]] as const;
 const interestTags = ["men", "women", ...garmentTypes.map(([tag]) => tag)];
 
 /**
