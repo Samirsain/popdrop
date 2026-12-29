@@ -19,7 +19,9 @@ export async function getReviews(slug: string): Promise<Review[] | null> {
   if (!client) return null;
   // ponytail: the summary counts the newest 200; aggregate in SQL once a product passes that.
   const { data, error } = await client.from("popdrops_reviews").select("id,rating,author,title,body,created_at,media")
-    .eq("product_slug", slug).order("created_at", { ascending: false }).limit(200);
+    .eq("product_slug", slug).order("created_at", { ascending: false }).limit(200)
+    // Covers supabase-js's retries too: a paused or stuck database must not keep the page loading.
+    .abortSignal(AbortSignal.timeout(4000));
   if (error) {
     console.error("Unable to read reviews", error.code);
     return null;

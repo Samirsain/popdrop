@@ -4,16 +4,15 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, X, ZoomIn } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { brandOf, brandSlug, listedBy, productPhotos, type Product } from "@/lib/catalog";
 import { catalogHref } from "@/lib/catalog-search";
 import { useRecordView } from "./picked-for-you";
 import { Price, ProductPurchase, Savings } from "./product-card";
-import { Stars } from "./review-form";
 import { StorefrontPortal } from "./ui/storefront-portal";
 
 export function ProductDetails({ product, initialColour, initialSize, rating }: {
-  product: Product; initialColour?: string; initialSize?: string; rating?: { average: number; count: number };
+  product: Product; initialColour?: string; initialSize?: string; rating?: ReactNode;
 }) {
   useRecordView(product.slug);
   const [selected, setSelected] = useState(Math.max(0, product.colourways?.findIndex(({ id }) => id === initialColour) ?? 0));
@@ -78,10 +77,7 @@ export function ProductDetails({ product, initialColour, initialSize, rating }: 
       <div className="pdp-label">
         <p className="pdp-brand"><Link href={catalogHref("/shop", { brand: brandSlug(brand) })}>{brand}</Link></p>
         <h1 id="product-title">{product.name}</h1>
-        {rating && <a className="pdp-rating" href="#reviews">
-          {rating.count ? <><Stars value={rating.average} /><span className="num" aria-hidden="true">{rating.average.toFixed(1)}</span>
-            <span>{rating.count} {rating.count === 1 ? "review" : "reviews"}</span></> : <span>No reviews yet. Write the first.</span>}
-        </a>}
+        {rating}
         <Price product={product} badge size="large" />
         <Savings product={product} />
         <p className="pdp-description">{product.description}</p>

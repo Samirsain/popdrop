@@ -76,4 +76,3 @@ export function summarize(ratings: number[]) {
     counts: [5, 4, 3, 2, 1].map((star) => ratings.filter((rating) => rating === star).length),
   };
 }
-export type ReviewSummary = ReturnType<typeof summarize>;

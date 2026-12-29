@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Review, ReviewSummary } from "@/lib/reviews";
+import { summarize, type Review } from "@/lib/reviews";
 import { mediaUrl } from "@/lib/supabase/reviews";
 import { ReviewForm, Stars } from "./review-form";
 
@@ -30,8 +30,36 @@ function ReviewItem({ review }: { review: Review }) {
   );
 }
 
-/** `reviews` is null when reviews are off or could not load; `open` says whether new ones can be written. */
-export function ProductReviews({ slug, name, reviews, summary, open }: { slug: string; name: string; reviews: Review[] | null; summary: ReviewSummary; open: boolean }) {
+const summaryOf = (reviews: Review[] | null) => summarize(reviews?.map(({ rating }) => rating) ?? []);
+
+/** The stars under the product title, linking to the reviews. Nothing when they could not load. */
+export async function ProductRating({ reviews: loading }: { reviews: Promise<Review[] | null> }) {
+  const reviews = await loading;
+  if (!reviews) return null;
+  const { average, count } = summaryOf(reviews);
+  return (
+    <a className="pdp-rating" href="#reviews">
+      {count ? <><Stars value={average} /><span className="num" aria-hidden="true">{average.toFixed(1)}</span>
+        <span>{count} {count === 1 ? "review" : "reviews"}</span></> : <span>No reviews yet. Write the first.</span>}
+    </a>
+  );
+}
+
+/** Holds the section's place, and the #reviews link, until the reviews arrive. */
+export function ReviewsLoading() {
+  return (
+    <section className="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div className="container reviews-layout">
+        <div className="reviews-summary"><h2 id="reviews-title">Reviews</h2><p className="reviews-empty">Loading reviews…</p></div>
+      </div>
+    </section>
+  );
+}
+
+/** `reviews` resolves to null when reviews are off or could not load; `open` says whether new ones can be written. */
+export async function ProductReviews({ slug, name, reviews: loading, open }: { slug: string; name: string; reviews: Promise<Review[] | null> | null; open: boolean }) {
+  const reviews = await loading;
+  const summary = summaryOf(reviews);
   const first = reviews?.slice(0, firstShown) ?? [];
   const rest = reviews?.slice(firstShown) ?? [];
   return (

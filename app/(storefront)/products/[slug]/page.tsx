@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PriceBars } from "@/components/price-bars";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetails } from "@/components/product-details";
-import { ProductReviews } from "@/components/reviews";
+import { ProductRating, ProductReviews, ReviewsLoading } from "@/components/reviews";
 import { brandOf, categories, products, shopProducts } from "@/lib/catalog";
-import { summarize } from "@/lib/reviews";
 import { getReviews, reviewsEnabled } from "@/lib/supabase/reviews";
 
 type Properties = { params: Promise<{ slug: string }>; searchParams: Promise<{ size?: string | string[]; colour?: string | string[] }> };
@@ -32,8 +32,8 @@ export default async function ProductPage({ params, searchParams }: Properties) 
   const initialColour = typeof colour === "string" ? colour : undefined;
   const initialSize = typeof size === "string" && product.variants?.includes(size) ? size : undefined;
   const reviewsOpen = reviewsEnabled();
-  const reviews = reviewsOpen ? await getReviews(slug) : null;
-  const summary = summarize(reviews?.map(({ rating }) => rating) ?? []);
+  // Not awaited: the page goes out at once, and the rating and reviews stream in when the database answers.
+  const reviews = reviewsOpen ? getReviews(slug) : null;
 
   return (
     <div className="product-page">
@@ -42,10 +42,10 @@ export default async function ProductPage({ params, searchParams }: Properties) 
           <ol role="list"><li><Link href="/">Home</Link></li>{aisle && <li><Link href={`/collections/${aisle.slug}`}>{aisle.label}</Link></li>}<li aria-current="page">{product.name}</li></ol>
         </nav>
         <ProductDetails key={JSON.stringify([slug, initialColour, initialSize])} product={product} initialColour={initialColour} initialSize={initialSize}
-          rating={reviews ? { average: summary.average, count: summary.count } : undefined} />
+          rating={reviews && <Suspense fallback={<span className="pdp-rating" aria-hidden="true" />}><ProductRating reviews={reviews} /></Suspense>} />
       </div>
       <PriceBars product={product} />
-      <ProductReviews slug={slug} name={product.name} reviews={reviews} summary={summary} open={reviewsOpen} />
+      <Suspense fallback={<ReviewsLoading />}><ProductReviews slug={slug} name={product.name} reviews={reviews} open={reviewsOpen} /></Suspense>
       {related.length > 0 && (
         <section className="section" aria-labelledby="related-title">
           <div className="container">
