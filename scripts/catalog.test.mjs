@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { collectionProducts, collectionTitles, discountPercent, listedBy, products, productTypes, savings } from "../lib/catalog.ts";
+import { collectionProducts, collectionTitles, discountPercent, listedBy, products, productTypes, savings, sortProducts } from "../lib/catalog.ts";
 import { pricing, pricingKey, productPrice } from "../lib/markets.ts";
 
 const nb = products.find((p) => p.slug === "new-balance-9060");
@@ -14,6 +14,16 @@ test("prices are 30% under retail and convert to local units", () => {
   assert.equal(productPrice(nb, pricing("US", rates)), 11199);
   assert.equal(productPrice(nb, pricing("IN", rates)), 1037800);
   assert.equal(productPrice(nb, pricing("JP", rates)), 1679900);
+});
+
+test("the 29 Dec pack leads New in and the New arrivals sort, shoes and dresses in turns, and nothing is lost", () => {
+  for (const list of [collectionProducts("new"), sortProducts(products, "new")]) {
+    const lead = list.slice(0, 29);
+    assert.equal(lead.filter((p) => p.category === "sneakers").length, 19);
+    assert.ok(lead.every((p) => listedBy(p) === "DTLR" || /^(Steve Madden|Fashion Nova|SKIMS) /.test(p.name)));
+    assert.deepEqual(lead.slice(0, 4).map((p) => p.category), ["sneakers", "fashion", "sneakers", "fashion"]);
+    assert.equal(new Set(list).size, products.length);
+  }
 });
 
 test("every collection with a title has products, and Under $100 holds to its name", () => {

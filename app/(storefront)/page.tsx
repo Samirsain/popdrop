@@ -16,15 +16,6 @@ const questions = [
   ["Where can I see the available sizes?", "Choose from the sizes shown on each product page. Watches and other items sold without a size choice can be added directly."],
 ];
 
-/** Trending pieces, alternating aisles so the row shows the whole store. */
-function justDropped(count: number) {
-  const trending = collectionProducts("trending");
-  const lanes = shopCategories.map(({ slug }) => trending.filter((product) => product.category === slug));
-  const mixed = [];
-  for (let i = 0; mixed.length < count && i < trending.length; i++) for (const lane of lanes) if (lane[i] && mixed.length < count) mixed.push(lane[i]);
-  return mixed;
-}
-
 // The hero's logo marquee: carried brands only, so every logo leads to real products. Each SVG in public/brands is named
 // after the brand's slug (sources.json); the aspect is its viewBox and the height evens out the marks' visual weight.
 const heroLogos = [["Nike", 24 / 8.401, 26], ["adidas", 24 / 15.07, 34], ["New Balance", 24 / 11.542, 30], ["Casio", 298 / 56.4, 18]] as const;
@@ -92,7 +83,7 @@ export default function HomePage() {
 
       <PriceSteps />
 
-      <Arrivals products={justDropped(4)} />
+      <Arrivals products={collectionProducts("new").slice(0, 4)} />
 
       <HandbagBanner />
 

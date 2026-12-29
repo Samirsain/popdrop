@@ -861,13 +861,17 @@ export const moodEdits: readonly MoodEdit[] = [
       "blenders-millenia-dx-orchid-cloud", "amiri-western-track-jacket", "neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", "quay-nightfall-medium"] },
 ];
 
-/** Round-robin through the aisles in store order, so the first few of a mixed list show different kinds of product. */
 /** Products taken in turns across the aisles, so a short row shows the whole store. */
-export function byAisleTurns(items: Product[]) {
-  const lanes = categories.map(({ slug }) => items.filter((product) => product.category === slug));
+export function byAisleTurns(items: Product[], order: readonly { slug: Category }[] = categories) {
+  const lanes = order.map(({ slug }) => items.filter((product) => product.category === slug));
   return Array.from({ length: Math.max(0, ...lanes.map((lane) => lane.length)) }, (_, i) => lanes.flatMap((lane) => lane[i] ?? []))
     .flat();
 }
+
+/** The newest pack leads New in, the New arrivals sort and the home row, a shoe before each dress. When the next pack lands, name its extras here. */
+const newestPack = new Set(Object.keys({ ...footwearExtras, ...partyDressExtras }));
+const newestFirst = (items: Product[]) =>
+  [...byAisleTurns(items.filter(({ slug }) => newestPack.has(slug)), [...categories].reverse()), ...items.filter(({ slug }) => !newestPack.has(slug))];
 
 export function collectionProducts(collection: string, catalog = shopProducts) {
   const mood = moodEdits.find(({ slug }) => slug === collection);
@@ -876,7 +880,8 @@ export function collectionProducts(collection: string, catalog = shopProducts) {
       : byAisleTurns(catalog.filter(({ price }) => price < 7500));
   }
   switch (collection) {
-    case "trending": case "new": case "men": case "women":
+    case "new": return newestFirst(catalog.filter((product) => product.tags.includes("new")));
+    case "trending": case "men": case "women":
       return catalog.filter((product) => product.tags.includes(collection));
     case "deals": return [...catalog].sort((a, b) => savings(b) - savings(a));
     case "under": return catalog.filter(({ price }) => price < 10000);
@@ -905,7 +910,7 @@ export const productSorts = {
 
 export function sortProducts(items: Product[], sort?: string) {
   switch (sort) {
-    case "new": return [...items].sort((a, b) => Number(b.tags.includes("new")) - Number(a.tags.includes("new")));
+    case "new": return newestFirst(items);
     case "price-asc": return [...items].sort((a, b) => a.price - b.price);
     case "price-desc": return [...items].sort((a, b) => b.price - a.price);
     // Every price is 30% under retail, so rank by the amount saved, not the percentage.
