@@ -8,7 +8,6 @@ import { customerAccountsEnabled } from "@/lib/supabase/client";
 import { pickGraphic } from "@/lib/graphics";
 import { countryCookie, defaultMarket, isMarket, marketList } from "@/lib/markets";
 import { getRates } from "@/lib/rates";
-import { festivalOn, msToEnd } from "@/lib/festival";
 import { PageMotion, StorefrontMotionProvider } from "@/components/animation/storefront-motion";
 import { ScrollMotion } from "@/components/motion/scroll-motion";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
@@ -23,7 +22,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   const showAccount = customerAccountsEnabled();
   const emptyBag = pickGraphic("art-empty-bag");
   return (
-    <StoreProvider country={country} rates={rates} countries={marketList} festive={festivalOn()} endsIn={msToEnd()}>
+    <StoreProvider country={country} rates={rates} countries={marketList}>
       <StorefrontMotionProvider>
         <div className="storefront">
           <a href="#main" className="skip-link">Skip to content</a>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { productImage, products } from "@/lib/catalog";
 import { flyToBag } from "@/lib/fly-to-bag";
@@ -123,17 +122,8 @@ export function completePurchase(id: string, purchased: BagLine[], lastOrder: st
   persist({ ...latest, bag, demoReceipt: demoReceipt ?? latest.demoReceipt, lastOrder, completed: [...latest.completed.slice(-19), id] });
 }
 
-/** `festive` comes from the server's clock (lib/festival.ts), so every price on the page agrees with checkout. */
-export function StoreProvider({ children, country, rates, countries, festive, endsIn }: { children: ReactNode; country: Market; rates: Rates; countries: MarketOption[]; festive: boolean; endsIn: number }) {
+export function StoreProvider({ children, country, rates, countries }: { children: ReactNode; country: Market; rates: Rates; countries: MarketOption[] }) {
   const [market, setMarketState] = useState(country);
-  const router = useRouter();
-  // The layout doesn't re-render on navigation, so refresh at the festival's end on whichever page is open.
-  // ponytail: setTimeout caps at ~24.8 days; a longer festival relies on checkout's stale-price check until a reload.
-  useEffect(() => {
-    if (!festive || endsIn > 2_147_483_000) return;
-    const timer = window.setTimeout(() => router.refresh(), Math.max(0, endsIn) + 1000);
-    return () => window.clearTimeout(timer);
-  }, [festive, endsIn, router]);
   const saved = useSyncExternalStore(subscribe, snapshot, () => initial);
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [notice, setNotice] = useState({ text: "", id: 0 });
@@ -210,7 +200,7 @@ export function StoreProvider({ children, country, rates, countries, festive, en
       ...saved, ready, bagRevision, bagOpen: bagPanel.open, added: bagPanel.added, add, addMany, setQty, toggleFavorite, clearFavorites,
       openBag: () => setBagPanel({ open: true, added: [] }),
       closeBag: () => setBagPanel({ open: false, added: [] }),
-      market, pricing: pricingFor(market, rates, festive), countries,
+      market, pricing: pricingFor(market, rates), countries,
       setMarket: (next) => {
         if (!isMarket(next)) return;
         document.cookie = `${countryCookie}=${next}; path=/; max-age=31536000; samesite=lax`;

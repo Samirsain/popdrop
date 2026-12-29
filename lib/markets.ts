@@ -6,14 +6,12 @@
  * validation work the same for every currency; stripeAmount converts for Stripe.
  */
 import type { Product } from "./catalog";
-import { salePrice } from "./festival.ts";
 
 /** ISO 3166 alpha-2 country code with a currency Stripe can charge from a US account. */
 export type Market = string;
 /** Units of each currency per 1 USD. */
 export type Rates = Record<string, number>;
-/** `festive` is decided on the server (lib/festival.ts) and travels with the pricing, so the visitor's clock never sets a price. */
-export type Pricing = { market: Market; currency: string; rate: number; locale: string; festive: boolean };
+export type Pricing = { market: Market; currency: string; rate: number; locale: string };
 
 export const defaultMarket = "US";
 export const countryCookie = "pd_country";
@@ -56,7 +54,7 @@ export function currencyOf(market: Market) {
   return countryCurrency[market] ?? "USD";
 }
 
-const usd: Pricing = { market: defaultMarket, currency: "USD", rate: 1, locale: "en-US", festive: false };
+const usd: Pricing = { market: defaultMarket, currency: "USD", rate: 1, locale: "en-US" };
 
 /** Rates from open.er-api.com's `/latest/USD`, kept only for chargeable currencies. Anything unusable gives USD alone. */
 export function parseRates(body: unknown): Rates {
@@ -71,12 +69,12 @@ export function parseRates(body: unknown): Rates {
 }
 
 /** The visitor's pricing: their country's currency when it has a rate, otherwise USD. */
-export function pricing(market: unknown, rates: Rates, festive = false): Pricing {
-  if (!isMarket(market)) return { ...usd, festive };
+export function pricing(market: unknown, rates: Rates): Pricing {
+  if (!isMarket(market)) return usd;
   const currency = currencyOf(market);
-  if (currency === "USD") return { ...usd, market, locale: `en-${market}`, festive };
+  if (currency === "USD") return { ...usd, market, locale: `en-${market}` };
   const rate = rates[currency];
-  return rate > 0 ? { market, currency, rate, locale: `en-${market}`, festive } : { ...usd, festive };
+  return rate > 0 ? { market, currency, rate, locale: `en-${market}` } : usd;
 }
 
 /** A USD-cent catalog price in hundredths of the local unit, rounded to a whole unit outside USD. */
@@ -85,11 +83,11 @@ export function localPrice(usdCents: number, p: Pricing) {
 }
 
 /** Everything besides the bag that sets the charged amounts, for keys that must change when prices do. */
-export const pricingKey = (p: Pricing) => `${p.currency}-${p.rate}-${p.festive ? "festive" : "regular"}`;
+export const pricingKey = (p: Pricing) => `${p.currency}-${p.rate}`;
 
-/** A product's price in local units, with the festival discount when the pricing says it is on. */
-export function productPrice(product: Pick<Product, "slug" | "price">, p: Pricing) {
-  return localPrice(salePrice(product, p.festive), p);
+/** A product's price in local units. */
+export function productPrice(product: Pick<Product, "price">, p: Pricing) {
+  return localPrice(product.price, p);
 }
 
 export function formatPrice(amount: number, p: Pricing) {

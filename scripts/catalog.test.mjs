@@ -2,61 +2,28 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { collectionProducts, discountPercent, listedBy, products, productTypes, savings } from "../lib/catalog.ts";
-import { festival, festivalOn, salePrice, staleFestive } from "../lib/festival.ts";
+import { collectionProducts, collectionTitles, discountPercent, listedBy, products, productTypes, savings } from "../lib/catalog.ts";
 import { pricing, pricingKey, productPrice } from "../lib/markets.ts";
 
 const nb = products.find((p) => p.slug === "new-balance-9060");
-const other = products.find((p) => p.slug === "nike-air-force-1-07");
 const rates = { USD: 1, INR: 92.67, JPY: 150 };
 
-test("every pick is a real product: 7 from the first edit, a bag, 3 sunglasses and 17 action figures", () => {
-  assert.equal(festival.picks.length, 28);
-  assert.equal(festival.picks.filter((slug) => products.find((p) => p.slug === slug)?.category === "figures").length, 17);
-  for (const slug of festival.picks) assert.ok(products.some((p) => p.slug === slug), slug);
-});
-
-test("picks take an extra 20% only while festive", () => {
+test("prices are 30% under retail and convert to local units", () => {
   assert.equal(nb.price, 11199);
-  assert.equal(salePrice(nb, true), 8959);
-  assert.equal(salePrice(nb, false), 11199);
-  assert.equal(salePrice(other, true), other.price);
-  assert.equal(discountPercent(nb, true), 44);
-  assert.equal(discountPercent(nb, false), 30);
+  assert.equal(discountPercent(nb), 30);
+  assert.equal(productPrice(nb, pricing("US", rates)), 11199);
+  assert.equal(productPrice(nb, pricing("IN", rates)), 1037800);
+  assert.equal(productPrice(nb, pricing("JP", rates)), 1679900);
 });
 
-test("the sale ends at 25 Dec 23:59:59 IST", () => {
-  const end = Date.parse("2026-12-25T23:59:59+05:30");
-  assert.equal(festivalOn(end), true);
-  assert.equal(festivalOn(end + 1000), false);
-  assert.equal(productPrice(nb, pricing("US", rates, festivalOn(end + 1000))), 11199);
-});
-
-test("the festival price converts after the discount", () => {
-  assert.equal(productPrice(nb, pricing("IN", rates, true)), 830200);
-  assert.equal(productPrice(nb, pricing("JP", rates, true)), 1343900);
-  assert.equal(pricing("US", rates).festive, false);
-});
-
-test("the edit and Under $100 follow the sale", () => {
-  assert.deepEqual(collectionProducts("christmas").map((p) => p.slug), [...festival.picks]);
-  assert.ok(collectionProducts("under", undefined, true).some((p) => p.slug === "new-balance-9060"));
-  assert.ok(!collectionProducts("under", undefined, false).some((p) => p.slug === "new-balance-9060"));
-});
-
-test("checkout refuses prices from a page that missed the festival switch", () => {
-  const end = Date.parse("2026-12-25T23:59:59+05:30");
-  assert.equal(staleFestive(true, end), false);
-  assert.equal(staleFestive(true, end + 1000), true);
-  assert.equal(staleFestive(false, end + 1000), false);
-  assert.equal(staleFestive(false, end), true);
-  assert.equal(staleFestive(undefined, end), true);
+test("every collection with a title has products, and Under $100 holds to its name", () => {
+  for (const slug of Object.keys(collectionTitles)) assert.ok(collectionProducts(slug).length, slug);
+  for (const item of collectionProducts("under")) assert.ok(item.price < 10000, item.slug);
 });
 
 test("the Stripe retry key changes when the prices behind it change", () => {
-  assert.notEqual(pricingKey(pricing("US", rates, true)), pricingKey(pricing("US", rates, false)));
-  assert.notEqual(pricingKey(pricing("IN", rates, true)), pricingKey(pricing("IN", { ...rates, INR: 93 }, true)));
-  assert.equal(pricingKey(pricing("IN", rates, true)), pricingKey(pricing("IN", { ...rates }, true)));
+  assert.notEqual(pricingKey(pricing("IN", rates)), pricingKey(pricing("IN", { ...rates, INR: 93 })));
+  assert.equal(pricingKey(pricing("IN", rates)), pricingKey(pricing("IN", { ...rates })));
 });
 
 test("action figures are a full aisle at 30% under retail", () => {
@@ -67,13 +34,6 @@ test("action figures are a full aisle at 30% under retail", () => {
     assert.ok(figure.images?.length, figure.slug);
   }
   assert.equal(products.find((p) => p.slug === "medicom-mafex-no-185-spider-man-classic-costume").price, 6999);
-});
-
-test("figures whose sourcing is tight stay out of the Christmas discount", () => {
-  for (const slug of ["neca-terrifier-2-art-the-clown-little-pale-girl-2-pack", "neca-tmnt-worms-of-madness-shredder-2-pack", "mezco-one-12-collective-alien-xenomorph-concept-edition"]) {
-    const figure = products.find((p) => p.slug === slug);
-    assert.equal(salePrice(figure, true), figure.price, slug);
-  }
 });
 
 test("each figure lists exactly the photos on disk, white card first", () => {
@@ -92,7 +52,6 @@ test("fashion and bags hold the 19, 21 and 29 Dec packs at 30% under their liste
     if (item.compareAt) assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
     else assert.ok(item.price >= 80000 && item.price <= 99900, `${item.slug} is capped into $800–$999`);
     assert.equal(Boolean(item.variants?.length), item.category === "fashion", `${item.slug}: clothes have sizes, bags don't`);
-    if (item.slug !== "coach-brooklyn-26-shoulder-bag") assert.equal(salePrice(item, true), item.price, `${item.slug} stays out of the Christmas extra`);
     const onDisk = readdirSync(`public/products/${item.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
     assert.equal(item.images.length, onDisk, item.slug);
   }

@@ -1,5 +1,3 @@
-import { festival, festivalOn, salePrice } from "./festival.ts";
-
 /** The store's aisles. `aisle` is the number on the aisle sign. */
 export const categories = [
   { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, parkas, knits and dresses from Canada Goose, Chanel, Burberry, Balenciaga, Zimmermann, SKIMS, Fashion Nova and more." },
@@ -798,10 +796,8 @@ export const aisleArt: Record<Category, { src: string; width: number; height: nu
 };
 
 /** Whole-number percent off the compare-at price, or 0. */
-export const discountPercent = (product: Product, festive = false) => {
-  const price = salePrice(product, festive), { compareAt } = product;
-  return compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
-};
+export const discountPercent = ({ price, compareAt }: Product) =>
+  compareAt && compareAt > price ? Math.round((compareAt - price) * 100 / compareAt) : 0;
 /** The retailer whose listing set the reference price, when it wasn't the brand's own US store. */
 export const listedBy = (product: Product) =>
   product.source?.startsWith("https://www.cettire.com/") ? "Cettire"
@@ -809,7 +805,7 @@ export const listedBy = (product: Product) =>
   : product.source?.startsWith("https://www.dtlr.com/") ? "DTLR"
   : product.source?.startsWith("https://www.canadagoose.com/en-ca/") ? "Canada Goose Canada" : undefined;
 /** Cents saved against the brand's retail price. */
-export const savings = (product: Product, festive = false) => Math.max(0, (product.compareAt ?? product.price) - salePrice(product, festive));
+export const savings = ({ price, compareAt }: Product) => Math.max(0, (compareAt ?? price) - price);
 
 // The brand a product name starts with; collaborations file under the house that makes the piece.
 const brandPrefixes: [prefix: string, brand: string][] = [
@@ -873,18 +869,17 @@ export function byAisleTurns(items: Product[]) {
     .flat();
 }
 
-export function collectionProducts(collection: string, catalog = shopProducts, festive = festivalOn()) {
+export function collectionProducts(collection: string, catalog = shopProducts) {
   const mood = moodEdits.find(({ slug }) => slug === collection);
   if (mood) {
     return mood.picks ? mood.picks.flatMap((slug) => catalog.filter((product) => product.slug === slug))
-      : byAisleTurns(catalog.filter((product) => salePrice(product, festive) < 7500));
+      : byAisleTurns(catalog.filter(({ price }) => price < 7500));
   }
   switch (collection) {
     case "trending": case "new": case "men": case "women":
       return catalog.filter((product) => product.tags.includes(collection));
-    case festival.slug: return festival.picks.flatMap((slug) => catalog.filter((product) => product.slug === slug));
-    case "deals": return [...catalog].sort((a, b) => savings(b, festive) - savings(a, festive));
-    case "under": return catalog.filter((product) => salePrice(product, festive) < 10000);
+    case "deals": return [...catalog].sort((a, b) => savings(b) - savings(a));
+    case "under": return catalog.filter(({ price }) => price < 10000);
     default: return catalog.filter((product) => product.category === collection);
   }
 }
@@ -894,7 +889,6 @@ export const collectionTitles: Record<string, string> = {
   new: "New arrivals.",
   deals: "Biggest savings.",
   under: "Under $100.",
-  [festival.slug]: festival.title,
   ...Object.fromEntries(moodEdits.map(({ slug, title }) => [slug, `${title}.`])),
   men: "Men",
   women: "Women",
@@ -909,14 +903,13 @@ export const productSorts = {
   savings: "Biggest saving",
 } as const;
 
-export function sortProducts(items: Product[], sort?: string, festive = festivalOn()) {
-  const price = (product: Product) => salePrice(product, festive);
+export function sortProducts(items: Product[], sort?: string) {
   switch (sort) {
     case "new": return [...items].sort((a, b) => Number(b.tags.includes("new")) - Number(a.tags.includes("new")));
-    case "price-asc": return [...items].sort((a, b) => price(a) - price(b));
-    case "price-desc": return [...items].sort((a, b) => price(b) - price(a));
+    case "price-asc": return [...items].sort((a, b) => a.price - b.price);
+    case "price-desc": return [...items].sort((a, b) => b.price - a.price);
     // Every price is 30% under retail, so rank by the amount saved, not the percentage.
-    case "savings": return [...items].sort((a, b) => savings(b, festive) - savings(a, festive));
+    case "savings": return [...items].sort((a, b) => savings(b) - savings(a));
     default: return items;
   }
 }

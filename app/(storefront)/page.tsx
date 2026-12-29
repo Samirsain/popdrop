@@ -2,14 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus, ShieldCheck, Sparkle, Tag, Truck } from "lucide-react";
 import { HandbagBanner } from "@/components/art-banner";
-import { FestivalBand } from "@/components/home/festival-band";
 import { HomeMotion } from "@/components/home/home-motion";
 import { Aisles, Arrivals, BigPromise, BrandList, PriceSteps, Statement } from "@/components/home/sections";
 import { Ticker } from "@/components/home/ticker";
 import { ShopByMood } from "@/components/home-sections";
 import { HeroMotion } from "@/components/motion/motion";
 import { brands, collectionProducts, moodEdits, products, shopCategories } from "@/lib/catalog";
-import { festivalOn } from "@/lib/festival";
 
 const tickerFacts = ["30% under listed retail", `${products.length} products`, `${brands.length} brands`, `${shopCategories.length} aisles`, "Prices in your currency"];
 const questions = [
@@ -37,7 +35,7 @@ const heroBrands = heroLogos.flatMap(([name, aspect, height]) => {
 const heroBenefits = [[Tag, "30% under listed retail"], [Truck, "Worldwide shipping"], [ShieldCheck, "Authentic brands"]] as const;
 
 export default function HomePage() {
-  // Shop by mood: each edit's size and first four pieces, worked out per request so Gifts follows the live prices.
+  // Shop by mood: each edit's size and first four pieces.
   const moods = moodEdits.map(({ slug, title, description }) => {
     const items = collectionProducts(slug);
     return { slug, title, description, count: items.length, products: items.slice(0, 4) };
@@ -87,10 +85,6 @@ export default function HomePage() {
       </HeroMotion>
 
       <Ticker facts={tickerFacts} />
-
-      {/* The storefront renders per request; the server's time seeds the countdown so it matches the price switch. */}
-      {/* eslint-disable-next-line react-hooks/purity */}
-      {festivalOn() && <FestivalBand now={Date.now()} />}
 
       <Statement />
 

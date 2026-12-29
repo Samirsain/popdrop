@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { collectionProducts, collectionTitles, moodEdits } from "../lib/catalog.ts";
-import { festivalOn, salePrice } from "../lib/festival.ts";
 
 test("the three curated moods hold their eight picks, in order", () => {
   const curated = moodEdits.filter((mood) => mood.picks);
@@ -16,7 +15,7 @@ test("the three curated moods hold their eight picks, in order", () => {
 test("Gifts under $75 is every product under $75 today, mixed across aisles", () => {
   const gifts = collectionProducts("gifts-under-75");
   assert.ok(gifts.length > 10);
-  for (const product of gifts) assert.ok(salePrice(product, festivalOn()) < 7500, product.slug);
+  for (const product of gifts) assert.ok(product.price < 7500, product.slug);
   assert.ok(new Set(gifts.slice(0, 4).map(({ category }) => category)).size >= 3, "the first four show variety");
 });
 

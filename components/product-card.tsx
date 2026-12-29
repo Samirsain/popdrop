@@ -6,7 +6,6 @@ import { Bookmark, Check, Heart, Minus, Plus, Share2, ShoppingBag, Trash2, X } f
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { brandOf, categoryLabel, discountPercent, listedBy, productHref, productImage, productPhotos, products, savings, type Product } from "@/lib/catalog";
-import { festival, inFestival } from "@/lib/festival";
 import { formatPrice, localPrice, productPrice } from "@/lib/markets";
 import { bagKey, maxBagQuantity } from "@/lib/bag";
 import { ProductThumbnail } from "./product-thumbnail";
@@ -41,14 +40,12 @@ function useInBag(slug: string) {
 /** The markdown: our price, the brand's retail struck through, and the percentage off. */
 export function Price({ product, badge = false, size = "card" }: { product: Product; badge?: boolean; size?: "card" | "large" }) {
   const { pricing } = useStore();
-  const off = discountPercent(product, pricing.festive);
-  const festive = pricing.festive && inFestival(product.slug);
+  const off = discountPercent(product);
   return (
     <p className="price" data-size={size}>
       <strong className="price-ours"><span className="sr-only">{off > 0 ? "Our price " : "Price "}</span>{formatPrice(productPrice(product, pricing), pricing)}</strong>
       {off > 0 && <del className="price-retail"><span className="sr-only">Listed retail price </span>{formatPrice(localPrice(product.compareAt ?? 0, pricing), pricing)}</del>}
       {off > 0 && badge && <span className="price-off"><span className="price-off-sign" aria-hidden="true">-</span>{off}%<span className="price-off-word"> off</span></span>}
-      {festive && <span className="price-festive">{festival.tag}</span>}
     </p>
   );
 }
@@ -56,7 +53,7 @@ export function Price({ product, badge = false, size = "card" }: { product: Prod
 /** What the shopper keeps, from the two prices already on the label. */
 export function Savings({ product }: { product: Product }) {
   const { pricing } = useStore();
-  const saved = savings(product, pricing.festive);
+  const saved = savings(product);
   return saved > 0 ? <p className="savings">You save {formatPrice(localPrice(saved, pricing), pricing)} on {listedBy(product) ? `${listedBy(product)}'s listed price` : "the brand's own price"}.</p> : null;
 }
 
@@ -113,9 +110,8 @@ const brandLogos: Record<string, [file: string, aspect: number]> = {
  * the heart, then the name, what it is, the price and a bag button that opens the same quick add as other cards.
  */
 function SavedCard({ product }: { product: Product }) {
-  const { pricing } = useStore();
   const href = productHref(product.slug);
-  const off = discountPercent(product, pricing.festive);
+  const off = discountPercent(product);
   const brand = brandOf(product);
   const logo = brandLogos[brand];
   const gender = product.tags.includes("men") === product.tags.includes("women") ? "" : product.tags.includes("men") ? "Men's " : "Women's ";

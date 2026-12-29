@@ -15,8 +15,8 @@
   --ease-glide: cubic-bezier(0.2, 0.7, 0.1, 1);
   font-family: var(--font-body);
 }
-/* The hero, the Christmas band and the Christmas edit's head are the owner's finished art: they keep their own type and colours. */
-.storefront :is(.hero, .xmas-hero, .edit-mast) {
+/* The hero is the owner's finished art: it keeps its own type and colours. */
+.storefront .hero {
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif; --font-display: "Space Grotesk", var(--font-body);
   --color-ink: #1C1A17; --color-ink-2: #3A3631; --color-muted: #625D56; --color-rule: #E3DED7; --color-paper: #FFFFFF;
   --color-accent: #F26A1F; --color-accent-text: #B33C0C;
@@ -192,7 +192,6 @@ html[data-nav="hidden"] .catalog-bar { top: 0; }
 .storefront .card .price-ours { color: var(--color-ink); font-weight: 600; }
 .storefront .card .price-retail { font-size: 0.9375rem; }
 .storefront .card .price-off { padding: 0; background: none; font-size: 0.9375rem; font-weight: 500; }
-.storefront .card .price-festive { flex-basis: 100%; padding: 0; background: none; color: #B3121F; font-size: 0.8125rem; }
 @media (hover: hover) and (pointer: fine) {
   .storefront .card:hover .product-thumbnail img { transform: scale(1.06); }
   .storefront .quick-add { opacity: 0; translate: 0 8px; transition: opacity 400ms var(--ease-glide), translate 400ms var(--ease-glide), background-color 160ms; }

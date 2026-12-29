@@ -7,7 +7,7 @@ import { useStore } from "./store-context";
 /** The product's two prices as bars, with where the retail price comes from. */
 export function PriceBars({ product }: { product: Product }) {
   const { pricing } = useStore();
-  const saved = savings(product, pricing.festive);
+  const saved = savings(product);
   if (!saved || !product.compareAt) return null;
   const retail = localPrice(product.compareAt, pricing);
   const ours = productPrice(product, pricing);

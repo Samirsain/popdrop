@@ -1,15 +1,11 @@
 import Form from "next/form";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { Fragment } from "react";
-import { ChristmasBanner } from "./art-banner";
 import { FilterDrawer, SortSelect } from "./catalog-controls";
 import { FlipGrid, GridDensity } from "./catalog-motion";
-import { EditMast } from "./edit-mast";
 import { ProductCard } from "./product-card";
 import { brandOf, brandSlug, brands, categories, moodEdits, productSorts, productTypes, shopCategories, shopProducts, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
-import { festival, festivalOn } from "@/lib/festival";
 
 export type CatalogFilters = { q?: string | string[]; category?: string | string[]; sort?: string | string[]; gender?: string | string[]; type?: string | string[]; brand?: string | string[] };
 
@@ -67,7 +63,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
     : slug
       ? catalogHref(`/collections/${slug}`, { ...state, category: undefined, type: slug === aisle?.slug ? type : undefined })
       : catalogHref("/shop", { ...state, category: undefined, type: undefined });
-  // Aisle tabs and cards: only aisles with products here. An aisle's own page links to the others, so it counts the whole store.
+  // Aisle tabs: only aisles with products here. An aisle's own page links to the others, so it counts the whole store.
   const tabbed = collectionCategory ? shopProducts : catalog;
   const tileAisles = shopCategories.flatMap((category) => {
     const count = tabbed.filter((item) => item.category === category.slug).length;
@@ -79,11 +75,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
     type && { label: types.find(([tag]) => tag === type)?.[1] ?? type, clear: href({ type: undefined }) },
     brand && { label: brand.name, clear: href({ brand: undefined }) },
   ].filter((entry): entry is { label: string; clear: string } => Boolean(entry));
-  // The festival edit opens on its own head (EditMast): one card per aisle with picks, each filtering the edit in place.
-  const edit = base === `/collections/${festival.slug}`;
-  const heading = edit ? title : q && !collectionCategory && base === "/shop" ? "Search results" : aisle && !collectionCategory && !inPlace ? aisle.label : title;
-  // While the festival runs, its banner breaks up the full shop grid after two rows; searches and filtered aisles stay a plain grid.
-  const promo = festivalOn() && base === "/shop" && !q && !aisle && items.length > 8;
+  const heading = q && !collectionCategory && base === "/shop" ? "Search results" : aisle && !collectionCategory && !inPlace ? aisle.label : title;
 
   const aisleNames = shopCategories.map(({ label }) => label.toLowerCase()).join(", ").replace(/, (?=[^,]+$)/, " and ");
   // One quiet line beside the title: the aisle's, or the mood edit's.
@@ -99,23 +91,15 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <ol role="list"><li><Link href="/">Home</Link></li>{base !== "/shop" && <li><Link href="/shop">All products</Link></li>}<li aria-current="page">{heading}</li></ol>
           </nav>
-          {edit ? (
-            <EditMast eyebrow="Collection" title={heading} festive explore inPlace aisles={tileAisles}
-              intro={`Festive picks at an extra ${festival.extraOff}% off, on top of our 30% under retail.`}
-              all={{ count: catalog.length, current: !aisle, href: aisleHref() }} />
-          ) : (
           <div className="catalog-mast">
             <div className="catalog-title"><h1><span>{heading}</span></h1><span className="num" aria-hidden="true">{items.length}</span></div>
             {intro && <p className="catalog-intro">{intro}</p>}
           </div>
-          )}
-          {!edit && (
-            <nav className="aisle-tabs" aria-label="Categories">
-              {[{ slug: "all", label: "All", count: tabbed.length, current: !aisle, href: aisleHref() }, ...tileAisles].map(({ slug, label, count, current, href: tabHref }) => (
-                <Link key={slug} href={tabHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>{label} <span className="num">{count}</span></Link>
-              ))}
-            </nav>
-          )}
+          <nav className="aisle-tabs" aria-label="Categories">
+            {[{ slug: "all", label: "All", count: tabbed.length, current: !aisle, href: aisleHref() }, ...tileAisles].map(({ slug, label, count, current, href: tabHref }) => (
+              <Link key={slug} href={tabHref} scroll={!inPlace} aria-current={current ? "page" : undefined}>{label} <span className="num">{count}</span></Link>
+            ))}
+          </nav>
         </div>
       </header>
 
@@ -165,10 +149,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
         <div className="catalog-results">
           {items.length ? (
             <FlipGrid order={items.map(({ slug }) => slug).join()}>{items.map((item, index) => (
-              <Fragment key={item.slug}>
-                {promo && index === 8 && <ChristmasBanner />}
-                <ProductCard product={item} eager={index < 4} />
-              </Fragment>
+              <ProductCard key={item.slug} product={item} eager={index < 4} />
             ))}</FlipGrid>
           ) : (
             <div className="empty-state">

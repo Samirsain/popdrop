@@ -636,56 +636,6 @@
     "date": "2026-12-15"
   },
   {
-    "id": "F02",
-    "file": "festival-sleigh.webp",
-    "width": 1400,
-    "height": 662,
-    "bytes": 189638,
-    "method": "supplied",
-    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
-    "prompt": "No generation by us. The owner's PNG (15 Dec 2026) split in two: this is the Santa, sleigh, trees and snow; the hanging branch is F03.",
-    "sources": [
-      {
-        "what": "Christmas illustration supplied by the owner",
-        "source": "public/graphics/Santa’s Festive Sleigh Scene.png",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 50,
-      "y": 50
-    },
-    "decorative": false,
-    "alt": "Santa waving from a red sleigh piled with presents, between two snowy pine trees",
-    "approved": true,
-    "date": "2026-12-15"
-  },
-  {
-    "id": "F03",
-    "file": "festival-branch.webp",
-    "width": 528,
-    "height": 409,
-    "bytes": 79486,
-    "method": "supplied",
-    "tool": "Pillow with libwebp (PNG to WebP, alpha kept, trimmed to the art)",
-    "prompt": "No generation by us. The pine branch, lights and bauble from the top right of the owner's PNG (15 Dec 2026), placed at the band's top edge.",
-    "sources": [
-      {
-        "what": "Christmas illustration supplied by the owner",
-        "source": "public/graphics/Santa’s Festive Sleigh Scene.png",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 50,
-      "y": 50
-    },
-    "decorative": true,
-    "alt": "",
-    "approved": true,
-    "date": "2026-12-15"
-  },
-  {
     "id": "B01",
     "file": "empty-bag.webp",
     "width": 720,
@@ -936,31 +886,6 @@
     "date": "2026-12-15"
   },
   {
-    "id": "F04",
-    "file": "festival-edit-branch.webp",
-    "width": 772,
-    "height": 312,
-    "bytes": 56944,
-    "method": "supplied",
-    "tool": "Pillow with libwebp (crop of the PNG, no other change)",
-    "prompt": "No generation by us. The pine branch, lights and red bauble from the top-right corner of the owner's asset sheet (15 Dec 2026), cropped for the Christmas edit's head. Its white ground is multiplied into the page in CSS.",
-    "sources": [
-      {
-        "what": "Christmas asset sheet supplied by the owner",
-        "source": "D:/Festive E-Commerce Christmas Asset Sheet-1.png",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 70,
-      "y": 40
-    },
-    "decorative": true,
-    "alt": "",
-    "approved": true,
-    "date": "2026-12-15"
-  },
-  {
     "id": "C19",
     "file": "cat-bags.webp",
     "width": 844,
@@ -1032,56 +957,6 @@
     },
     "decorative": false,
     "alt": "Cream, brown monogram and black quilted handbags on stone plinths",
-    "approved": true,
-    "date": "2026-12-19"
-  },
-  {
-    "id": "F05",
-    "file": "banner-christmas.webp",
-    "width": 2033,
-    "height": 773,
-    "bytes": 173874,
-    "method": "supplied",
-    "tool": "Pillow with libwebp",
-    "prompt": "No generation by us. The owner's banner, converted to WebP.",
-    "sources": [
-      {
-        "what": "Christmas banner supplied by the owner",
-        "source": "image copy.png (repo root, 19 Dec 2026)",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 65,
-      "y": 55
-    },
-    "decorative": false,
-    "alt": "Christmas gifts on snow: white sneakers, sunglasses, a cream handbag, folded knits and two coats beside red gift boxes",
-    "approved": true,
-    "date": "2026-12-19"
-  },
-  {
-    "id": "F06",
-    "file": "banner-christmas-mobile.webp",
-    "width": 1593,
-    "height": 1103,
-    "bytes": 122476,
-    "method": "supplied",
-    "tool": "Pillow with libwebp",
-    "prompt": "No generation by us. The owner's banner cropped to its products, with its snow continued downwards for the button.",
-    "sources": [
-      {
-        "what": "Christmas banner supplied by the owner",
-        "source": "image copy.png (repo root, 19 Dec 2026)",
-        "license": "Supplied by the store owner; provenance with the owner"
-      }
-    ],
-    "focal": {
-      "x": 65,
-      "y": 55
-    },
-    "decorative": false,
-    "alt": "Christmas gifts on snow: white sneakers, sunglasses, a cream handbag, folded knits and two coats beside red gift boxes",
     "approved": true,
     "date": "2026-12-19"
   }

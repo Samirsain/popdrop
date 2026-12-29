@@ -58,7 +58,7 @@ export async function startStripeCheckout(key: string, origin: string, bag: BagL
     headers: {
       Authorization: `Bearer ${key}`,
       "Stripe-Version": "2026-11-18.endive",
-      // A retry with new prices (the festival ended, the day's rate moved) needs a new key, or Stripe refuses it.
+      // A retry with new prices (the day's rate moved) needs a new key, or Stripe refuses it.
       "Idempotency-Key": `popdrops-${attempt}-${pricingKey(local)}${customer ? `-${customer.id}` : ""}`,
     },
     body: params,
