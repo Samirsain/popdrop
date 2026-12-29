@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { collectionProducts, discountPercent, products, savings } from "../lib/catalog.ts";
+import { collectionProducts, discountPercent, listedBy, products, productTypes, savings } from "../lib/catalog.ts";
 import { festival, festivalOn, salePrice, staleFestive } from "../lib/festival.ts";
 import { pricing, pricingKey, productPrice } from "../lib/markets.ts";
 
@@ -84,9 +84,9 @@ test("each figure lists exactly the photos on disk, white card first", () => {
   }
 });
 
-test("fashion and bags hold the 19 and 21 Dec packs at 30% under their listed price, photos matching the files on disk", () => {
+test("fashion and bags hold the 19, 21 and 29 Dec packs at 30% under their listed price, photos matching the files on disk", () => {
   const drop = products.filter((p) => p.category === "fashion" || p.category === "bags");
-  assert.equal(drop.filter((p) => p.category === "fashion").length, 50);
+  assert.equal(drop.filter((p) => p.category === "fashion").length, 60);
   assert.equal(drop.filter((p) => p.category === "bags").length, 20);
   for (const item of drop) {
     if (item.compareAt) assert.equal(item.price, Math.round(item.compareAt * 0.7), item.slug);
@@ -122,4 +122,29 @@ test("glasses are a full aisle at 30% under retail, photos matching the files on
   }
   assert.equal(products.find((p) => p.slug === "ray-ban-54mm-polarized-wayfarer").price, 6298);
   assert.ok(products.find((p) => p.slug === "eyebobs-in-cahoots-readers").variants?.length, "readers ask for a strength");
+});
+
+test("every fashion and footwear product carries exactly one type, so the Type filter misses nothing", () => {
+  for (const [aisle, types] of Object.entries(productTypes)) {
+    for (const item of products.filter((p) => p.category === aisle)) {
+      assert.equal(types.filter(([tag]) => item.tags.includes(tag)).length, 1, `${item.slug}: ${item.tags}`);
+      assert.ok(item.tags.includes("men") || item.tags.includes("women"), item.slug);
+    }
+  }
+});
+
+test("footwear holds the 29 Dec pack: 35 pairs at 30% under, with sizes and photos matching the files on disk", () => {
+  const shoes = products.filter((p) => p.category === "sneakers");
+  assert.equal(shoes.length, 35);
+  const styles = shoes.flatMap((p) => p.details?.find(([label]) => label === "Style")?.[1] ?? []);
+  assert.equal(new Set(styles).size, styles.length, "no style is listed twice");
+  for (const shoe of shoes) {
+    assert.equal(shoe.price, Math.round(shoe.compareAt * 0.7), shoe.slug);
+    assert.ok(shoe.variants?.length, shoe.slug);
+    if (shoe.colourways) continue;
+    const onDisk = readdirSync(`public/products/${shoe.slug}/4x5`).filter((f) => f.endsWith(".webp")).length;
+    assert.equal(shoe.images.length, onDisk, shoe.slug);
+  }
+  assert.equal(listedBy(shoes.find((p) => p.slug === "nike-p-6000")), "DTLR");
+  assert.equal(products.find((p) => p.slug === "fashion-nova-kimora-lace-micro-mini-dress").price, 1679);
 });

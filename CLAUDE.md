@@ -6,6 +6,12 @@ Updated December 8, 2026. The owner asked Claude to continue this implementation
 
 ## Status
 
+**December 29, 2026, on `main`: the footwear and party dress pack** (`D:/Footwear_HotDresses_Products.md`, images `D:/Footwear_HotDresses_Images.zip`). 29 new products: 9 men's and 10 women's footwear, 10 women's dresses. The store has 183 products and 66 brands, with 60 in Fashion and 35 in Footwear; lower counts below are superseded.
+- **Sources:** DTLR footwear pages say "Reference price from DTLR" (`listedBy`). Steve Madden, Fashion Nova and SKIMS are priced from their own US stores. Fashion Nova's retail is its current sale price, not the higher crossed-out one. Sizes are the ones in stock on 29 Dec.
+- **Not listed twice:** the pack's Timberland 6-Inch Premium is the boot already sold (TB110061713), so only its sizes went onto `timberland-premium-6-inch-waterproof-boot`. A test refuses a repeated footwear style code.
+- **Footwear has a Type filter** (Sneakers, Boots, Heels, Sandals, Slippers). `productTypes` in `lib/catalog.ts` replaces `garmentTypes` and holds the types of each aisle that has them. Every fashion and footwear product must carry exactly one; a test checks it.
+- Photos: DTLR's grey studio is lifted to near white and the shoe centred. Left out: photos showing another colour or barely showing the product (Mavis 07–08, Bigmona 07–08, Davina 07, Center Of The Party 04, Kendra 02 and 07) and the plain Onyx swatch.
+
 **December 29, 2026, on `main`: legal pages, business details and the VPS.**
 - **Business details** are `company` in `lib/site.ts` (POPDROP LLC, its filed address, support@popdrop.life). The footer, contact, privacy and terms pages and the receipt read from there. Never publish a person's name from the LLC filing (owner). The address is also the registered agent's, so returns must not be sent there.
 - **Policies** (`lib/content-pages.tsx`, owner's choices): 14-day returns, unused with tags; the buyer pays return post unless the item is damaged, faulty or wrong; free worldwide shipping; import duty is the buyer's. The bag and checkout show Shipping: Free. A lawyer has not reviewed the pages.
@@ -78,7 +84,7 @@ Updated December 7, 2026. The storefront and admin order dashboard are implement
 ## Implemented
 
 - **Brand assets** come from the POPDROPS brand sheet. `brand-identity/` contains the logos, Instagram profile artwork, color tokens, and brand reference.
-- **Catalog** has only the owner's real products: 154 items across Fashion (men and women), Bags, Footwear, Watches, Action Figures and Glasses, from 62 brands. Every product is priced 30% under its reference price (the brand's US retail, Cettire's or Kardashian Kloset's price, or Canada Goose's CAD price converted), shown struck through beside our price. Product data and brand helpers are in `lib/catalog.ts`; photos are in `public/products/<slug>/`. There are no mock or demo products.
+- **Catalog** has only the owner's real products: 183 items across Fashion (men and women), Bags, Footwear, Watches, Action Figures and Glasses, from 66 brands. Every product is priced 30% under its reference price (the brand's US retail, Cettire's, Kardashian Kloset's or DTLR's price, or Canada Goose's CAD price converted), shown struck through beside our price. Product data and brand helpers are in `lib/catalog.ts`; photos are in `public/products/<slug>/`. There are no mock or demo products.
 - **Storefront design** uses warm neutrals, full-width editorial photography and live headlines over the artwork. Tokens are in `app/tokens.css`, base rules in `app/base.css`, and component styles in `app/globals.css`. Product context is in `PRODUCT.md`.
 - **Storefront pages:** home (hero, Just dropped, categories, outfit pairs, price promise, brands A to Z), shop and collections with category, gender, tops/bottoms, brand, sort and search filters held in the URL, categories and brands, product pages with size picker, saved finds, checkout, order confirmation and accounts.
 - **Campaign graphics** are delivered under `public/graphics/` and wired through `lib/graphics.ts`. The brief is `work.md`, and the delivered sources are recorded in `public/graphics/graphics-sources.json`.

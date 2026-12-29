@@ -7,7 +7,7 @@ import { FilterDrawer, SortSelect } from "./catalog-controls";
 import { FlipGrid, GridDensity } from "./catalog-motion";
 import { EditMast } from "./edit-mast";
 import { ProductCard } from "./product-card";
-import { brandOf, brandSlug, brands, categories, garmentTypes, moodEdits, productSorts, shopCategories, shopProducts, sortProducts, type Category, type Product } from "@/lib/catalog";
+import { brandOf, brandSlug, brands, categories, moodEdits, productSorts, productTypes, shopCategories, shopProducts, sortProducts, type Category, type Product } from "@/lib/catalog";
 import { catalogHref, findProducts, maxSearchLength, searchQuery, type CatalogQuery } from "@/lib/catalog-search";
 import { festival, festivalOn } from "@/lib/festival";
 
@@ -47,7 +47,8 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // Action figures are for everyone: an aisle with no men's or women's pieces shows no gender filter and ignores one in the URL.
   const gendered = scoped.some((item) => item.tags.includes("men") || item.tags.includes("women"));
   const gender = fixedGender || !gendered ? undefined : pick(filters.gender, ["men", "women"]);
-  const type = aisle?.slug === "fashion" ? pick(filters.type, garmentTypes.map(([tag]) => tag)) : undefined;
+  const types = (aisle && productTypes[aisle.slug]) ?? [];
+  const type = pick(filters.type, types.map(([tag]) => tag));
   const narrowed = scoped.filter((item) => (!gender || item.tags.includes(gender)) && (!type || item.tags.includes(type)));
   const brandOptions = brands
     .map((brand) => ({ ...brand, count: narrowed.filter((item) => brandOf(item) === brand.name).length }))
@@ -62,9 +63,9 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // Footwear on Men stays men's footwear; /shop sends each aisle tile to that aisle's page.
   const inPlace = !collectionCategory && base !== "/shop";
   const aisleHref = (slug?: Category) => inPlace
-    ? href({ category: slug, type: slug === "fashion" ? type : undefined, brand: undefined })
+    ? href({ category: slug, type: slug === aisle?.slug ? type : undefined, brand: undefined })
     : slug
-      ? catalogHref(`/collections/${slug}`, { ...state, category: undefined, type: slug === "fashion" ? type : undefined })
+      ? catalogHref(`/collections/${slug}`, { ...state, category: undefined, type: slug === aisle?.slug ? type : undefined })
       : catalogHref("/shop", { ...state, category: undefined, type: undefined });
   // Aisle tabs and cards: only aisles with products here. An aisle's own page links to the others, so it counts the whole store.
   const tabbed = collectionCategory ? shopProducts : catalog;
@@ -75,7 +76,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   const active = [
     q && { label: `“${q}”`, clear: href({ q: undefined }) },
     gender && { label: gender === "men" ? "Men" : "Women", clear: href({ gender: undefined }) },
-    type && { label: garmentTypes.find(([tag]) => tag === type)?.[1] ?? type, clear: href({ type: undefined }) },
+    type && { label: types.find(([tag]) => tag === type)?.[1] ?? type, clear: href({ type: undefined }) },
     brand && { label: brand.name, clear: href({ brand: undefined }) },
   ].filter((entry): entry is { label: string; clear: string } => Boolean(entry));
   // The festival edit opens on its own head (EditMast): one card per aisle with picks, each filtering the edit in place.
@@ -88,7 +89,7 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
   // One quiet line beside the title: the aisle's, or the mood edit's.
   const intro = collectionCategory ? aisle?.description : base === "/shop" ? `Explore every find across ${aisleNames}.` : moodEdits.find(({ slug }) => base === `/collections/${slug}`)?.description;
   const result = `${items.length} ${items.length === 1 ? "product" : "products"}`;
-  const filtersShown = (!fixedGender && gendered) || aisle?.slug === "fashion" || brandOptions.length > 1;
+  const filtersShown = (!fixedGender && gendered) || types.length > 0 || brandOptions.length > 1;
   const sorts = Object.entries(productSorts).map(([value, label]) => ({ value, label, href: href({ sort: value || undefined }) }));
 
   return (
@@ -128,8 +129,8 @@ export function CatalogPage({ title, catalog, base, filters, collectionCategory,
                   label, href: href({ gender: value || undefined, brand: undefined }), current: (gender ?? "") === value,
                 }))} />
               )}
-              {aisle?.slug === "fashion" && (
-                <FilterChips id="filter-type" title="Type" options={[["", "Everything"] as const, ...garmentTypes.filter(([tag]) => scoped.some((item) => item.tags.includes(tag) && (!gender || item.tags.includes(gender))))].map(([value, label]) => ({
+              {types.length > 0 && (
+                <FilterChips id="filter-type" title="Type" options={[["", "Everything"] as const, ...types.filter(([tag]) => scoped.some((item) => item.tags.includes(tag) && (!gender || item.tags.includes(gender))))].map(([value, label]) => ({
                   label, href: href({ type: value || undefined, brand: undefined }), current: (type ?? "") === value,
                 }))} />
               )}

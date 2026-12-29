@@ -1,4 +1,4 @@
-import { brandOf, categories, products, shopCategories, shopProducts, type Category, type Product } from "./catalog";
+import { brandOf, categories, products, productTypes, shopCategories, shopProducts, type Category, type Product } from "./catalog";
 
 export const maxSearchLength = 100;
 
@@ -11,7 +11,7 @@ const normalize = (value: string) =>
 const words = (value: string) => normalize(value).split(" ").filter(Boolean);
 
 const aliases: Record<Category, string> = {
-  sneakers: "sneaker sneakers shoes shoe trainers footwear kicks boots runners",
+  sneakers: "sneaker sneakers shoes shoe trainers footwear kicks boots runners heels sandals slippers mules",
   watches: "watch timepiece timepieces",
   fashion: "clothes clothing apparel streetwear outfits tops bottoms jackets hoodies dresses dress skirt blazer knitwear",
   bags: "bag bags handbag handbags purse purses tote totes crossbody shoulder luxury",
@@ -62,6 +62,10 @@ function wordScore(term: string, candidates: readonly string[], weight: number) 
   return candidates.some((word) => word.startsWith(term)) ? weight : 0;
 }
 
+/** True for a word that names a product type ("boots", "dress"), which its own tag answers better than its whole aisle. */
+const typeTags = Object.values(productTypes).flat().map(([tag]) => tag);
+const namesType = (term: string) => typeTags.some((tag) => tag.startsWith(term) && tag.length - term.length <= 2);
+
 export function findProducts(query: string, catalog: Product[] = shopProducts) {
   const normalized = normalize(query);
   const terms = words(query);
@@ -76,7 +80,8 @@ export function findProducts(query: string, catalog: Product[] = shopProducts) {
 
     for (const term of terms) {
       const weight = wordScore(term, entry.nameWords, 7)
-        || wordScore(term, category, 4)
+        || wordScore(term, product.tags, 4)
+        || (namesType(term) ? 0 : wordScore(term, category, 4))
         || wordScore(term, entry.descriptions, 1);
       if (weight) {
         score += weight;

@@ -2,8 +2,8 @@ import { festival, festivalOn, salePrice } from "./festival.ts";
 
 /** The store's aisles. `aisle` is the number on the aisle sign. */
 export const categories = [
-  { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, parkas, knits and dresses from Canada Goose, Chanel, Burberry, Balenciaga, Zimmermann, Moncler Grenoble and more." },
-  { slug: "sneakers", aisle: "02", label: "Footwear", detail: "Sneakers, runners and boots", description: "Sneakers, runners, boots and slippers from Nike, adidas, New Balance, HOKA, On and more." },
+  { slug: "fashion", aisle: "01", label: "Fashion", detail: "Jackets, hoodies and dresses, men and women", description: "Jackets, parkas, knits and dresses from Canada Goose, Chanel, Burberry, Balenciaga, Zimmermann, SKIMS, Fashion Nova and more." },
+  { slug: "sneakers", aisle: "02", label: "Footwear", detail: "Sneakers, boots, heels and sandals", description: "Sneakers, runners, boots, heels and slippers from Nike, Jordan, adidas, New Balance, Steve Madden, UGG and more." },
   { slug: "watches", aisle: "03", label: "Watches", detail: "Fossil, Casio, Swatch, Timex", description: "Fossil, Casio, Swatch and Timex watches for men and women." },
   { slug: "figures", aisle: "04", label: "Action Figures", detail: "MAFEX, S.H.Figuarts, NECA, McFarlane", description: "Collector action figures from Medicom, Bandai, NECA, McFarlane, Mezco, Storm Collectibles, Super7 and Hasbro." },
   { slug: "glasses", aisle: "05", label: "Glasses", detail: "Ray-Ban, Oakley, QUAY, Sunski, Le Specs", description: "Sunglasses and readers from Ray-Ban, Oakley, QUAY, Sunski, Le Specs, Blenders, Shady Rays and eyebobs." },
@@ -174,6 +174,45 @@ const gooseExtras: Record<string, Partial<Product>> = Object.fromEntries(([
 }]));
 
 /**
+ * Footwear and party dresses (Footwear_HotDresses_Products.md, checked 29 Dec 2026): [slug, photo count, spec rows, sizes in stock at that check].
+ * The pack's Timberland 6-Inch Premium is the boot already sold as timberland-premium-6-inch-waterproof-boot (TB110061713), so only its sizes were taken.
+ */
+const us = (sizes: string) => sizes.split(" ").map((size) => `US ${size}`);
+const footwearExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["nike-air-force-1-07-low", 8, gs("Nike", ["Style", "CW2288-111"], ["Colour", "White"], ["Sizing", "Men's US"]), "7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 13 14 15"],
+  ["air-jordan-8-retro-knicks", 8, gs("Jordan", ["Style", "IX8479-010"], ["Colour", "Black, blue and orange"], ["Sizing", "Men's US"]), "8 8.5 9 9.5 10 10.5 11 11.5 12 13 14 15"],
+  ["nike-air-max-95-big-bubble-og", 6, gs("Nike", ["Style", "HM4740-300"], ["Colour", "Black, grey and green"], ["Sizing", "Men's US"]), "8 8.5 9 9.5 10 10.5 11 12 13"],
+  ["new-balance-880r", 6, gs("New Balance", ["Style", "U880R2W9"], ["Colour", "Olive green and black"], ["Sizing", "Men's US"]), "7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 13 14"],
+  ["ugg-tasman-signature-slippers", 5, gs("UGG", ["Style", "1191090-CHE"], ["Colour", "Chestnut"], ["Sizing", "Men's US"]), "7 8 9 10 11 12"],
+  ["air-jordan-1-mid-se", 6, gs("Jordan", ["Style", "JA4141-010"], ["Colour", "Black, grey and red"], ["Sizing", "Men's US"]), "8 8.5 9 9.5 10 10.5 11 12 13"],
+  ["nike-air-more-uptempo-96-pip", 8, gs("Nike", ["Style", "IX8627-010"], ["Colour", "Black and off-white"], ["Sizing", "Men's US"]), "7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 13 14 15"],
+  ["nike-air-foamposite-one", 8, gs("Nike", ["Style", "IZ1476-001"], ["Colour", "Phantom, volt sole"], ["Sizing", "Men's US"]), "7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 13 14 15"],
+  ["nike-air-max-metro", 6, gs("Nike", ["Style", "IW4935-002"], ["Colour", "Black, iridescent purple"], ["Sizing", "Men's US"]), "8 8.5 9 9.5 10 10.5 11 12 13"],
+  ["adidas-samba-jane", 6, gs("adidas", ["Style", "KZ8140"], ["Colour", "Red, off-white stripes"], ["Sizing", "Women's US"]), "7 7.5 8 8.5 9 9.5 10"],
+  ["air-jordan-4-retro-pink-thunder", 6, gs("Jordan", ["Style", "HV0823-001"], ["Colour", "Black and pink"], ["Sizing", "Women's US"]), "7 8 8.5 9 10 10.5 11 11.5 12"],
+  ["air-jordan-1-retro-high-og-antique-silver", 8, gs("Jordan", ["Style", "IX6373-005"], ["Colour", "Black, grey and antique silver"], ["Sizing", "Women's US"]), "7 7.5 8 8.5 9 10"],
+  ["nike-p-6000", 6, gs("Nike", ["Style", "JA3786-010"], ["Colour", "Black, silver and pink"], ["Sizing", "Women's US"]), "7 7.5 8 8.5 9 10"],
+  ["converse-chuck-taylor-all-star-low-ox", 5, gs("Converse", ["Style", "W7652"], ["Colour", "White"], ["Sizing", "Women's US"]), "7 7.5 8 8.5 9 10"],
+  ["timberland-stone-street-platform-6-inch-waterproof-boots", 6, gs("Timberland", ["Style", "TB0A2H3CANO"], ["Colour", "Metallic silver, black sole"], ["Sizing", "Women's US"]), "7 8 9 10"],
+  ["steve-madden-morals-rhinestone-stiletto-boots", 4, gs("Steve Madden", ["Style", "MORA12S1"], ["Colour", "Silver"], ["Sizing", "Women's US"]), "7.5 8 8.5 9 9.5 10"],
+  ["steve-madden-davina-black-patent", 7, gs("Steve Madden", ["Colour", "Black patent"], ["Sizing", "Women's US"]), "5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 11 12"],
+  ["steve-madden-mavis-black-suede", 6, gs("Steve Madden", ["Colour", "Black suede"], ["Sizing", "Women's US"]), "5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 11 12 13 14"],
+  ["steve-madden-bigmona-natural-raffia", 6, gs("Steve Madden", ["Colour", "Natural raffia"], ["Sizing", "Women's US"]), "5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 11 12 13"],
+] as [string, number, Spec[], string][]).map(([slug, count, details, sizes]) => [slug, { images: gallery(slug, count), details, variants: us(sizes) }]));
+const partyDressExtras: Record<string, Partial<Product>> = Object.fromEntries(([
+  ["fashion-nova-raelynn-mesh-mini-dress", 9, gs("Fashion Nova", ["Colour", "Black"], ["Fabric", "Sheer floral mesh"]), "XXS XS S M L XL 1X 2X 3X"],
+  ["fashion-nova-kimora-lace-micro-mini-dress", 4, gs("Fashion Nova", ["Colour", "Mauve"], ["Fabric", "Lace"]), "XXS XS S M L XL"],
+  ["fashion-nova-champagne-wishes-lace-micro-mini-dress", 4, gs("Fashion Nova", ["Colour", "Red"], ["Fabric", "Lace"]), "XS S M L XL"],
+  ["fashion-nova-liliana-lace-micro-mini-dress", 4, gs("Fashion Nova", ["Colour", "Black"], ["Fabric", "Lace"]), "XS S M L XL"],
+  ["fashion-nova-center-of-the-party-ruched-mini-dress", 6, gs("Fashion Nova", ["Colour", "Black"], ["Finish", "Ruched"]), "XS S M L XL 1X 2X 3X"],
+  ["fashion-nova-gabbi-cut-out-mini-dress", 6, gs("Fashion Nova", ["Colour", "Black"]), "XS S M L XL 1X 3X"],
+  ["fashion-nova-kendra-lace-mini-dress", 5, gs("Fashion Nova", ["Colour", "Black"], ["Fabric", "Lace"]), "XS S M L XL"],
+  ["fashion-nova-valentina-micro-mini-dress", 7, gs("Fashion Nova", ["Colour", "Black"]), "XXS XS S M L XL 1X 2X 3X"],
+  ["skims-fits-everybody-lace-slip-dress", 5, gs("SKIMS", ["Line", "Fits Everybody"], ["Colour", "Onyx"]), "S M L XL 2X 3X 4X"],
+  ["skims-stretch-lace-mini-dress", 7, gs("SKIMS", ["Colour", "Cardinal"], ["Fabric", "Stretch lace"]), "XXS XS S M L 4X"],
+] as [string, number, Spec[], string][]).map(([slug, count, details, sizes]) => [slug, { images: gallery(slug, count), details, variants: sizes.split(" ") }]));
+
+/**
  * Action figures: [slug, photo count, brand, line, franchise, scale, release]. Photos are the brand and retailer galleries in the pack.
  * Where the pack had no clean white shot, photo 1 is the figure cut out of one of them onto white (rembg), so every card reads the same.
  */
@@ -237,6 +276,8 @@ const productExtras: Record<string, Partial<Product>> = {
   ...bagExtras,
   ...klosetExtras,
   ...gooseExtras,
+  ...footwearExtras,
+  ...partyDressExtras,
   "fossil-carraway-30mm": {
     description: "Carraway takes its cues from mid-century dress watches. The rectangular gold-tone stainless steel case curves to sit close to the wrist, and the two-layered dial with Roman numerals reads at a glance. The brown croco-embossed leather strap has a soft nubuck lining and softens with wear. Quartz movement means no winding. Fine in the rain and while washing hands; not made for diving.",
     images: gallery("fossil-carraway-30mm", 4),
@@ -419,6 +460,7 @@ const productExtras: Record<string, Partial<Product>> = {
   "timberland-premium-6-inch-waterproof-boot": {
     description: "The original Timberland boot, in Wheat. Seam-sealed waterproof construction keeps feet dry and 400 grams of lightweight PrimaLoft insulation keeps them warm. It's made with Premium Timberland leather, with a removable anti-fatigue footbed and a supportive steel shank for all-day comfort. Runs large: size down half a size, or a full size if you wear 12 or larger.",
     images: gallery("timberland-premium-6-inch-waterproof-boot", 7),
+    variants: us("7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 13 14 15"),
     details: [["Style", "TB110061713"], ["Colour", "Wheat nubuck"], ["Upper", "Premium Timberland leather"], ["Waterproofing", "Seam-sealed"], ["Insulation", "400g PrimaLoft"], ["Footbed", "Removable, anti-fatigue"], ["Support", "Steel shank"], ["Width", "Medium"], ["Fit", "Runs large, size down ½"]],
   },
   "adidas-samba-og": {
@@ -576,27 +618,76 @@ const realProducts: Product[] = [
     ["Canada Goose HyBridge Base", "Black quilted jacket with a stand collar and the red disc on the sleeve.", 690.19, "https://www.canadagoose.com/en-ca/products/hybridge-base-2749m"],
     ["Canada Goose Garson Vest Black Disc", "Black quilted vest with a stand collar and the black disc on the chest.", 450.88, "https://www.canadagoose.com/en-ca/products/garson-vest-black-disc-2081mb"],
   ]),
-  ...drop("sneakers", ["men"], sneakerSizes, [
+  // Party dresses (same file): each brand's own US price on 29 Dec 2026, which for Fashion Nova and the Stretch Lace dress was already marked down.
+  ...drop("fashion", ["women", "dresses"], undefined, [
+    ["SKIMS Fits Everybody Lace Slip Dress", "Soft stretch slip dress in Onyx, with lace trim at the neckline and hem.", 70, "https://www.skims.com/products/fits-everybody-lace-slip-dress-onyx"],
+    ["SKIMS Stretch Lace Mini Dress", "Cardinal red stretch lace mini with thin straps, seamed cups and a ruffled hem.", 52, "https://www.skims.com/products/stretch-lace-mini-dress-cardinal"],
+    ["Fashion Nova Raelynn Mesh Mini Dress", "Black mesh mini with a floral pattern, a high neck, long sleeves and a cut-out button front. The top half is sheer.", 27.99, "https://fashionnova.com/products/raelynn-mesh-mini-dress-fncolorname-black", 1],
+    ["Fashion Nova Kimora Lace Micro Mini Dress", "Mauve lace micro mini with thin straps, a corset-style top and a hook front.", 23.99, "https://fashionnova.com/products/kimora-lace-micro-mini-dress-fncolorname-mauve", 1],
+    ["Fashion Nova Champagne Wishes Lace Micro Mini Dress", "Red lace halter micro mini with a seamed top and a fitted skirt.", 29.99, "https://fashionnova.com/products/champagne-wishes-lace-micro-mini-dress-fncolorname-red", 1],
+    ["Fashion Nova Liliana Lace Micro Mini Dress", "Black lace micro mini with cap sleeves and a lace-up front.", 34.99, "https://fashionnova.com/products/liliana-lace-micro-mini-dress-fncolorname-black"],
+    ["Fashion Nova Center Of The Party Ruched Mini Dress", "Fitted black mini, ruched all over, with a straight neckline and sparkling silver straps.", 20.99, "https://fashionnova.com/products/center-of-the-party-ruched-mini-dress-fncolorname-black"],
+    ["Fashion Nova Gabbi Cut Out Mini Dress", "Sleeveless black mini with a cut-out front held by two ring details.", 23.99, "https://fashionnova.com/products/gabbi-cut-out-mini-dress-fncolorname-black"],
+    ["Fashion Nova Kendra Lace Mini Dress", "Black lace halter mini with a deep, strappy V neckline and an open back.", 23.99, "https://fashionnova.com/products/kendra-lace-mini-dress-fncolorname-black"],
+    ["Fashion Nova Valentina Micro Mini Dress", "Black halter micro mini with a cowl neck, a waist cut-out with a ring and a draped side ruffle.", 20.99, "https://fashionnova.com/products/valentina-micro-mini-dress-fncolorname-black"],
+  ]),
+  ...drop("sneakers", ["men", "sneakers"], sneakerSizes, [
     ["Air Jordan 4 Retro \"Tour Yellow\"", "Men's AJ4 in white leather with a speckled Tour Yellow midsole.", 220, "https://www.nike.com/t/air-jordan-4-retro-tour-yellow-mens-shoes-XcyMqswH", 1],
     ["New Balance 9060", "Unisex chunky lifestyle sneaker in Black with Castlerock and Rain Cloud.", 159.99, "https://www.newbalance.com/pd/9060/U9060BLK-D-125.html", 1],
     ["HOKA Clifton 11", "Men's cushioned daily running shoe.", 155, "https://stores.hoka.com/product/2477727/hoka-mens-clifton-11?store=16058", 1],
     ["On Cloud 6 (Men)", "On's signature all-day shoe, upgraded. Men's fit in Ash / Cinder.", 160, "https://www.on.com/en-us/products/cloud-6-m-3mf1007", 1],
     ["Nike Air Force 1 '07", "Men's leather court classic in black with a white Swoosh.", 115, "https://www.nike.com/t/air-force-1-07-mens-shoes-XVPIszaq/DJ2739-100"],
-    ["Timberland Premium 6-Inch Waterproof Boot", "The original 6-inch boot in Wheat nubuck, waterproof and insulated.", 220, "https://www.timberland.com/en-us/p/men/footwear-10039/mens-timberland-premium-6-inch-waterproof-boot-TB110073001"],
-    ["UGG Tasman II (Men)", "Men's black suede slipper clog.", 130, "https://www.footlocker.com/product/~/74671BLK.html"],
     ["Nike Dunk Low Retro", "Men's low-top Dunk in Soft Blue and Midnight Navy with a gum sole.", 120, "https://www.nike.com/t/dunk-low-retro-mens-shoes-5FQWGR/IV6349-401"],
   ]),
-  ...drop("sneakers", ["men", "women"], sneakerSizes, [
+  ...drop("sneakers", ["men", "women", "sneakers"], sneakerSizes, [
     ["ASICS GEL-KAYANO 14", "Unisex retro runner in Carrier Grey / Black.", 165, "https://www.asics.com/us/en-us/gel-kayano-14/p/ANA_1203A537-026.html"],
     ["adidas Samba OG", "Unisex retro trainer in white leather with black stripes and a gum sole.", 100, "https://www.adidas.com/us/samba-og-shoes/B75806.html"],
   ]),
-  ...drop("sneakers", ["women"], sneakerSizes, [
+  ...drop("sneakers", ["women", "sneakers"], sneakerSizes, [
     ["New Balance 530", "Unisex retro runner in Turtledove with Angora and Mushroom.", 109.99, "https://www.newbalance.com/pd/530/MR530-32265-PMG-NA.html", 1],
     ["HOKA Bondi 9", "Women's max-cushion everyday running shoe.", 175, "https://stores.hoka.com/product/2137132/hoka-womens-bondi-9?store=381992", 1],
     ["On Cloud 6 (Women)", "On's signature all-day shoe, upgraded. Women's fit in Ether / Tyrian.", 160, "https://www.on.com/en-us/products/cloud-6-3wf1006/", 1],
     ["adidas Gazelle Indoor", "Black retro lifestyle sneaker.", 120, "https://www.adidas.com/us/gazelle-indoor-shoes/JI2060.html"],
     ["Nike Dunk Low", "Women's low-top Dunk in White / Rose Whisper.", 120, "https://www.nike.com/t/dunk-low-womens-shoes-ktc1HMbt/DD1503-118"],
     ["Nike Air Force 1 '07 \"WNBA All-Star Weekend\"", "Women's AF1 in chrome silver with a Fuchsia Glow Swoosh and Lagoon Pulse laces.", 125, "https://www.nike.com/w?q=IV5686-001"],
+  ]),
+  ...drop("sneakers", ["men", "boots"], sneakerSizes, [
+    ["Timberland Premium 6-Inch Waterproof Boot", "The original 6-inch boot in Wheat nubuck, waterproof and insulated.", 220, "https://www.timberland.com/en-us/p/men/footwear-10039/mens-timberland-premium-6-inch-waterproof-boot-TB110073001"],
+  ]),
+  ...drop("sneakers", ["men", "slippers"], sneakerSizes, [
+    ["UGG Tasman II (Men)", "Men's black suede slipper clog.", 130, "https://www.footlocker.com/product/~/74671BLK.html"],
+  ]),
+  // Footwear (Footwear_HotDresses_Products.md, checked 29 Dec 2026): reference prices are DTLR's, or Steve Madden's own store.
+  ...drop("sneakers", ["men", "sneakers"], undefined, [
+    ["Air Jordan 8 Retro \"Knicks\"", "Black suede Jordan 8 with blue and orange along the midsole, crossover straps and a 23 on the side.", 215, "https://www.dtlr.com/products/jordan-air-jordan-8-retro-knicks-mf-black-ix8479-010"],
+    ["Nike Air Max 95 Big Bubble OG", "The Air Max 95 with the larger OG Air bubbles, in black fading to grey with green laces and a volt Swoosh.", 190, "https://www.dtlr.com/products/nike-air-max-95-big-bubble-og-mf-blue-hm4740-300"],
+    ["Nike Air Foamposite One", "Moulded Foamposite shell in a stone-print Phantom, with white laces and a clear volt sole.", 240, "https://www.dtlr.com/products/nike-air-foamposite-one-phantom-mf-grey-iz1476-001"],
+    ["Nike Air More Uptempo '96 \"Pip\"", "The '96 Uptempo in black with PIP spelled down the side in off-white, and visible Air underfoot.", 180, "https://www.dtlr.com/products/nike-air-more-uptempo-96-pip-mf-black-ix8627-010"],
+    ["Air Jordan 1 Mid SE", "Jordan 1 Mid in black patent over grey, with a red Wings logo and a red outsole.", 140, "https://www.dtlr.com/products/jordan-air-jordan-1-mid-se-mf-black-ja4141-010"],
+    ["Nike Air Force 1 '07 Low", "The Air Force 1 in all white, from the leather upper to the sole.", 115, "https://www.dtlr.com/products/nike-af1-low-cw2288-111"],
+    ["New Balance 880R", "Olive suede and mesh runner on a chunky black sole.", 120, "https://www.dtlr.com/products/new-balance-880r-mf-green-u880r2w9"],
+    ["Nike Air Max Metro", "Black runner with iridescent purple panels and a full-length Air unit.", 130, "https://www.dtlr.com/products/nike-air-max-metro-mf-black-iw4935-002"],
+  ]),
+  ...drop("sneakers", ["men", "slippers"], undefined, [
+    ["UGG Tasman Signature Slippers", "Chestnut suede slipper shoe with the Tasman braid, a lace-up front and a plush lining.", 140, "https://www.dtlr.com/products/ugg-tasman-signature-slippers-mf-tan-1191090-che"],
+  ]),
+  ...drop("sneakers", ["women", "sneakers"], undefined, [
+    ["Air Jordan 4 Retro \"Pink Thunder\"", "Black Jordan 4 with a pink midsole, pink eyelets and mesh, and a white Jumpman on the heel.", 220, "https://www.dtlr.com/products/jordan-air-jordan-4-retro-pink-thunder-wf-black-hv0823-001"],
+    ["Air Jordan 1 Retro High OG \"Antique Silver\"", "Black and grey Jordan 1 High with a metal Wings badge and a silver charm on the laces.", 185, "https://www.dtlr.com/products/jordan-air-jordan-1-retro-high-og-antique-silver-wf-multi-ix6373-005"],
+    ["adidas Samba Jane", "A Mary Jane take on the Samba: heart-stitched red satin, a strap, off-white stripes and a gum sole.", 110, "https://www.dtlr.com/products/adidas-samba-jane-wf-red-kz8140"],
+    ["Nike P-6000", "Y2K-style runner in black mesh and metallic silver, with pink lining and Swoosh.", 120, "https://www.dtlr.com/products/nike-p-6000-wf-black-silver-ja3786-010"],
+    ["Converse Chuck Taylor All Star Low OX", "The low-top canvas Chuck Taylor in white, with the red and navy sole stripes.", 60, "https://www.dtlr.com/products/converse-chuck-taylor-all-star-low-ox-wf-white-w7652"],
+    ["Steve Madden Mavis Black Suede", "Hidden-wedge sneaker in black suede with three straps, a padded collar and a gum sole. From Steve Madden's best sellers.", 159.95, "https://www.stevemadden.com/products/mavis-black-suede", 1],
+  ]),
+  ...drop("sneakers", ["women", "boots"], undefined, [
+    ["Timberland Stone Street Platform 6-Inch Waterproof Boots", "The waterproof 6-inch boot in metallic silver leather on a black platform sole.", 190, "https://www.dtlr.com/products/timberland-stone-street-platform-6-inch-waterproof-boots-wf-silver-tb0a2h3cano"],
+    ["Steve Madden Morals Rhinestone Stiletto Boots", "Pointed stiletto ankle boot covered in rhinestones, with tan laces and a fold-over cuff.", 200, "https://www.dtlr.com/products/steve-madden-morals-rhinestone-stilleto-boots-wf-silver-mora12s1-silver"],
+  ]),
+  ...drop("sneakers", ["women", "heels"], undefined, [
+    ["Steve Madden Davina Black Patent", "Open-toe stiletto mule in black patent, from Steve Madden's best sellers.", 129.95, "https://www.stevemadden.com/products/davina-black-patent", 1],
+  ]),
+  ...drop("sneakers", ["women", "sandals"], undefined, [
+    ["Steve Madden Bigmona Natural Raffia", "Woven raffia platform sandal with two straps, a slingback and a gold-tone turn-lock. From Steve Madden's best sellers.", 99.95, "https://www.stevemadden.com/products/bigmona-natural-raffia", 1],
   ]),
   ...drop("watches", ["men"], undefined, [
     ["Fossil Carraway 30mm", "Rectangular 30mm three-hand watch on a brown croco-embossed leather strap.", 195, "https://www.fossil.com/en-us/products/carraway-30mm-three-hand-brown-croco-leather-watch/FS6011.html", 1],
@@ -715,6 +806,7 @@ export const discountPercent = (product: Product, festive = false) => {
 export const listedBy = (product: Product) =>
   product.source?.startsWith("https://www.cettire.com/") ? "Cettire"
   : product.source?.startsWith("https://kardashiankloset.com/") ? "Kardashian Kloset"
+  : product.source?.startsWith("https://www.dtlr.com/") ? "DTLR"
   : product.source?.startsWith("https://www.canadagoose.com/en-ca/") ? "Canada Goose Canada" : undefined;
 /** Cents saved against the brand's retail price. */
 export const savings = (product: Product, festive = false) => Math.max(0, (product.compareAt ?? product.price) - salePrice(product, festive));
@@ -726,7 +818,7 @@ const brandPrefixes: [prefix: string, brand: string][] = [
     "Bandai", "Hasbro", "NECA", "Storm Collectibles", "Super7",
     "Blenders", "eyebobs", "Le Specs", "Oakley", "QUAY", "Ray-Ban", "Shady Rays", "Sunski",
     "Acne Studios", "Giorgio Armani", "Max Mara Studio", "Miu Miu", "Moncler Grenoble", "Off-White", "Palm Angels", "Polo Ralph Lauren", "Self-Portrait", "Stone Island",
-    "Alexandre Vauthier", "Bottega Veneta", "Canada Goose", "Christian Dior", "Christopher King", "Dennis Basso", "La Roxx", "The Row", "Zuhair Murad"].map((brand): [string, string] => [brand, brand]),
+    "Alexandre Vauthier", "Bottega Veneta", "Canada Goose", "Christian Dior", "Christopher King", "Dennis Basso", "Fashion Nova", "La Roxx", "Steve Madden", "The Row", "Zuhair Murad"].map((brand): [string, string] => [brand, brand]),
   ["Medicom", "Medicom Toy"], ["McFarlane", "McFarlane Toys"], ["Mezco", "Mezco Toyz"],
 ];
 export const brandOf = (product: Product) => brandPrefixes.find(([prefix]) => product.name.startsWith(prefix))?.[1] ?? product.name.split(" ")[0];
@@ -767,7 +859,7 @@ export const moodEdits: readonly MoodEdit[] = [
   { slug: "off-duty-weekend", title: "Off-Duty Weekend", description: "Easy polos, denim and Sambas, with shades and a G-SHOCK for the weekend.",
     picks: ["adidas-samba-og", "jacquemus-denim-collared-button-up-jacket", "coach-brooklyn-26-shoulder-bag", "new-balance-9060",
       "stone-island-logo-embroidered-short-sleeved-polo-shirt", "casio-g-shock-ga2100-1a1", "le-specs-outta-love", "palm-angels-logo-printed-hoodie"] },
-  { slug: "gifts-under-75", title: "Gifts under $75", description: "Figures, shades and small finds that wrap well, all under $75." },
+  { slug: "gifts-under-75", title: "Gifts under $75", description: "Figures, shades, party dresses and small finds, all under $75." },
   { slug: "statement-pieces", title: "Statement Pieces", description: "The loud ones: Tour Yellow Jordans, a feather hem and neon on the wrist.",
     picks: ["air-jordan-4-retro-tour-yellow", "self-portrait-feather-trim-halterneck-mini-dress", "swatch-neon-to-the-max", "gucci-gg-marmont-medium-shoulder-bag",
       "blenders-millenia-dx-orchid-cloud", "amiri-western-track-jacket", "neca-beetlejuice-beetlejuice-matador-beetlejuice-sandworm", "quay-nightfall-medium"] },
@@ -829,13 +921,16 @@ export function sortProducts(items: Product[], sort?: string, festive = festival
   }
 }
 
-/** The fashion aisle's Type filter: the tag each garment carries, and its label. */
-export const garmentTypes = [["dresses", "Dresses"], ["jackets", "Jackets"], ["tops", "Tops"], ["bottoms", "Bottoms"], ["suits", "Suits & jumpsuits"]] as const;
-const interestTags = ["men", "women", ...garmentTypes.map(([tag]) => tag)];
+/** The Type filter of the aisles that have one: the tag each product carries, and its label. */
+export const productTypes: Partial<Record<Category, readonly (readonly [tag: string, label: string])[]>> = {
+  fashion: [["dresses", "Dresses"], ["jackets", "Jackets"], ["tops", "Tops"], ["bottoms", "Bottoms"], ["suits", "Suits & jumpsuits"]],
+  sneakers: [["sneakers", "Sneakers"], ["boots", "Boots"], ["heels", "Heels"], ["sandals", "Sandals"], ["slippers", "Slippers"]],
+};
+const interestTags = ["men", "women", ...Object.values(productTypes).flat().map(([tag]) => tag)];
 
 /**
  * Suggestions for an empty bag. Each catalog product scores against what the shopper viewed (newest counts most)
- * and saved: same brand 3, same aisle 2, each shared men/women/garment-type tag 1. Viewed and saved products are
+ * and saved: same brand 3, same aisle 2, each shared men/women/type tag 1. Viewed and saved products are
  * left out, since the shopper already knows them. With no history, trending products come first.
  */
 export function pickForYou(seen: string[], saved: string[], limit = 4) {
