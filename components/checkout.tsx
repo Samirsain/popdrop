@@ -182,7 +182,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
             {/* Every charge on its own line and the total right above the button, so nothing new appears at payment. */}
             <dl className="checkout-totals">
               <div><dt>Items ({count})</dt><dd className="num">{formatPrice(total, pricing)}</dd></div>
-              <div><dt>Shipping and tax</dt><dd>Pending for live orders</dd></div>
+              <div><dt>Shipping</dt><dd>Free</dd></div>
               {isDemo && <div><dt>Delivery</dt><dd>{arrives ? `${days} days, by ${arrives}` : "Add your address"}</dd></div>}
               <div className="checkout-total"><dt>Total</dt><dd className="num">{formatPrice(total, pricing)} {pricing.currency}</dd></div>
             </dl>
@@ -193,6 +193,7 @@ export function Checkout({ mode, cancelled, offerAccount }: { mode: "demo" | "st
                 : isDemo ? <>Place test order</>
                   : <>Continue to Stripe <CreditCard size={18} aria-hidden="true" /></>}
             </Button>
+            <p className="purchase-muted">By placing an order you accept our <Link href="/terms">terms</Link> and <Link href="/returns">returns policy</Link>. Our <Link href="/privacy">privacy policy</Link> explains how we use your details. Import duty or tax may be due on delivery.</p>
             {offerAccount && <p className="purchase-muted"><Link className="text-button" href="/account?from=checkout" prefetch={false}>Sign in</Link> to see this order in your account.</p>}
             <span className="sr-only" role="status">{pending ? isDemo ? "Placing order" : "Opening Stripe Checkout" : ""}</span>
           </section>

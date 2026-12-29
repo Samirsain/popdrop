@@ -625,6 +625,14 @@
 .copy-page > * { max-width: 62ch; }
 .copy-page h1 { font-size: var(--text-display-s); }
 .copy-page .lead { color: var(--color-muted); }
+.copy-page h2 { margin-top: var(--space-md); font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.01em; }
+.copy-page h2 + * { margin-top: calc(-1 * var(--space-sm)); }
+.copy-page :is(ul, ol) { display: grid; gap: var(--space-sm); padding-left: 1.25em; }
+:is(.copy-page, .pdp-copy, .checkout-summary .purchase-muted, .footer-legal) a:not(.button) { text-decoration: underline; }
+.copy-page ul { list-style: disc; }
+.copy-page ol { list-style: decimal; }
+.copy-page address { font-style: normal; }
+.copy-page .copy-note { padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: 10px; color: var(--color-muted); }
 
 .confirmation-head { position: relative; isolation: isolate; }
 .confirmation-layout { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-3xl); }

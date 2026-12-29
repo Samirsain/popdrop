@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { shopCategories } from "@/lib/catalog";
+import { company, companyAddress } from "@/lib/site";
 import { RegionSelect } from "./header";
 import { LastOrderLink } from "./order-confirmation";
 
@@ -36,7 +37,9 @@ export function Footer({ showAccount }: { showAccount: boolean }) {
         <div className="footer-base">
           <RegionSelect id="footer-region" />
           <div className="footer-legal">
-            <p>© {new Date().getFullYear()} POPDROPS. A preview store: checkout runs in test mode and no order ships.</p>
+            <p>© {new Date().getFullYear()} {company.name}, {companyAddress}</p>
+            <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
+            <p>A preview store: checkout runs in test mode and no order ships.</p>
             <p><a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">Exchange rates by ExchangeRate-API</a>, updated daily.</p>
           </div>
         </div>

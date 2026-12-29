@@ -22,7 +22,7 @@ export default async function ContentPage({ params }: Properties) {
     <article>
       <div className="container page-pad copy-page">
         <h1>{content[page].title}</h1>
-        {content[page].body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {content[page].body}
         <Link href="/shop" className="button button-primary">Shop all products</Link>
       </div>
     </article>

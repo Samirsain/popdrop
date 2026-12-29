@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { brandOf, productImage, products } from "@/lib/catalog";
 import { arrivalDate, type ShippingAddress } from "@/lib/delivery";
 import { currencyOf, formatPrice, marketName, pricing } from "@/lib/markets";
+import { company, companyAddress } from "@/lib/site";
 import { completeStripePurchase } from "./checkout";
 import { DeliveryScene } from "./delivery-scene";
 import { useStore } from "./store-context";
@@ -201,6 +202,7 @@ export function OrderConfirmation({ receipt, stripe }: { receipt: ReceiptView; s
           <footer className="receipt-foot">
             <p className="receipt-thanks">Thank you for shopping POPDROPS.</p>
             <p>Every price is 30% under listed retail. {demo ? "This is a test order: no payment was taken and nothing ships." : "Paid through Stripe in test mode."}</p>
+            <p>{company.name}, {companyAddress}. {company.email}</p>
           </footer>
         </article>
         </div>

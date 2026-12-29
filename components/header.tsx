@@ -82,7 +82,7 @@ function BagPanel({ close, emptyArt }: { close: () => void; emptyArt?: ReactNode
         <dl className="bag-totals">
           <div className="bag-subtotal"><dt>Subtotal</dt><dd className="num">{formatPrice(subtotal, pricing)} {pricing.currency}</dd></div>
           {saved > 0 && <div><dt>You save on brand retail</dt><dd className="num">{formatPrice(saved, pricing)}</dd></div>}
-          <div><dt>Shipping and tax</dt><dd>Pending for live orders</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
         </dl>
         <Link href="/checkout" className="button button-primary" onClick={close}>Continue to checkout</Link>
         <p className="bag-notice">Preview store: checkout runs in test mode and no order ships.</p>

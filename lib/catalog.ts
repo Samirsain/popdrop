@@ -118,7 +118,7 @@ const bagExtras: Record<string, Partial<Product>> = Object.fromEntries(([
  * Kardashian Kloset (Kardashian_CanadaGoose_Products.md, checked 21 Dec 2026): pre-owned pieces from the Kris Jenner collection, one of each,
  * so the only size is the one on the piece. [slug, photo count, spec rows, size]. Photos of Kris wearing them are left out.
  */
-const kloset = (brand: string, ...rest: Spec[]) => gs(brand, ...rest, ["Provenance", "Kris Jenner collection, Kardashian Kloset"], ["Stock", "One piece"]);
+const kloset = (brand: string, ...rest: Spec[]) => gs(brand, ...rest, ["Provenance", "Pre-owned, Kris Jenner collection, Kardashian Kloset"], ["Stock", "One piece"]);
 const klosetExtras: Record<string, Partial<Product>> = Object.fromEntries(([
   ["christopher-king-ladys-alligator-bag-26", 6, kloset("Christopher King", ["Colour", "Purple"], ["Material", "Patent alligator leather, nappa lining"], ["Size", "10.125 × 4 × 7.75 in"], ["Handle drop", "3 in"])],
   ["goyard-alpin-mm-backpack", 3, kloset("Goyard", ["Colour", "Black, white, tan and eggplant print"], ["Material", "Coated canvas, leather trim"], ["Size", "12.375 × 6 × 14 in"], ["Handle drop", "2.5 in"])],

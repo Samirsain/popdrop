@@ -97,7 +97,7 @@ export function ProductDetails({ product, initialColour, initialSize, rating }: 
         <div className="pdp-copy">
           {product.details && <details open><summary><span className="num">01</span>Details</summary><dl className="spec-table">{product.details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>}
           <details open={!product.details}><summary><span className="num">{product.details ? "02" : "01"}</span>Shipping and returns</summary>
-            <p>Shipping, tax and returns are not set up for live orders yet. Read the <Link href="/shipping">shipping</Link> and <Link href="/returns">returns</Link> pages for the current policy.</p>
+            <p>Free worldwide shipping, with an estimated arrival date at checkout. Return unused items with their tags within 14 days of delivery. Read the full <Link href="/shipping">shipping</Link> and <Link href="/returns">returns</Link> pages.</p>
           </details>
         </div>
       </div>

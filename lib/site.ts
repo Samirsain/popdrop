@@ -10,3 +10,13 @@ export function siteOrigin() {
  * and the brand photos await image-rights clearance.
  */
 export const isIndexable = () => process.env.POPDROPS_INDEXABLE === "true";
+
+/** The registered business behind the store, as filed in New Mexico. Shown in the footer, legal pages and receipts. */
+export const company = {
+  name: "POPDROP LLC",
+  street: "1209 Mountain Road Pl NE, Ste R",
+  city: "Albuquerque, NM 87110",
+  country: "USA",
+  email: "support@popdrop.life",
+};
+export const companyAddress = `${company.street}, ${company.city}, ${company.country}`;

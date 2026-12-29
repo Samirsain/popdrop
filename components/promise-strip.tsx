@@ -2,9 +2,9 @@ import { RefreshCw, ShieldCheck, Tag, Truck } from "lucide-react";
 
 const promises = [
   [Tag, "30% lower prices", "vs listed retail"],
-  [Truck, "Worldwide shipping", "Delivery estimate at checkout"],
+  [Truck, "Free worldwide shipping", "Delivery estimate at checkout"],
   [ShieldCheck, "100% authentic", "Genuine brand products only"],
-  [RefreshCw, "Easy returns", "See our returns page"],
+  [RefreshCw, "14-day returns", "Unused, with tags"],
 ] as const;
 
 /** The four store promises on one white card (/about and /saved). */
